@@ -573,6 +573,15 @@ h4, .h4 { font-size: var(--cit-fs-h4); }
   color: rgba(255, 255, 255, 0.8) !important;
 }
 
+#mainNavbar .nav-link.active {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+#mainNavbar .mega-service-box[aria-current="page"] {
+  border-color: var(--cit-primary);
+}
+
 /* Scrolled / solid state */
 .navbar-cit.navbar-scrolled,
 .navbar-cit.navbar-solid,

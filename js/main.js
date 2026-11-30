@@ -165,16 +165,24 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 8. Active nav link based on current page
+  // 8. Mark the current destination in the shared navigation.
   var currentPath = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.navbar-nav .nav-link, .dropdown-item').forEach(function (link) {
-    var href = link.getAttribute('href');
-    if (!href) return;
-    var linkFile = href.split('/').pop().split('#')[0].split('?')[0];
-    if (linkFile === currentPath) {
-      link.classList.add('active');
+  if (navbar) {
+    var currentLink = navbar.querySelector(
+      '.nav-link[href="' + CSS.escape(currentPath) + '"], .mega-service-box[href="' + CSS.escape(currentPath) + '"]'
+    );
+    // The two web development cards share a page. Select Website development.
+    if (currentPath === 'web-development.html') {
+      var webLinks = navbar.querySelectorAll('.mega-service-box[href="web-development.html"]');
+      currentLink = webLinks[webLinks.length - 1];
     }
-  });
+    if (currentLink) {
+      currentLink.classList.add('active');
+      currentLink.setAttribute('aria-current', 'page');
+      var serviceGroup = currentLink.closest('.dropdown-mega');
+      if (serviceGroup) serviceGroup.querySelector('.dropdown-toggle').classList.add('active');
+    }
+  }
 
   // 9. Initialize AOS
   if (typeof AOS !== 'undefined') {
