@@ -4365,12 +4365,12 @@ body:not([data-aos-easing]) [data-aos] {
 /* Service links frame the Home hero's computer illustration. */
 .hero-illustration.hero-service-visual {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
   grid-template-rows: repeat(3, minmax(5.75rem, auto));
   grid-template-areas: "software computer ai" "growth computer marketing" ". computer cloud";
   gap: clamp(0.55rem, 1vw, 0.9rem);
   min-height: clamp(19rem, 28vw, 25rem);
-  max-width: 36rem;
+  max-width: 38rem;
   margin-inline: auto;
   isolation: isolate;
 }
@@ -4379,21 +4379,37 @@ body:not([data-aos-easing]) [data-aos] {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 22% 3% 13%;
-  border: 1px solid rgb(221 216 255 / 14%);
+  inset: 17% 3% 15%;
+  border: 1px solid rgb(218 197 255 / 23%);
+  border-top-color: rgb(218 197 255 / 7%);
+  border-bottom-color: rgb(194 159 255 / 54%);
   border-radius: 50%;
   transform: rotate(-13deg);
-  background: radial-gradient(ellipse, rgba(var(--cit-primary-rgb), 0.32), transparent 70%);
+  background: radial-gradient(ellipse at 58% 57%, rgb(153 103 255 / 26%), transparent 70%);
+  box-shadow: 0 0.5rem 1.5rem -0.75rem rgb(175 127 255 / 52%);
+  pointer-events: none;
+}
+
+.hero-service-visual::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 11% 13%;
+  height: 21%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(198 155 255 / 30%), transparent 71%);
+  transform: rotate(-8deg);
   pointer-events: none;
 }
 
 .hero-service-visual .hero-computer {
   grid-area: computer;
-  width: 175%;
+  width: 218%;
   max-width: none;
   justify-self: center;
   align-self: center;
-  filter: drop-shadow(0 0.9rem 1.65rem rgb(17 13 49 / 40%));
+  transform: translateY(4%);
+  filter: drop-shadow(0 0.7rem 1.05rem rgb(12 9 34 / 50%));
 }
 
 .hero-service-card {
@@ -4402,23 +4418,30 @@ body:not([data-aos-easing]) [data-aos] {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  min-height: 4.35rem;
+  min-height: 4.45rem;
   min-width: 0;
   padding: 0.55rem 0.5rem;
   border: 1px solid rgba(var(--service-accent), 0.45);
-  border-radius: 0.8rem;
+  border-radius: 1rem;
   background:
     radial-gradient(ellipse at top left, rgba(var(--service-accent), 0.15), transparent 80%),
-    linear-gradient(145deg, #372e66, #201b44);
+    linear-gradient(155deg, rgb(62 50 110 / 96%), rgb(26 22 57 / 96%));
   box-shadow: 0 0.55rem 1.4rem rgb(19 15 51 / 28%), inset 0 1px rgba(var(--service-accent), 0.2);
   color: var(--cit-white);
-  font-size: clamp(0.72rem, 0.96vw, 0.86rem);
-  font-weight: 600;
-  line-height: 1.25;
   text-align: start;
   text-decoration: none;
+  transition: translate 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.hero-service-label {
+  display: block;
+  min-width: 0;
+  font-family: var(--cit-font-heading);
+  font-size: clamp(0.79rem, 1.02vw, 0.96rem);
+  font-weight: 750;
+  letter-spacing: -0.022em;
+  line-height: 1.15;
   overflow-wrap: anywhere;
-  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 .hero-service-art {
@@ -4492,7 +4515,8 @@ body:not([data-aos-easing]) [data-aos] {
 .hero-service-card:hover {
   color: var(--cit-white);
   border-color: rgb(var(--service-accent));
-  background: #3b3376;
+  translate: 0 -3px;
+  box-shadow: 0 0.7rem 1.5rem rgb(19 15 51 / 36%), inset 0 1px rgba(var(--service-accent), 0.27);
 }
 
 .hero-service-card:focus-visible {
@@ -4500,11 +4524,11 @@ body:not([data-aos-easing]) [data-aos] {
   outline-offset: 3px;
 }
 
-.hero-service-software { --service-accent: 213, 182, 255; grid-area: software; align-self: end; }
-.hero-service-ai { --service-accent: 158, 206, 255; grid-area: ai; align-self: start; }
-.hero-service-growth { --service-accent: 150, 217, 255; grid-area: growth; }
-.hero-service-marketing { --service-accent: 233, 171, 255; grid-area: marketing; }
-.hero-service-cloud { --service-accent: 184, 188, 255; grid-area: cloud; align-self: start; }
+.hero-service-software { --service-accent: 213, 182, 255; grid-area: software; align-self: end; margin-inline-start: 0.35rem; }
+.hero-service-ai { --service-accent: 158, 206, 255; grid-area: ai; align-self: center; margin-inline-end: 0.55rem; }
+.hero-service-growth { --service-accent: 150, 217, 255; grid-area: growth; align-self: center; }
+.hero-service-marketing { --service-accent: 233, 171, 255; grid-area: marketing; align-self: end; }
+.hero-service-cloud { --service-accent: 184, 188, 255; grid-area: cloud; align-self: end; margin-inline-end: 0.35rem; }
 
 @media (max-width: 575.98px) {
   .hero-illustration.hero-service-visual {
@@ -4516,14 +4540,94 @@ body:not([data-aos-easing]) [data-aos] {
   }
 
   .hero-service-visual .hero-computer {
-    width: min(88%, 19rem);
+    width: min(96%, 22rem);
+    transform: none;
     justify-self: center;
     margin-bottom: 0.4rem;
   }
 
   .hero-service-visual::before { inset: 4% 8% auto; height: 36%; }
-  .hero-service-card { align-self: stretch; }
+  .hero-service-visual::after { inset: 22% 8% auto; height: 13%; }
+  .hero-service-card { align-self: stretch; margin-inline: 0; }
   .hero-service-cloud { justify-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-service-card:hover { translate: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-service-card { --service-animation-delay: 0ms; }
+  .hero-service-ai { --service-animation-delay: 90ms; }
+  .hero-service-growth { --service-animation-delay: 160ms; }
+  .hero-service-marketing { --service-animation-delay: 230ms; }
+  .hero-service-cloud { --service-animation-delay: 300ms; }
+
+  .hero-service-in-view {
+    animation: hero-service-arrive 780ms ease-out var(--service-animation-delay) backwards;
+  }
+
+  .hero-service-terminal::after {
+    content: "";
+    position: absolute;
+    right: 0.23rem;
+    bottom: 0.15rem;
+    width: 0.3rem;
+    height: 1px;
+    background: currentColor;
+    animation: hero-service-terminal-cursor 1.25s steps(1, end) infinite;
+  }
+
+  .hero-service-visual .hero-service-chip {
+    animation: hero-service-chip-glow 2.1s ease-in-out infinite alternate;
+  }
+
+  .hero-service-visual .hero-service-bars span {
+    transform-origin: center bottom;
+    animation: hero-service-bar-rise 1.45s ease-in-out var(--bar-offset, 0ms) infinite alternate;
+  }
+
+  .hero-service-bars span:nth-child(2) { --bar-offset: -230ms; }
+  .hero-service-bars span:nth-child(3) { --bar-offset: -460ms; }
+  .hero-service-bars span:nth-child(4) { --bar-offset: -690ms; }
+
+  .hero-service-visual .hero-service-donut::before {
+    animation: hero-service-donut-turn 5s linear infinite;
+  }
+
+  .hero-service-visual .hero-service-cloud-art .bi-gear-fill {
+    animation: hero-service-gear-turn 3s linear infinite;
+  }
+}
+
+@keyframes hero-service-arrive {
+  from { translate: 0 0.45rem; opacity: 0.75; }
+  to { translate: 0; opacity: 1; }
+}
+
+@keyframes hero-service-terminal-cursor {
+  0% { opacity: 1; }
+  58%, 100% { opacity: 0; }
+}
+
+@keyframes hero-service-chip-glow {
+  from { filter: drop-shadow(0 0 0.05rem currentColor); scale: 1; }
+  to { filter: drop-shadow(0 0 0.42rem currentColor); scale: 1.1; }
+}
+
+@keyframes hero-service-bar-rise {
+  from { transform: scaleY(0.58); opacity: 0.72; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes hero-service-donut-turn {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hero-service-gear-turn {
+  0% { transform: rotate(0); }
+  to { transform: rotate(360deg); }
 }
 
 /* Home hero actions and footer */
@@ -4756,3 +4860,36 @@ body:not([data-aos-easing]) [data-aos] {
 }
 
 .home-footer-quick-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+
+/* Think services follow the site's existing service layouts. */
+.services-think-accent,
+.service-think-topic { color: #087a91; }
+
+.story-think { color: #8beaff; }
+.mega-pillar-header.pillar-think { border-color: #72d4e4; }
+
+.pillar-think .mega-pillar-icon,
+.mega-service-box.think-box .mega-box-icon,
+.service-card .service-icon.icon-think {
+  background: #e1f8fc;
+  color: #087a91;
+}
+
+.mega-service-box.think-box:hover {
+  border-color: #67c4d7;
+  background: #effbfe;
+}
+
+.service-pillar-banner.banner-think {
+  background: linear-gradient(135deg, #e5faff, #f7fdff);
+  border-color: #b2e6ee;
+}
+
+.pillar-banner-icon.icon-think { background: #087a91; color: #fff; }
+.service-think-topic { margin: 0 0 0.4rem; font-size: 0.82rem; font-weight: 650; }
+.service-card.card-pillar-think::before { background: #46c9de; }
+.service-card.card-pillar-think:hover { border-color: #b2e6ee; }
+
+@media (min-width: 992px) {
+  .mega-menu-body { max-height: min(33rem, 48dvh); overflow-y: auto; overscroll-behavior: contain; }
+}

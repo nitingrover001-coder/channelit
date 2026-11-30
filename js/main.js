@@ -18,6 +18,24 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  var heroServiceCards = document.querySelectorAll('.hero-service-card');
+  if (heroServiceCards.length && !reducedMotion.matches && typeof IntersectionObserver !== 'undefined') {
+    var heroServiceObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.intersectionRatio < 0.55) return;
+        var card = entry.target;
+        observer.unobserve(card);
+        card.addEventListener('animationend', function clearArrival(event) {
+          if (event.target !== card || event.animationName !== 'hero-service-arrive') return;
+          card.classList.remove('hero-service-in-view');
+          card.removeEventListener('animationend', clearArrival);
+        });
+        card.classList.add('hero-service-in-view');
+      });
+    }, { threshold: 0.55 });
+    heroServiceCards.forEach(function (card) { heroServiceObserver.observe(card); });
+  }
+
   var trustedCarousel = document.getElementById('trusted-carousel');
   if (trustedCarousel) {
     var logoTiles = trustedCarousel.querySelectorAll('.sample-logo');

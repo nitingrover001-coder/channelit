@@ -81,6 +81,7 @@
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.42.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="css/project-chat.css">
 </head>
 <body>
 
@@ -109,11 +110,8 @@
               <div class="mega-menu-header">
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                   <div>
-                    <div class="mega-story-pill mb-2">
-                      <span class="mega-pill-dot"></span>
-                      <span>IT consulting + digital marketing</span>
-                    </div>
                     <h4 class="mega-story-title">
+                      <span class="story-think">Think.</span>
                       <span class="story-build">Build.</span>
                       <span class="story-automate">Automate.</span>
                       <span class="story-grow">Grow.</span>
@@ -128,11 +126,51 @@
                 </div>
               </div>
 
-              <!-- 3 Pillars Grid with 4 boxed services each -->
+              <!-- Services by pillar -->
               <div class="mega-menu-body">
                 <div class="row g-3 g-lg-4">
+                  <!-- Think -->
+                  <div class="col-lg-6 col-xl-3 mega-pillar-col">
+                    <div class="mega-pillar-header pillar-think">
+                      <div class="mega-pillar-icon"><i class="ti ti-bulb" aria-hidden="true"></i></div>
+                      <div>
+                        <h5 class="mega-pillar-title">Think <span class="mega-pillar-tagline">Strategy and consulting</span></h5>
+                      </div>
+                    </div>
+                    <div class="mega-cards-stack">
+                      <a href="service-details.html#digital-consulting" class="mega-service-box think-box">
+                        <div class="mega-box-icon"><i class="ti ti-map-2" aria-hidden="true"></i></div>
+                        <div class="mega-box-content">
+                          <span class="mega-box-title">IT &amp; Digital Consulting</span>
+                          <span class="mega-box-desc">Digital strategy and phased roadmaps</span>
+                        </div>
+                      </a>
+                      <a href="service-details.html#ai-readiness" class="mega-service-box think-box">
+                        <div class="mega-box-icon"><i class="ti ti-brain" aria-hidden="true"></i></div>
+                        <div class="mega-box-content">
+                          <span class="mega-box-title">AI Readiness Assessment</span>
+                          <span class="mega-box-desc">Assess which AI use cases are feasible today and what needs to change first.</span>
+                        </div>
+                      </a>
+                      <a href="service-details.html#platform-selection" class="mega-service-box think-box">
+                        <div class="mega-box-icon"><i class="ti ti-stack-2" aria-hidden="true"></i></div>
+                        <div class="mega-box-content">
+                          <span class="mega-box-title">Technology &amp; Platform Selection</span>
+                          <span class="mega-box-desc">Compare platform options against requirements, integration needs and total cost.</span>
+                        </div>
+                      </a>
+                      <a href="service-details.html#workflow-assessment" class="mega-service-box think-box">
+                        <div class="mega-box-icon"><i class="ti ti-list-check" aria-hidden="true"></i></div>
+                        <div class="mega-box-content">
+                          <span class="mega-box-title">Process &amp; Workflow Assessment</span>
+                          <span class="mega-box-desc">Map how work gets done and find the handoffs worth simplifying or automating.</span>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+
                   <!-- Pillar 1: Build -->
-                  <div class="col-lg-4 col-md-12 mega-pillar-col">
+                  <div class="col-lg-6 col-xl-3 mega-pillar-col">
                     <div class="mega-pillar-header pillar-build">
                       <div class="mega-pillar-icon"><i class="ti ti-code"></i></div>
                       <div>
@@ -176,7 +214,7 @@
                   </div>
 
                   <!-- Pillar 2: Automate -->
-                  <div class="col-lg-4 col-md-12 mega-pillar-col">
+                  <div class="col-lg-6 col-xl-3 mega-pillar-col">
                     <div class="mega-pillar-header pillar-automate">
                       <div class="mega-pillar-icon"><i class="ti ti-bolt"></i></div>
                       <div>
@@ -220,7 +258,7 @@
                   </div>
 
                   <!-- Pillar 3: Grow -->
-                  <div class="col-lg-4 col-md-12 mega-pillar-col">
+                  <div class="col-lg-6 col-xl-3 mega-pillar-col">
                     <div class="mega-pillar-header pillar-grow">
                       <div class="mega-pillar-icon"><i class="ti ti-trending-up"></i></div>
                       <div>
@@ -349,6 +387,12 @@
                 <select class="form-select" id="contact-subject" name="subject">
                   <option value="">Select a subject / service</option>
                   <option value="general">General Inquiry</option>
+                  <optgroup label="Think: Strategy &amp; Consulting">
+                    <option value="digital-consulting">IT &amp; Digital Consulting</option>
+                    <option value="ai-readiness">AI Readiness Assessment</option>
+                    <option value="platform-selection">Technology &amp; Platform Selection</option>
+                    <option value="workflow-assessment">Process &amp; Workflow Assessment</option>
+                  </optgroup>
                   <optgroup label="Build: Software, Web &amp; Apps">
                     <option value="crm">CRM Development</option>
                     <option value="webdev">Web Application Development</option>
@@ -434,5 +478,6 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/project-chat.js" defer></script>
 </body>
 </html>
