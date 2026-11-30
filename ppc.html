@@ -86,6 +86,7 @@
 <body>
 
   <!-- Navbar -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <nav class="navbar navbar-expand-lg fixed-top navbar-dark" id="mainNavbar" aria-label="Primary navigation">
     <div class="container">
       <a class="navbar-brand fw-bold" href="index.html">
@@ -140,7 +141,7 @@
                       </div>
                     </div>
                     <div class="mega-cards-stack">
-                      <a href="contact.html?service=crm" class="mega-service-box build-box">
+                      <a href="service-details.html#crm" class="mega-service-box build-box">
                         <div class="mega-box-icon"><i class="ti ti-users"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">CRM development</span>
@@ -148,7 +149,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="web-development.html" class="mega-service-box build-box">
+                      <a href="service-details.html#webdev" class="mega-service-box build-box">
                         <div class="mega-box-icon"><i class="ti ti-layout-dashboard"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">Web application development</span>
@@ -164,7 +165,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=mobile" class="mega-service-box build-box">
+                      <a href="service-details.html#mobile" class="mega-service-box build-box">
                         <div class="mega-box-icon"><i class="ti ti-device-mobile"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">Android and iOS development</span>
@@ -184,7 +185,7 @@
                       </div>
                     </div>
                     <div class="mega-cards-stack">
-                      <a href="contact.html?service=ai-solutions" class="mega-service-box automate-box">
+                      <a href="service-details.html#ai-solutions" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-brain"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">AI solutions development</span>
@@ -192,7 +193,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=mlops" class="mega-service-box automate-box">
+                      <a href="service-details.html#mlops" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-refresh"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">MLOps</span>
@@ -200,7 +201,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=chatbots" class="mega-service-box automate-box">
+                      <a href="service-details.html#chatbots" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-message-chatbot"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">AI chatbots and WhatsApp automation</span>
@@ -208,7 +209,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=workflow" class="mega-service-box automate-box">
+                      <a href="service-details.html#workflow" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-route"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">Workflow and process automation</span>
@@ -252,7 +253,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=video" class="mega-service-box grow-box">
+                      <a href="service-details.html#video" class="mega-service-box grow-box">
                         <div class="mega-box-icon"><i class="ti ti-video"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">AI video production</span>
@@ -260,7 +261,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=animation" class="mega-service-box grow-box">
+                      <a href="service-details.html#animation" class="mega-service-box grow-box">
                         <div class="mega-box-icon"><i class="ti ti-3d-cube-sphere"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">2D and 3D animation</span>
@@ -306,6 +307,8 @@
     </div>
   </nav>
 
+  <main id="main-content" tabindex="-1">
+
   <!-- Hero Section -->
   <section class="hero-section hero-inner">
     <div class="hero-shapes">
@@ -324,7 +327,7 @@
             </ol>
           </nav>
           <h1>Pay Per Click <span>Advertising</span></h1>
-          <p class="lead">Maximize your ROI with targeted PPC campaigns. We create data-driven advertising strategies that deliver instant results and measurable growth.</p>
+          <p class="lead">Plan and manage Google and Meta campaigns around a defined business goal. We align targeting, creative, landing pages, and conversion tracking so campaign decisions can be tied to lead or sales quality.</p>
           <a href="contact.html" class="btn btn-primary-custom">Launch Your PPC Campaign <i class="bi bi-arrow-right"></i></a>
         </div>
         <div class="col-lg-5 text-center d-none d-lg-block" data-aos="fade-left">
@@ -551,17 +554,30 @@
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="cta-section">
-    <div class="container" data-aos="zoom-in">
-      <h2>Ready to Skyrocket Your Ad Performance?</h2>
-      <p>Stop wasting ad spend. Let our PPC experts build campaigns that drive real, measurable results for your business.</p>
-      <div class="d-flex gap-3 justify-content-center flex-wrap">
-        <a href="contact.html" class="btn btn-white">Get a Free PPC Consultation</a>
-        <a href="contact.html" class="btn btn-outline-custom" style="border-color:#fff;color:#fff;">Contact Us</a>
+  <section class="section-padding" aria-labelledby="service-use-case">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <h2 class="section-title text-start" id="service-use-case">Illustrative Use Case</h2>
+          <h3 class="h5">Testing paid search for a home-services business</h3>
+          <p class="mb-0">A maintenance company could run separate campaigns for urgent repairs and planned servicing, with a landing page for each intent. Tracking qualified calls and bookings alongside ad spend would help the team decide where to shift budget.</p>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container" data-aos="zoom-in">
+      <h2>Get in Touch</h2>
+      <p>Share your target markets, advertising budget range, and what qualifies as a lead or sale.</p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="contact.html?service=ppc#contact-details" class="btn btn-white">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
@@ -570,12 +586,7 @@
         <div class="col-lg-4 col-md-6">
           <h5 class="mb-3"><a href="index.html"><img src="images/channel it 1.svg" alt="Channel IT" class="footer-logo-img"></a></h5>
           <p>We are a full-service digital marketing agency helping businesses achieve their online goals through innovative strategies and cutting-edge technology.</p>
-          <div class="social-links mt-3">
-            <a href="#"><i class="bi bi-facebook"></i></a>
-            <a href="#"><i class="bi bi-twitter-x"></i></a>
-            <a href="#"><i class="bi bi-linkedin"></i></a>
-            <a href="#"><i class="bi bi-instagram"></i></a>
-          </div>
+
         </div>
         <div class="col-lg-2 col-md-6">
           <h5>Quick Links</h5>
@@ -598,7 +609,7 @@
         <div class="col-lg-3 col-md-6">
           <h5>Contact Info</h5>
           <ul>
-            <li><i class="bi bi-geo-alt me-2"></i> 123 Digital Avenue, Tech City</li>
+
             <li><i class="bi bi-telephone me-2"></i> <a href="tel:+918299614581" style="color:inherit;text-decoration:none;">+91 82996 14581</a></li>
             <li><i class="bi bi-envelope me-2"></i> info@channelit.com</li>
             <li><i class="bi bi-clock me-2"></i> Mon-Fri: 9AM - 6PM</li>
@@ -606,7 +617,7 @@
         </div>
       </div>
       <div class="footer-bottom text-center">
-        <p>&copy; 2024 Channel IT. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        <p>&copy; 2024 Channel IT. All Rights Reserved.</p>
       </div>
     </div>
   </footer>

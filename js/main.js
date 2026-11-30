@@ -16,21 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('scroll', handleNavbarScroll);
   handleNavbarScroll();
 
-  // 2. Smooth scrolling for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-    anchor.addEventListener('click', function (e) {
-      var targetId = this.getAttribute('href');
-      if (targetId === '#' || targetId === '') return;
-      var targetEl = document.querySelector(targetId);
-      if (!targetEl) return;
-      e.preventDefault();
-      var navbarHeight = navbar ? navbar.offsetHeight : 0;
-      window.scrollTo({
-        top: targetEl.getBoundingClientRect().top + window.scrollY - navbarHeight,
-        behavior: 'smooth'
-      });
-    });
-  });
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // 3. Back to top button
   var backToTopBtn = document.querySelector('.back-to-top');
@@ -47,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', function (e) {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     });
   }
 
@@ -72,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     requestAnimationFrame(step);
   }
-  if (counters.length > 0) {
+  if (counters.length > 0 && !reducedMotion.matches && typeof IntersectionObserver !== 'undefined') {
     var counterObserver = new IntersectionObserver(function (entries, observer) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -89,21 +75,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var portfolioItems = document.querySelectorAll('.portfolio-item');
   filterButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      filterButtons.forEach(function (b) { b.classList.remove('active'); });
-      this.classList.add('active');
-      var filterValue = this.getAttribute('data-filter');
+      updateFilterButtons(filterButtons, btn);
+      var filterValue = btn.getAttribute('data-filter');
       portfolioItems.forEach(function (item) {
-        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-          item.style.opacity = '0';
-          item.style.display = '';
-          void item.offsetWidth;
-          item.style.transition = 'opacity 0.4s ease';
-          item.style.opacity = '1';
-        } else {
-          item.style.transition = 'opacity 0.3s ease';
-          item.style.opacity = '0';
-          setTimeout(function () { item.style.display = 'none'; }, 300);
-        }
+        item.hidden = filterValue !== 'all' && item.getAttribute('data-category') !== filterValue;
       });
     });
   });
@@ -113,8 +88,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var faqItems = document.querySelectorAll('.faq-item');
   faqTabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
-      faqTabs.forEach(function (t) { t.classList.remove('active'); });
-      this.classList.add('active');
+      updateFilterButtons(faqTabs, tab);
       var category = this.getAttribute('data-category');
       faqItems.forEach(function (item) {
         item.style.display = (category === 'all' || item.getAttribute('data-category') === category) ? '' : 'none';
@@ -122,13 +96,21 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  function updateFilterButtons(buttons, selected) {
+    buttons.forEach(function (button) {
+      var active = button === selected;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+
   // 7. Contact form validation
   var contactForm = document.querySelector('#contact-form');
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
       var isValid = true;
-      contactForm.querySelectorAll('.is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
-      contactForm.querySelectorAll('.form-error').forEach(function (el) { el.remove(); });
+      contactForm.querySelectorAll('.is-invalid').forEach(clearInvalid);
 
       var nameField = contactForm.querySelector('[name="name"]');
       if (nameField && nameField.value.trim().length < 2) { isValid = false; markInvalid(nameField, 'Please enter your name.'); }
@@ -140,52 +122,72 @@ document.addEventListener('DOMContentLoaded', function () {
       if (messageField && messageField.value.trim().length < 10) { isValid = false; markInvalid(messageField, 'Message must be at least 10 characters.'); }
 
       if (!isValid) {
-        e.preventDefault();
         var firstError = contactForm.querySelector('.is-invalid');
-        if (firstError) { firstError.focus(); firstError.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        if (firstError) { firstError.focus(); firstError.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center' }); }
+        return;
       }
+
+      var phone = contactForm.elements.phone.value.trim();
+      var subject = contactForm.elements.subject;
+      var title = subject.value ? subject.selectedOptions[0].text : 'General Inquiry';
+      var body = 'Name: ' + nameField.value.trim() + '\nEmail: ' + emailField.value.trim();
+      if (phone) body += '\nPhone: ' + phone;
+      body += '\n\n' + messageField.value.trim();
+      window.location.href = contactForm.action + '?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
     });
 
     function markInvalid(field, message) {
       field.classList.add('is-invalid');
       var errorEl = document.createElement('div');
       errorEl.className = 'form-error text-danger';
+      errorEl.id = field.id + '-error';
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', errorEl.id);
       errorEl.style.fontSize = '0.85rem';
       errorEl.style.marginTop = '0.25rem';
       errorEl.textContent = message;
       field.parentNode.insertBefore(errorEl, field.nextSibling);
     }
 
+    function clearInvalid(field) {
+      field.classList.remove('is-invalid');
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+      var error = document.getElementById(field.id + '-error');
+      if (error) error.remove();
+    }
+
     contactForm.addEventListener('input', function (e) {
-      if (e.target.classList.contains('is-invalid')) {
-        e.target.classList.remove('is-invalid');
-        var errorMsg = e.target.parentNode.querySelector('.form-error');
-        if (errorMsg) errorMsg.remove();
-      }
+      if (e.target.classList.contains('is-invalid')) clearInvalid(e.target);
     });
   }
 
   // 8. Mark the current destination in the shared navigation.
   var currentPath = window.location.pathname.split('/').pop() || 'index.html';
   if (navbar) {
-    var currentLink = navbar.querySelector(
-      '.nav-link[href="' + CSS.escape(currentPath) + '"], .mega-service-box[href="' + CSS.escape(currentPath) + '"]'
-    );
-    // The two web development cards share a page. Select Website development.
-    if (currentPath === 'web-development.html') {
-      var webLinks = navbar.querySelectorAll('.mega-service-box[href="web-development.html"]');
-      currentLink = webLinks[webLinks.length - 1];
+    function markCurrentNavigation() {
+      navbar.querySelectorAll('.nav-link.active, .mega-service-box.active').forEach(function (link) {
+        link.classList.remove('active');
+        link.removeAttribute('aria-current');
+      });
+      var destination = currentPath === 'service-details.html' ? currentPath + window.location.hash : currentPath;
+      var target = CSS.escape(destination);
+      var currentLink = navbar.querySelector('.nav-link[href="' + target + '"], .mega-service-box[href="' + target + '"]');
+      if (currentLink) {
+        currentLink.classList.add('active');
+        currentLink.setAttribute('aria-current', 'page');
+      }
+      if (currentPath === 'service-details.html' || (currentLink && currentLink.closest('.dropdown-mega'))) {
+        navbar.querySelector('#servicesMegaDropdown').classList.add('active');
+      }
     }
-    if (currentLink) {
-      currentLink.classList.add('active');
-      currentLink.setAttribute('aria-current', 'page');
-      var serviceGroup = currentLink.closest('.dropdown-mega');
-      if (serviceGroup) serviceGroup.querySelector('.dropdown-toggle').classList.add('active');
-    }
+
+    markCurrentNavigation();
+    if (currentPath === 'service-details.html') window.addEventListener('hashchange', markCurrentNavigation);
   }
 
   // 9. Initialize AOS
-  if (typeof AOS !== 'undefined') {
+  if (typeof AOS !== 'undefined' && !reducedMotion.matches) {
     AOS.init({
       duration: 800,
       once: true,
@@ -194,36 +196,15 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 10. Mobile menu close on link click
-  var navbarCollapse = document.querySelector('.navbar-collapse');
+  // Close the mobile navigation after selecting any destination.
+  var navbarCollapse = document.getElementById('navbarNav');
   if (navbarCollapse) {
-    document.querySelectorAll('.navbar-nav .nav-link').forEach(function (link) {
-      link.addEventListener('click', function () {
-        if (this.classList.contains('dropdown-toggle')) return;
-        if (navbarCollapse.classList.contains('show')) {
-          var bsCollapse = (typeof bootstrap !== 'undefined' && bootstrap.Collapse)
-            ? bootstrap.Collapse.getInstance(navbarCollapse) : null;
-          if (bsCollapse) { bsCollapse.hide(); } else { navbarCollapse.classList.remove('show'); }
-        }
-      });
+    navbarCollapse.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href]');
+      if (!link || link.classList.contains('dropdown-toggle') || !navbarCollapse.classList.contains('show')) return;
+      bootstrap.Collapse.getInstance(navbarCollapse)?.hide();
     });
   }
-
-  // 11. Nested dropdowns / submenus for mobile
-  document.querySelectorAll('.dropdown-submenu > a').forEach(function (toggle) {
-    toggle.addEventListener('click', function (e) {
-      if (window.innerWidth < 992) {
-        e.preventDefault();
-        e.stopPropagation();
-        var parent = this.parentElement;
-        var submenu = parent.querySelector('.dropdown-menu');
-        if (submenu) {
-          parent.classList.toggle('show');
-          submenu.classList.toggle('show');
-        }
-      }
-    });
-  });
 
   // 12. Service pillar filtering (Build. Automate. Grow.)
   var pillarFilterBtns = document.querySelectorAll('.btn-filter-pillar');
@@ -231,19 +212,10 @@ document.addEventListener('DOMContentLoaded', function () {
   if (pillarFilterBtns.length > 0 && pillarGroups.length > 0) {
     pillarFilterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        pillarFilterBtns.forEach(function (b) { b.classList.remove('active'); });
-        this.classList.add('active');
+        updateFilterButtons(pillarFilterBtns, btn);
         var filter = this.getAttribute('data-filter');
         pillarGroups.forEach(function (group) {
-          if (filter === 'all' || group.getAttribute('data-pillar') === filter) {
-            group.style.display = '';
-            group.style.opacity = '0';
-            void group.offsetWidth;
-            group.style.transition = 'opacity 0.3s ease';
-            group.style.opacity = '1';
-          } else {
-            group.style.display = 'none';
-          }
+          group.hidden = filter !== 'all' && group.getAttribute('data-pillar') !== filter;
         });
       });
     });
@@ -274,14 +246,4 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // 14. Mobile mega-menu link click handler (close menu when card clicked)
-  document.querySelectorAll('.mega-service-box, .mega-footer-link').forEach(function (box) {
-    box.addEventListener('click', function () {
-      if (navbarCollapse && navbarCollapse.classList.contains('show')) {
-        var bsCollapse = (typeof bootstrap !== 'undefined' && bootstrap.Collapse)
-          ? bootstrap.Collapse.getInstance(navbarCollapse) : null;
-        if (bsCollapse) { bsCollapse.hide(); } else { navbarCollapse.classList.remove('show'); }
-      }
-    });
-  });
 });

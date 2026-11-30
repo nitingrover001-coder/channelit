@@ -85,6 +85,7 @@
 <body>
 
   <!-- Navbar -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <nav class="navbar navbar-expand-lg fixed-top navbar-dark" id="mainNavbar" aria-label="Primary navigation">
     <div class="container">
       <a class="navbar-brand fw-bold" href="index.html">
@@ -139,7 +140,7 @@
                       </div>
                     </div>
                     <div class="mega-cards-stack">
-                      <a href="contact.html?service=crm" class="mega-service-box build-box">
+                      <a href="service-details.html#crm" class="mega-service-box build-box">
                         <div class="mega-box-icon"><i class="ti ti-users"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">CRM development</span>
@@ -147,7 +148,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="web-development.html" class="mega-service-box build-box">
+                      <a href="service-details.html#webdev" class="mega-service-box build-box">
                         <div class="mega-box-icon"><i class="ti ti-layout-dashboard"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">Web application development</span>
@@ -163,7 +164,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=mobile" class="mega-service-box build-box">
+                      <a href="service-details.html#mobile" class="mega-service-box build-box">
                         <div class="mega-box-icon"><i class="ti ti-device-mobile"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">Android and iOS development</span>
@@ -183,7 +184,7 @@
                       </div>
                     </div>
                     <div class="mega-cards-stack">
-                      <a href="contact.html?service=ai-solutions" class="mega-service-box automate-box">
+                      <a href="service-details.html#ai-solutions" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-brain"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">AI solutions development</span>
@@ -191,7 +192,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=mlops" class="mega-service-box automate-box">
+                      <a href="service-details.html#mlops" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-refresh"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">MLOps</span>
@@ -199,7 +200,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=chatbots" class="mega-service-box automate-box">
+                      <a href="service-details.html#chatbots" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-message-chatbot"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">AI chatbots and WhatsApp automation</span>
@@ -207,7 +208,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=workflow" class="mega-service-box automate-box">
+                      <a href="service-details.html#workflow" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-route"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">Workflow and process automation</span>
@@ -251,7 +252,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=video" class="mega-service-box grow-box">
+                      <a href="service-details.html#video" class="mega-service-box grow-box">
                         <div class="mega-box-icon"><i class="ti ti-video"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">AI video production</span>
@@ -259,7 +260,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=animation" class="mega-service-box grow-box">
+                      <a href="service-details.html#animation" class="mega-service-box grow-box">
                         <div class="mega-box-icon"><i class="ti ti-3d-cube-sphere"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">2D and 3D animation</span>
@@ -305,13 +306,15 @@
     </div>
   </nav>
 
+  <main id="main-content" tabindex="-1">
+
   <!-- Hero -->
   <section class="hero-section hero-inner">
     <div class="hero-shapes"><div class="shape shape-1"></div><div class="shape shape-2"></div></div>
     <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-8" data-aos="fade-right">
-          <nav class="breadcrumb-custom"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active">Contact</li></ol></nav>
+      <div class="row justify-content-center align-items-center">
+        <div class="col-lg-8" data-aos="fade-up">
+          <nav class="breadcrumb-custom"><ol class="breadcrumb justify-content-center"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active">Contact</li></ol></nav>
           <h1>Get In <span>Touch</span></h1>
           <p class="lead">Have a question or ready to start your project? We'd love to hear from you. Reach out and let's create something amazing together.</p>
         </div>
@@ -320,29 +323,30 @@
   </section>
 
   <!-- Contact Section -->
-  <section class="section-padding">
+  <section class="section-padding" id="contact-details">
     <div class="container">
       <div class="row g-5">
         <!-- Contact Form -->
         <div class="col-lg-7" data-aos="fade-right">
           <h3 class="mb-4">Send Us a Message</h3>
-          <form id="contact-form" class="contact-form">
+          <p>Fill out the form to open a draft in your email app.</p>
+          <form id="contact-form" class="contact-form" action="mailto:info@channelit.com" method="post" enctype="text/plain">
             <div class="row g-3">
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Full Name</label>
-                <input type="text" class="form-control" name="name" placeholder="John Doe" required>
+                <label class="form-label fw-semibold" for="contact-name">Full Name</label>
+                <input type="text" class="form-control" id="contact-name" name="name" autocomplete="name" placeholder="John Doe" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Email Address</label>
-                <input type="email" class="form-control" name="email" placeholder="john@example.com" required>
+                <label class="form-label fw-semibold" for="contact-email">Email Address</label>
+                <input type="email" class="form-control" id="contact-email" name="email" autocomplete="email" placeholder="john@example.com" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Phone Number</label>
-                <input type="tel" class="form-control" name="phone" placeholder="+91 82996 14581">
+                <label class="form-label fw-semibold" for="contact-phone">Phone Number</label>
+                <input type="tel" class="form-control" id="contact-phone" name="phone" autocomplete="tel" placeholder="+91 82996 14581">
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Subject</label>
-                <select class="form-select" name="subject">
+                <label class="form-label fw-semibold" for="contact-subject">Subject</label>
+                <select class="form-select" id="contact-subject" name="subject">
                   <option value="">Select a subject / service</option>
                   <option value="general">General Inquiry</option>
                   <optgroup label="Build: Software, Web &amp; Apps">
@@ -360,6 +364,7 @@
                   <optgroup label="Grow: Marketing &amp; Creative">
                     <option value="ppc">Meta and Google Ads (PPC)</option>
                     <option value="seo">SEO, AEO and GEO</option>
+                    <option value="local-seo">Local SEO</option>
                     <option value="video">AI Video Production</option>
                     <option value="animation">2D &amp; 3D Animation</option>
                   </optgroup>
@@ -367,11 +372,11 @@
                 </select>
               </div>
               <div class="col-12">
-                <label class="form-label fw-semibold">Message</label>
-                <textarea class="form-control" name="message" rows="5" placeholder="Tell us about your project or question..." required></textarea>
+                <label class="form-label fw-semibold" for="contact-message">Message</label>
+                <textarea class="form-control" id="contact-message" name="message" rows="5" placeholder="Tell us about your project or question..." required></textarea>
               </div>
               <div class="col-12">
-                <button type="submit" class="btn btn-primary-custom">Send Message <i class="bi bi-send ms-2"></i></button>
+                <button type="submit" class="btn btn-primary-custom">Open Email Draft <i class="bi bi-send ms-2"></i></button>
               </div>
             </div>
           </form>
@@ -381,44 +386,18 @@
         <div class="col-lg-5" data-aos="fade-left">
           <h3 class="mb-4">Contact Information</h3>
           <div class="contact-info-card">
-            <div class="info-icon"><i class="bi bi-geo-alt"></i></div>
-            <div><h6>Our Office</h6><p>123 Digital Avenue, Suite 400<br>Tech City, TC 10001</p></div>
-          </div>
-          <div class="contact-info-card">
             <div class="info-icon"><i class="bi bi-telephone"></i></div>
             <div><h6>Phone</h6><p><a href="tel:+918299614581" style="color:inherit;text-decoration:none;">+91 82996 14581</a></p></div>
           </div>
           <div class="contact-info-card">
             <div class="info-icon"><i class="bi bi-envelope"></i></div>
-            <div><h6>Email</h6><p>info@channelit.com</p></div>
+            <div><h6>Email</h6><p><a href="mailto:info@channelit.com">info@channelit.com</a></p></div>
           </div>
           <div class="contact-info-card">
             <div class="info-icon"><i class="bi bi-clock"></i></div>
             <div><h6>Business Hours</h6><p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday - Sunday: Closed</p></div>
           </div>
 
-          <div class="mt-4">
-            <h6 class="fw-bold mb-3">Follow Us</h6>
-            <div class="d-flex gap-2">
-              <a href="#" class="btn btn-outline-custom" style="width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;"><i class="bi bi-facebook"></i></a>
-              <a href="#" class="btn btn-outline-custom" style="width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;"><i class="bi bi-twitter-x"></i></a>
-              <a href="#" class="btn btn-outline-custom" style="width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;"><i class="bi bi-linkedin"></i></a>
-              <a href="#" class="btn btn-outline-custom" style="width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;"><i class="bi bi-instagram"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Map Placeholder -->
-  <section class="pb-5">
-    <div class="container">
-      <div class="map-placeholder" data-aos="fade-up">
-        <div class="text-center">
-          <i class="bi bi-geo-alt" style="font-size:3rem;"></i>
-          <p class="mt-2 mb-0 fw-semibold">Google Maps Integration</p>
-          <p class="text-muted small">Map will be displayed here</p>
         </div>
       </div>
     </div>
@@ -436,14 +415,16 @@
     </div>
   </section>
 
+  </main>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="row g-4">
-        <div class="col-lg-4 col-md-6"><h5><a href="index.html"><img src="images/channel it 1.svg" alt="Channel IT" class="footer-logo-img"></a></h5><p>Full-service digital marketing agency helping businesses achieve their online goals.</p><div class="social-links mt-3"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-twitter-x"></i></a><a href="#"><i class="bi bi-linkedin"></i></a><a href="#"><i class="bi bi-instagram"></i></a></div></div>
+        <div class="col-lg-4 col-md-6"><h5><a href="index.html"><img src="images/channel it 1.svg" alt="Channel IT" class="footer-logo-img"></a></h5><p>Full-service digital marketing agency helping businesses achieve their online goals.</p></div>
         <div class="col-lg-2 col-md-6"><h5>Quick Links</h5><ul><li><a href="index.html">Home</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
         <div class="col-lg-3 col-md-6"><h5>Services</h5><ul><li><a href="seo.html">SEO</a></li><li><a href="local-seo.html">Local SEO</a></li><li><a href="ppc.html">PPC Advertising</a></li><li><a href="web-development.html">Web Development</a></li></ul></div>
-        <div class="col-lg-3 col-md-6"><h5>Contact Info</h5><ul><li><i class="bi bi-geo-alt me-2"></i> 123 Digital Avenue, Tech City</li><li><i class="bi bi-telephone me-2"></i> <a href="tel:+918299614581" style="color:inherit;text-decoration:none;">+91 82996 14581</a></li><li><i class="bi bi-envelope me-2"></i> info@channelit.com</li></ul></div>
+        <div class="col-lg-3 col-md-6"><h5>Contact Info</h5><ul><li><i class="bi bi-telephone me-2"></i> <a href="tel:+918299614581" style="color:inherit;text-decoration:none;">+91 82996 14581</a></li><li><i class="bi bi-envelope me-2"></i> info@channelit.com</li></ul></div>
       </div>
       <div class="footer-bottom text-center"><p>&copy; 2024 Channel IT. All Rights Reserved.</p></div>
     </div>

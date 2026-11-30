@@ -1454,6 +1454,17 @@ h4, .h4 { font-size: var(--cit-fs-h4); }
   color: var(--cit-white);
 }
 
+.hero-inner .lead,
+.hero-inner .breadcrumb-item.active {
+  color: #f0edff;
+}
+
+.hero-inner .breadcrumb-item a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .hero-inner .hero-subtitle {
   max-width: 600px;
   margin-left: auto;
@@ -4202,4 +4213,31 @@ h4, .h4 { font-size: var(--cit-fs-h4); }
     font-size: 0.75em;
     color: #666;
   }
+}
+
+/* Give in-page targets room below the fixed navigation. */
+main [id] { scroll-margin-top: 5.5rem; }
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.75rem;
+  z-index: calc(var(--cit-z-navbar) + 1);
+  transform: translateY(-200%);
+  padding: 0.75rem 1rem;
+  background: var(--cit-white);
+  color: var(--cit-secondary);
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus { transform: none; }
+
+body:not([data-aos-easing]) [data-aos] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] { transition: none !important; }
 }

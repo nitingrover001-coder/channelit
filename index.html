@@ -108,6 +108,7 @@
 <body>
 
   <!-- ========== NAVBAR ========== -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <nav class="navbar navbar-expand-lg fixed-top navbar-dark" id="mainNavbar" aria-label="Primary navigation">
     <div class="container">
       <a class="navbar-brand fw-bold" href="index.html">
@@ -162,7 +163,7 @@
                       </div>
                     </div>
                     <div class="mega-cards-stack">
-                      <a href="contact.html?service=crm" class="mega-service-box build-box">
+                      <a href="service-details.html#crm" class="mega-service-box build-box">
                         <div class="mega-box-icon"><i class="ti ti-users"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">CRM development</span>
@@ -170,7 +171,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="web-development.html" class="mega-service-box build-box">
+                      <a href="service-details.html#webdev" class="mega-service-box build-box">
                         <div class="mega-box-icon"><i class="ti ti-layout-dashboard"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">Web application development</span>
@@ -186,7 +187,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=mobile" class="mega-service-box build-box">
+                      <a href="service-details.html#mobile" class="mega-service-box build-box">
                         <div class="mega-box-icon"><i class="ti ti-device-mobile"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">Android and iOS development</span>
@@ -206,7 +207,7 @@
                       </div>
                     </div>
                     <div class="mega-cards-stack">
-                      <a href="contact.html?service=ai-solutions" class="mega-service-box automate-box">
+                      <a href="service-details.html#ai-solutions" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-brain"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">AI solutions development</span>
@@ -214,7 +215,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=mlops" class="mega-service-box automate-box">
+                      <a href="service-details.html#mlops" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-refresh"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">MLOps</span>
@@ -222,7 +223,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=chatbots" class="mega-service-box automate-box">
+                      <a href="service-details.html#chatbots" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-message-chatbot"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">AI chatbots and WhatsApp automation</span>
@@ -230,7 +231,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=workflow" class="mega-service-box automate-box">
+                      <a href="service-details.html#workflow" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-route"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">Workflow and process automation</span>
@@ -274,7 +275,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=video" class="mega-service-box grow-box">
+                      <a href="service-details.html#video" class="mega-service-box grow-box">
                         <div class="mega-box-icon"><i class="ti ti-video"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">AI video production</span>
@@ -282,7 +283,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=animation" class="mega-service-box grow-box">
+                      <a href="service-details.html#animation" class="mega-service-box grow-box">
                         <div class="mega-box-icon"><i class="ti ti-3d-cube-sphere"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">2D and 3D animation</span>
@@ -327,6 +328,8 @@
       </div>
     </div>
   </nav>
+
+  <main id="main-content" tabindex="-1">
 
   <!-- ========== HERO SECTION ========== -->
   <section class="hero-section" id="hero">
@@ -457,14 +460,14 @@
 
         <!-- Pillar Filter Tabs -->
         <div class="services-filter-tabs d-inline-flex flex-wrap justify-content-center gap-2 mt-4 rounded-pill shadow-sm">
-          <button type="button" class="btn btn-sm btn-filter-pillar active rounded-pill px-3 py-2" data-filter="all">All Services (12)</button>
-          <button type="button" class="btn btn-sm btn-filter-pillar rounded-pill px-3 py-2" data-filter="build">
+          <button type="button" aria-pressed="true" class="btn btn-sm btn-filter-pillar active rounded-pill px-3 py-2" data-filter="all">All Services (12)</button>
+          <button type="button" aria-pressed="false" class="btn btn-sm btn-filter-pillar rounded-pill px-3 py-2" data-filter="build">
             <i class="ti ti-code me-1 text-primary"></i> 1. Build
           </button>
-          <button type="button" class="btn btn-sm btn-filter-pillar rounded-pill px-3 py-2" data-filter="automate">
+          <button type="button" aria-pressed="false" class="btn btn-sm btn-filter-pillar rounded-pill px-3 py-2" data-filter="automate">
             <i class="ti ti-bolt me-1 text-warning"></i> 2. Automate
           </button>
-          <button type="button" class="btn btn-sm btn-filter-pillar rounded-pill px-3 py-2" data-filter="grow">
+          <button type="button" aria-pressed="false" class="btn btn-sm btn-filter-pillar rounded-pill px-3 py-2" data-filter="grow">
             <i class="ti ti-trending-up me-1 text-success"></i> 3. Grow
           </button>
         </div>
@@ -487,7 +490,7 @@
               </div>
               <h5 class="service-title">CRM development</h5>
               <p class="service-desc">Custom CRMs built around your sales flow</p>
-              <a href="contact.html?service=crm" class="service-link">Get Started <i class="bi bi-arrow-right"></i></a>
+              <a href="service-details.html#crm" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-3 col-md-6">
@@ -497,7 +500,7 @@
               </div>
               <h5 class="service-title">Web application development</h5>
               <p class="service-desc">Scalable web apps and SaaS products</p>
-              <a href="web-development.html" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
+              <a href="service-details.html#webdev" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-3 col-md-6">
@@ -517,7 +520,7 @@
               </div>
               <h5 class="service-title">Android and iOS development</h5>
               <p class="service-desc">Native and cross-platform apps</p>
-              <a href="contact.html?service=mobile" class="service-link">Get Started <i class="bi bi-arrow-right"></i></a>
+              <a href="service-details.html#mobile" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
         </div>
@@ -540,7 +543,7 @@
               </div>
               <h5 class="service-title">AI solutions development</h5>
               <p class="service-desc">Copilots and custom AI that cut manual work</p>
-              <a href="contact.html?service=ai-solutions" class="service-link">Get Started <i class="bi bi-arrow-right"></i></a>
+              <a href="service-details.html#ai-solutions" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-3 col-md-6">
@@ -550,7 +553,7 @@
               </div>
               <h5 class="service-title">MLOps</h5>
               <p class="service-desc">Deploy and monitor ML models</p>
-              <a href="contact.html?service=mlops" class="service-link">Get Started <i class="bi bi-arrow-right"></i></a>
+              <a href="service-details.html#mlops" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-3 col-md-6">
@@ -560,7 +563,7 @@
               </div>
               <h5 class="service-title">AI chatbots &amp; WhatsApp automation</h5>
               <p class="service-desc">Answer and qualify leads 24/7</p>
-              <a href="contact.html?service=chatbots" class="service-link">Get Started <i class="bi bi-arrow-right"></i></a>
+              <a href="service-details.html#chatbots" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-3 col-md-6">
@@ -570,7 +573,7 @@
               </div>
               <h5 class="service-title">Workflow and process automation</h5>
               <p class="service-desc">Connect your tools, remove repeat tasks</p>
-              <a href="contact.html?service=workflow" class="service-link">Get Started <i class="bi bi-arrow-right"></i></a>
+              <a href="service-details.html#workflow" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
         </div>
@@ -613,7 +616,7 @@
               </div>
               <h5 class="service-title">AI video production</h5>
               <p class="service-desc">Ads and explainers in days</p>
-              <a href="contact.html?service=video" class="service-link">Get Started <i class="bi bi-arrow-right"></i></a>
+              <a href="service-details.html#video" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-3 col-md-6">
@@ -623,7 +626,7 @@
               </div>
               <h5 class="service-title">2D and 3D animation</h5>
               <p class="service-desc">Product demos and brand motion</p>
-              <a href="contact.html?service=animation" class="service-link">Get Started <i class="bi bi-arrow-right"></i></a>
+              <a href="service-details.html#animation" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
         </div>
@@ -761,25 +764,25 @@
         <div class="row g-4 text-center text-white py-5">
           <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="0">
             <div class="stat-item">
-              <span class="counter" data-target="500">0</span><span class="stat-suffix">+</span>
+              <span class="counter" data-target="500">500</span><span class="stat-suffix">+</span>
               <p class="stat-label">Clients Served</p>
             </div>
           </div>
           <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
             <div class="stat-item">
-              <span class="counter" data-target="1200">0</span><span class="stat-suffix">+</span>
+              <span class="counter" data-target="1200">1,200</span><span class="stat-suffix">+</span>
               <p class="stat-label">Projects Completed</p>
             </div>
           </div>
           <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
             <div class="stat-item">
-              <span class="counter" data-target="98">0</span><span class="stat-suffix">%</span>
+              <span class="counter" data-target="98">98</span><span class="stat-suffix">%</span>
               <p class="stat-label">Client Satisfaction</p>
             </div>
           </div>
           <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
             <div class="stat-item">
-              <span class="counter" data-target="10">0</span><span class="stat-suffix">+</span>
+              <span class="counter" data-target="10">10</span><span class="stat-suffix">+</span>
               <p class="stat-label">Years Experience</p>
             </div>
           </div>
@@ -876,6 +879,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- ========== FOOTER ========== -->
   <footer class="footer-section" id="footer">
     <div class="container">
@@ -885,13 +890,6 @@
             <img src="images/channel it 1.svg" alt="Channel IT" class="footer-logo-img">
           </a>
           <p class="text-footer-muted mb-4">We are a full-service digital marketing and web development agency dedicated to helping businesses build a powerful online presence and achieve sustainable growth.</p>
-          <div class="footer-social d-flex gap-3">
-            <a href="#" class="social-icon" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-            <a href="#" class="social-icon" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
-            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-            <a href="#" class="social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-            <a href="#" class="social-icon" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-          </div>
         </div>
         <div class="col-lg-2 col-md-6">
           <h6 class="footer-heading">Quick Links</h6>
@@ -916,11 +914,6 @@
           <h6 class="footer-heading">Contact Info</h6>
           <ul class="footer-contact">
             <li>
-              <i class="bi bi-geo-alt me-2 text-primary-custom"></i>
-              123 Digital Avenue, Suite 400<br>
-              <span class="ms-4">San Francisco, CA 94102</span>
-            </li>
-            <li>
               <i class="bi bi-telephone me-2 text-primary-custom"></i>
               <a href="tel:+918299614581">+91 82996 14581</a>
             </li>
@@ -935,10 +928,6 @@
       <div class="row align-items-center py-3">
         <div class="col-md-6 text-center text-md-start">
           <p class="text-footer-muted small mb-0">&copy; 2024 Channel IT. All rights reserved.</p>
-        </div>
-        <div class="col-md-6 text-center text-md-end">
-          <a href="#" class="text-footer-muted small me-3">Privacy Policy</a>
-          <a href="#" class="text-footer-muted small">Terms of Service</a>
         </div>
       </div>
     </div>

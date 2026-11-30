@@ -6,7 +6,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
     "contact.html", "faq.html", "local-seo.html", "portfolio.html",
-    "ppc.html", "seo.html", "web-development.html",
+    "ppc.html", "seo.html", "service-details.html", "web-development.html",
 )
 NAVIGATION = re.compile(r'^  <nav class="navbar\b.*?^  </nav>', re.M | re.S)
 

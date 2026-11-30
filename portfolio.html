@@ -68,6 +68,7 @@
 <body>
 
   <!-- Navbar -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <nav class="navbar navbar-expand-lg fixed-top navbar-dark" id="mainNavbar" aria-label="Primary navigation">
     <div class="container">
       <a class="navbar-brand fw-bold" href="index.html">
@@ -122,7 +123,7 @@
                       </div>
                     </div>
                     <div class="mega-cards-stack">
-                      <a href="contact.html?service=crm" class="mega-service-box build-box">
+                      <a href="service-details.html#crm" class="mega-service-box build-box">
                         <div class="mega-box-icon"><i class="ti ti-users"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">CRM development</span>
@@ -130,7 +131,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="web-development.html" class="mega-service-box build-box">
+                      <a href="service-details.html#webdev" class="mega-service-box build-box">
                         <div class="mega-box-icon"><i class="ti ti-layout-dashboard"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">Web application development</span>
@@ -146,7 +147,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=mobile" class="mega-service-box build-box">
+                      <a href="service-details.html#mobile" class="mega-service-box build-box">
                         <div class="mega-box-icon"><i class="ti ti-device-mobile"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">Android and iOS development</span>
@@ -166,7 +167,7 @@
                       </div>
                     </div>
                     <div class="mega-cards-stack">
-                      <a href="contact.html?service=ai-solutions" class="mega-service-box automate-box">
+                      <a href="service-details.html#ai-solutions" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-brain"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">AI solutions development</span>
@@ -174,7 +175,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=mlops" class="mega-service-box automate-box">
+                      <a href="service-details.html#mlops" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-refresh"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">MLOps</span>
@@ -182,7 +183,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=chatbots" class="mega-service-box automate-box">
+                      <a href="service-details.html#chatbots" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-message-chatbot"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">AI chatbots and WhatsApp automation</span>
@@ -190,7 +191,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=workflow" class="mega-service-box automate-box">
+                      <a href="service-details.html#workflow" class="mega-service-box automate-box">
                         <div class="mega-box-icon"><i class="ti ti-route"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">Workflow and process automation</span>
@@ -234,7 +235,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=video" class="mega-service-box grow-box">
+                      <a href="service-details.html#video" class="mega-service-box grow-box">
                         <div class="mega-box-icon"><i class="ti ti-video"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">AI video production</span>
@@ -242,7 +243,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="contact.html?service=animation" class="mega-service-box grow-box">
+                      <a href="service-details.html#animation" class="mega-service-box grow-box">
                         <div class="mega-box-icon"><i class="ti ti-3d-cube-sphere"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">2D and 3D animation</span>
@@ -288,13 +289,15 @@
     </div>
   </nav>
 
+  <main id="main-content" tabindex="-1">
+
   <!-- Hero -->
   <section class="hero-section hero-inner">
     <div class="hero-shapes"><div class="shape shape-1"></div><div class="shape shape-2"></div></div>
     <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-8" data-aos="fade-right">
-          <nav class="breadcrumb-custom"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active">Portfolio</li></ol></nav>
+      <div class="row justify-content-center align-items-center">
+        <div class="col-lg-8" data-aos="fade-up">
+          <nav class="breadcrumb-custom"><ol class="breadcrumb justify-content-center"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active">Portfolio</li></ol></nav>
           <h1>Our <span>Portfolio</span></h1>
           <p class="lead">Explore our latest projects and see how we've helped businesses achieve their digital goals.</p>
         </div>
@@ -307,11 +310,11 @@
     <div class="container">
       <!-- Filter Buttons -->
       <div class="portfolio-filters" data-aos="fade-up">
-        <button class="portfolio-filter-btn active" data-filter="all">All</button>
-        <button class="portfolio-filter-btn" data-filter="web-design">Web Design</button>
-        <button class="portfolio-filter-btn" data-filter="seo">SEO</button>
-        <button class="portfolio-filter-btn" data-filter="ppc">PPC</button>
-        <button class="portfolio-filter-btn" data-filter="branding">Branding</button>
+        <button type="button" aria-pressed="true" class="portfolio-filter-btn active" data-filter="all">All</button>
+        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="web-design">Web Design</button>
+        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="seo">SEO</button>
+        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="ppc">PPC</button>
+        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="branding">Branding</button>
       </div>
 
       <!-- Portfolio Grid -->
@@ -320,7 +323,6 @@
           <div class="portfolio-card">
             <div class="portfolio-img" style="background:linear-gradient(135deg,#6C63FF,#8B83FF);">
               <i class="bi bi-laptop"></i>
-              <div class="portfolio-overlay"><a href="#" class="btn btn-white btn-sm">View Details</a></div>
             </div>
             <div class="portfolio-body">
               <span class="badge-category">Web Design</span>
@@ -334,7 +336,6 @@
           <div class="portfolio-card">
             <div class="portfolio-img" style="background:linear-gradient(135deg,#10B981,#34D399);">
               <i class="bi bi-graph-up-arrow"></i>
-              <div class="portfolio-overlay"><a href="#" class="btn btn-white btn-sm">View Details</a></div>
             </div>
             <div class="portfolio-body">
               <span class="badge-category">SEO</span>
@@ -348,7 +349,6 @@
           <div class="portfolio-card">
             <div class="portfolio-img" style="background:linear-gradient(135deg,#F59E0B,#FBBF24);">
               <i class="bi bi-megaphone"></i>
-              <div class="portfolio-overlay"><a href="#" class="btn btn-white btn-sm">View Details</a></div>
             </div>
             <div class="portfolio-body">
               <span class="badge-category">PPC</span>
@@ -362,7 +362,6 @@
           <div class="portfolio-card">
             <div class="portfolio-img" style="background:linear-gradient(135deg,#EC4899,#F472B6);">
               <i class="bi bi-palette"></i>
-              <div class="portfolio-overlay"><a href="#" class="btn btn-white btn-sm">View Details</a></div>
             </div>
             <div class="portfolio-body">
               <span class="badge-category">Branding</span>
@@ -376,7 +375,6 @@
           <div class="portfolio-card">
             <div class="portfolio-img" style="background:linear-gradient(135deg,#3B82F6,#60A5FA);">
               <i class="bi bi-phone"></i>
-              <div class="portfolio-overlay"><a href="#" class="btn btn-white btn-sm">View Details</a></div>
             </div>
             <div class="portfolio-body">
               <span class="badge-category">Web Design</span>
@@ -390,7 +388,6 @@
           <div class="portfolio-card">
             <div class="portfolio-img" style="background:linear-gradient(135deg,#8B5CF6,#A78BFA);">
               <i class="bi bi-search"></i>
-              <div class="portfolio-overlay"><a href="#" class="btn btn-white btn-sm">View Details</a></div>
             </div>
             <div class="portfolio-body">
               <span class="badge-category">SEO</span>
@@ -404,7 +401,6 @@
           <div class="portfolio-card">
             <div class="portfolio-img" style="background:linear-gradient(135deg,#EF4444,#F87171);">
               <i class="bi bi-bullseye"></i>
-              <div class="portfolio-overlay"><a href="#" class="btn btn-white btn-sm">View Details</a></div>
             </div>
             <div class="portfolio-body">
               <span class="badge-category">PPC</span>
@@ -418,7 +414,6 @@
           <div class="portfolio-card">
             <div class="portfolio-img" style="background:linear-gradient(135deg,#14B8A6,#2DD4BF);">
               <i class="bi bi-cart3"></i>
-              <div class="portfolio-overlay"><a href="#" class="btn btn-white btn-sm">View Details</a></div>
             </div>
             <div class="portfolio-body">
               <span class="badge-category">Web Design</span>
@@ -432,7 +427,6 @@
           <div class="portfolio-card">
             <div class="portfolio-img" style="background:linear-gradient(135deg,#6366F1,#818CF8);">
               <i class="bi bi-brush"></i>
-              <div class="portfolio-overlay"><a href="#" class="btn btn-white btn-sm">View Details</a></div>
             </div>
             <div class="portfolio-body">
               <span class="badge-category">Branding</span>
@@ -471,14 +465,16 @@
     </div>
   </section>
 
+  </main>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="row g-4">
-        <div class="col-lg-4 col-md-6"><h5><a href="index.html"><img src="images/channel it 1.svg" alt="Channel IT" class="footer-logo-img"></a></h5><p>Full-service digital marketing agency helping businesses achieve their online goals.</p><div class="social-links mt-3"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-twitter-x"></i></a><a href="#"><i class="bi bi-linkedin"></i></a><a href="#"><i class="bi bi-instagram"></i></a></div></div>
+        <div class="col-lg-4 col-md-6"><h5><a href="index.html"><img src="images/channel it 1.svg" alt="Channel IT" class="footer-logo-img"></a></h5><p>Full-service digital marketing agency helping businesses achieve their online goals.</p></div>
         <div class="col-lg-2 col-md-6"><h5>Quick Links</h5><ul><li><a href="index.html">Home</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
         <div class="col-lg-3 col-md-6"><h5>Services</h5><ul><li><a href="seo.html">SEO</a></li><li><a href="local-seo.html">Local SEO</a></li><li><a href="ppc.html">PPC Advertising</a></li><li><a href="web-development.html">Web Development</a></li></ul></div>
-        <div class="col-lg-3 col-md-6"><h5>Contact Info</h5><ul><li><i class="bi bi-geo-alt me-2"></i> 123 Digital Avenue, Tech City</li><li><i class="bi bi-telephone me-2"></i> <a href="tel:+918299614581" style="color:inherit;text-decoration:none;">+91 82996 14581</a></li><li><i class="bi bi-envelope me-2"></i> info@channelit.com</li></ul></div>
+        <div class="col-lg-3 col-md-6"><h5>Contact Info</h5><ul><li><i class="bi bi-telephone me-2"></i> <a href="tel:+918299614581" style="color:inherit;text-decoration:none;">+91 82996 14581</a></li><li><i class="bi bi-envelope me-2"></i> info@channelit.com</li></ul></div>
       </div>
       <div class="footer-bottom text-center"><p>&copy; 2024 Channel IT. All Rights Reserved.</p></div>
     </div>
