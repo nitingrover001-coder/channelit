@@ -18,6 +18,33 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  var trustedCarousel = document.getElementById('trusted-carousel');
+  if (trustedCarousel) {
+    var logoTiles = trustedCarousel.querySelectorAll('.sample-logo');
+    var motionToggle = document.querySelector('.trusted-motion-toggle');
+    var motionLabel = motionToggle.querySelector('span');
+    var motionIcon = motionToggle.querySelector('i');
+    trustedCarousel.dataset.motion = 'playing';
+    motionToggle.hidden = false;
+    window.setInterval(function () {
+      if (reducedMotion.matches || document.hidden || trustedCarousel.dataset.motion !== 'playing'
+        || trustedCarousel.matches(':hover, :focus-within')) return;
+      var remaining = trustedCarousel.scrollWidth - trustedCarousel.clientWidth - trustedCarousel.scrollLeft;
+      if (remaining <= 2) {
+        trustedCarousel.scrollTo({left: 0, behavior: 'smooth'});
+      } else {
+        var step = logoTiles[1].offsetLeft - logoTiles[0].offsetLeft;
+        trustedCarousel.scrollBy({left: step, behavior: 'smooth'});
+      }
+    }, 4600);
+    motionToggle.addEventListener('click', function () {
+      var paused = trustedCarousel.dataset.motion === 'playing';
+      trustedCarousel.dataset.motion = paused ? 'paused' : 'playing';
+      motionLabel.textContent = paused ? 'Play carousel' : 'Pause carousel';
+      motionIcon.className = paused ? 'bi bi-play-fill' : 'bi bi-pause-fill';
+    });
+  }
+
   // 3. Back to top button
   var backToTopBtn = document.querySelector('.back-to-top');
   function handleBackToTop() {
