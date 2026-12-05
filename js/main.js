@@ -211,16 +211,21 @@ document.addEventListener('DOMContentLoaded', function () {
   var currentPath = window.location.pathname.split('/').pop() || 'index.html';
   if (navbar) {
     function markCurrentNavigation() {
-      navbar.querySelectorAll('.nav-link.active, .mega-service-box.active').forEach(function (link) {
+      navbar.querySelectorAll('.nav-link.active, .mega-service-box.active, .dropdown-item.active').forEach(function (link) {
         link.classList.remove('active');
         link.removeAttribute('aria-current');
       });
-      var destination = currentPath === 'service-details.html' ? currentPath + window.location.hash : currentPath;
+      var isBlogArticle = currentPath.startsWith('blog-');
+      var destination = isBlogArticle ? 'blogs.html' : currentPath;
+      if (currentPath === 'service-details.html') destination += window.location.hash;
       var target = CSS.escape(destination);
-      var currentLink = navbar.querySelector('.nav-link[href="' + target + '"], .mega-service-box[href="' + target + '"]');
+      var currentLink = navbar.querySelector('.nav-link[href="' + target + '"], .mega-service-box[href="' + target + '"], .dropdown-item[href="' + target + '"]');
       if (currentLink) {
         currentLink.classList.add('active');
-        currentLink.setAttribute('aria-current', 'page');
+        if (!isBlogArticle) currentLink.setAttribute('aria-current', 'page');
+        var dropdown = currentLink.closest('.dropdown-menu');
+        var dropdownToggle = dropdown && document.getElementById(dropdown.getAttribute('aria-labelledby'));
+        if (dropdownToggle) dropdownToggle.classList.add('active');
       }
       if (currentPath === 'service-details.html' || (currentLink && currentLink.closest('.dropdown-mega'))) {
         navbar.querySelector('#servicesMegaDropdown').classList.add('active');
@@ -238,6 +243,22 @@ document.addEventListener('DOMContentLoaded', function () {
       once: true,
       offset: 80,
       easing: 'ease-out-cubic'
+    });
+  }
+
+  var insightsToggle = document.getElementById('insightsDropdown');
+  if (insightsToggle && typeof bootstrap !== 'undefined') {
+    var insights = insightsToggle.closest('.dropdown');
+    var insightsMenu = insights.querySelector('.dropdown-menu');
+    var insightsDropdown = bootstrap.Dropdown.getOrCreateInstance(insightsToggle);
+    var desktopHover = window.matchMedia('(min-width: 992px) and (hover: hover)');
+    insights.addEventListener('pointerenter', function (event) {
+      if (event.pointerType === 'mouse' && desktopHover.matches) insightsDropdown.show();
+    });
+    insights.addEventListener('pointerleave', function (event) {
+      if (event.pointerType === 'mouse' && desktopHover.matches && !insightsMenu.contains(document.activeElement)) {
+        insightsDropdown.hide();
+      }
     });
   }
 

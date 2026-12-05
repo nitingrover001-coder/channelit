@@ -750,6 +750,10 @@ h4, .h4 { font-size: var(--cit-fs-h4); }
   background: var(--cit-light-bg);
 }
 
+@media (min-width: 992px) {
+  .dropdown-menu[aria-labelledby="insightsDropdown"] { margin-top: 0; }
+}
+
 /* Multi-level Dropdown / Submenu */
 .dropdown-submenu {
   position: relative;
