@@ -4899,7 +4899,79 @@ body:not([data-aos-easing]) [data-aos] {
 }
 
 /* Chatbot service page */
-.chatbot-workflow-image { width: 100%; border: 1px solid rgb(234 226 255 / 28%); }
+.chatbot-workflow-visual { position: relative; }
+.chatbot-workflow-image { display: block; width: 100%; border: 1px solid rgb(234 226 255 / 28%); }
+.chatbot-flow-dot { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chatbot-flow-dot {
+    position: absolute;
+    display: block;
+    top: 51%;
+    left: 17%;
+    width: clamp(4px, 1vw, 7px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #e8d9ff;
+    box-shadow: 0 0 0.45rem 0.12rem #a97aff;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .chatbot-flow-reply { animation: chatbot-flow-reply 4.8s linear infinite; }
+  .chatbot-flow-handoff {
+    background: #afffea;
+    box-shadow: 0 0 0.45rem 0.12rem #50d9c0;
+    animation: chatbot-flow-handoff 4.8s linear infinite;
+  }
+
+  .chatbot-flow-dot.chatbot-flow-trail {
+    animation-delay: 140ms;
+    transform: translate(-50%, -50%) scale(0.55);
+    filter: blur(0.5px);
+  }
+}
+
+@keyframes chatbot-flow-reply {
+  0% { left: 17%; top: 51%; opacity: 0; }
+  4% { opacity: 1; }
+  12% { left: 21.4%; top: 51%; opacity: 1; }
+  15% { opacity: 0; }
+  25% { left: 33.5%; top: 49.5%; opacity: 0; }
+  30% { left: 35.3%; top: 47.5%; opacity: 1; }
+  36% { left: 36%; top: 41%; }
+  42% { left: 39.2%; top: 38.4%; opacity: 1; }
+  45% { opacity: 0; }
+  54% { left: 52.7%; top: 38.4%; opacity: 0; }
+  57% { opacity: 1; }
+  63% { left: 57.5%; top: 38.4%; opacity: 1; }
+  66% { opacity: 0; }
+  74% { left: 70%; top: 38.4%; opacity: 0; }
+  78% { left: 72.6%; top: 41%; opacity: 1; }
+  85% { left: 73%; top: 46.5%; }
+  92% { left: 76.4%; top: 50.5%; opacity: 1; }
+  96%, 100% { left: 76.4%; top: 50.5%; opacity: 0; }
+}
+
+@keyframes chatbot-flow-handoff {
+  0% { left: 17%; top: 51%; opacity: 0; }
+  12%, 15% { left: 21.4%; top: 51%; opacity: 0; }
+  25% { left: 33.5%; top: 52.7%; opacity: 0; }
+  30% { left: 36.2%; top: 55.5%; opacity: 1; }
+  36% { left: 37.9%; top: 60.7%; }
+  42% { left: 40.5%; top: 63.1%; }
+  48% { left: 44%; top: 63.1%; opacity: 1; }
+  51% { opacity: 0; }
+  63% { left: 58.5%; top: 63.1%; opacity: 0; }
+  66% { opacity: 1; }
+  77% { left: 70%; top: 63.1%; }
+  81% { left: 72.5%; top: 60%; }
+  85% { left: 73%; top: 54.4%; }
+  92% { left: 76.4%; top: 50.5%; opacity: 1; }
+  96%, 100% { left: 76.4%; top: 50.5%; opacity: 0; }
+}
+
 .chatbot-demo-panel { background: #f7f5ff; }
 .chatbot-demo-option { border: 1px solid #c6b6ee; color: #412986; }
 .chatbot-demo-option:hover,
