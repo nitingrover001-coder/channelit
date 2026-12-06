@@ -5,7 +5,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
-    "blogs.html", "contact.html", "faq.html", "local-seo.html", "portfolio.html",
+    "ai-chatbots-whatsapp-automation.html", "blogs.html", "contact.html", "faq.html", "local-seo.html", "portfolio.html",
     "ppc.html", "seo.html", "service-details.html", "web-development.html",
     *(page.name for page in sorted(ROOT.glob("blog-*.html"))),
 )
