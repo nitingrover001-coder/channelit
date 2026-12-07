@@ -364,7 +364,10 @@
             </div>
           </li>
           <li class="nav-item dropdown">
-            <button class="nav-link dropdown-toggle" type="button" id="insightsDropdown" data-bs-toggle="dropdown" aria-expanded="false">Insights</button>
+            <button class="nav-link dropdown-toggle d-inline-flex align-items-center gap-1" type="button" id="insightsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+              <span>Insights</span>
+              <i class="ti ti-chevron-down mega-chevron" aria-hidden="true"></i>
+            </button>
             <ul class="dropdown-menu" aria-labelledby="insightsDropdown">
               <li><a class="dropdown-item" href="blogs.html">Blogs</a></li>
               <li><a class="dropdown-item" href="portfolio.html">Our Work</a></li>
@@ -540,7 +543,7 @@
   <!-- ========== SERVICES SECTION ========== -->
   <section class="services-section section-padding" id="services">
     <div class="container">
-      <div class="text-center mb-5" data-aos="fade-up">
+      <div class="text-center mb-4" data-aos="fade-up">
         <h2 class="section-heading">
           <span class="services-think-accent">Think.</span>
           <span style="color: #6C63FF;">Build.</span>
@@ -550,236 +553,150 @@
         <p class="section-subtitle mx-auto">
           AI-powered software, smart automation, and marketing that gets you found.
         </p>
-
-        <!-- Pillar Filter Tabs -->
-        <div class="services-filter-tabs d-inline-flex flex-wrap justify-content-center gap-2 mt-4 rounded-pill shadow-sm">
-          <button type="button" aria-pressed="true" class="btn btn-sm btn-filter-pillar active rounded-pill px-3 py-2" data-filter="all">All Services</button>
-          <button type="button" aria-pressed="false" class="btn btn-sm btn-filter-pillar rounded-pill px-3 py-2" data-filter="think">
-            <i class="ti ti-bulb me-1 services-think-accent" aria-hidden="true"></i> 1. Think
-          </button>
-          <button type="button" aria-pressed="false" class="btn btn-sm btn-filter-pillar rounded-pill px-3 py-2" data-filter="build">
-            <i class="ti ti-code me-1 text-primary"></i> 2. Build
-          </button>
-          <button type="button" aria-pressed="false" class="btn btn-sm btn-filter-pillar rounded-pill px-3 py-2" data-filter="automate">
-            <i class="ti ti-bolt me-1 text-warning"></i> 3. Automate
-          </button>
-          <button type="button" aria-pressed="false" class="btn btn-sm btn-filter-pillar rounded-pill px-3 py-2" data-filter="grow">
-            <i class="ti ti-trending-up me-1 text-success"></i> 4. Grow
-          </button>
-        </div>
       </div>
-
-      <!-- Think -->
-      <div class="service-pillar-group mb-5" data-pillar="think" data-aos="fade-up">
-        <div class="service-pillar-banner banner-think mb-4">
-          <div class="pillar-banner-icon icon-think"><i class="ti ti-bulb" aria-hidden="true"></i></div>
-          <div>
-            <h4 class="mb-0 fw-bold">Think</h4>
-            <small class="text-muted">Strategy and consulting</small>
-          </div>
-        </div>
-        <div class="row g-4">
-          <div class="col-lg-3 col-md-6">
-            <div class="service-card card-pillar-think h-100">
-              <div class="service-icon icon-think"><i class="ti ti-map-2" aria-hidden="true"></i></div>
-              <h5 class="service-title">IT &amp; Digital Consulting</h5>
-              <p class="service-think-topic">Digital strategy and roadmaps</p>
-              <p class="service-desc">Build a digital roadmap tied to business priorities, budget and delivery capacity.</p>
-              <a href="service-details.html#digital-consulting" class="service-link">Learn More <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6">
-            <div class="service-card card-pillar-think h-100">
-              <div class="service-icon icon-think"><i class="ti ti-brain" aria-hidden="true"></i></div>
-              <h5 class="service-title">AI Readiness Assessment</h5>
-              <p class="service-desc">Assess which AI use cases are feasible today and what needs to change first.</p>
-              <a href="service-details.html#ai-readiness" class="service-link">Learn More <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6">
-            <div class="service-card card-pillar-think h-100">
-              <div class="service-icon icon-think"><i class="ti ti-stack-2" aria-hidden="true"></i></div>
-              <h5 class="service-title">Technology &amp; Platform Selection</h5>
-              <p class="service-desc">Compare platform options against requirements, integration needs and total cost.</p>
-              <a href="service-details.html#platform-selection" class="service-link">Learn More <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6">
-            <div class="service-card card-pillar-think h-100">
-              <div class="service-icon icon-think"><i class="ti ti-list-check" aria-hidden="true"></i></div>
-              <h5 class="service-title">Process &amp; Workflow Assessment</h5>
-              <p class="service-desc">Map how work gets done and find the handoffs worth simplifying or automating.</p>
-              <a href="service-details.html#workflow-assessment" class="service-link">Learn More <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Build -->
-      <div class="service-pillar-group mb-5" data-pillar="build" data-aos="fade-up">
-        <div class="service-pillar-banner banner-build mb-4">
-          <div class="pillar-banner-icon icon-build"><i class="ti ti-code"></i></div>
-          <div>
-            <h4 class="mb-0 fw-bold" style="color: #1A1A2E;">Build</h4>
-            <small class="text-muted">Software, web and apps</small>
-          </div>
-        </div>
-        <div class="row g-4">
-          <div class="col-lg-3 col-md-6">
-            <div class="service-card card-pillar-build h-100">
-              <div class="service-icon icon-violet">
-                <i class="ti ti-users"></i>
-              </div>
-              <h5 class="service-title">CRM development</h5>
-              <p class="service-desc">Custom CRMs built around your sales flow</p>
-              <a href="service-details.html#crm" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6">
-            <div class="service-card card-pillar-build h-100">
-              <div class="service-icon icon-violet">
-                <i class="ti ti-layout-dashboard"></i>
-              </div>
-              <h5 class="service-title">Web application development</h5>
-              <p class="service-desc">Scalable web apps and SaaS products</p>
-              <a href="service-details.html#webdev" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6">
-            <div class="service-card card-pillar-build h-100">
-              <div class="service-icon icon-violet">
-                <i class="ti ti-world"></i>
-              </div>
-              <h5 class="service-title">Website development</h5>
-              <p class="service-desc">Fast sites built to convert visitors</p>
-              <a href="web-development.html" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6">
-            <div class="service-card card-pillar-build h-100">
-              <div class="service-icon icon-violet">
-                <i class="ti ti-device-mobile"></i>
-              </div>
-              <h5 class="service-title">Android and iOS development</h5>
-              <p class="service-desc">Native and cross-platform apps</p>
-              <a href="service-details.html#mobile" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Automate -->
-      <div class="service-pillar-group mb-5" data-pillar="automate" data-aos="fade-up">
-        <div class="service-pillar-banner banner-automate mb-4">
-          <div class="pillar-banner-icon icon-automate"><i class="ti ti-bolt"></i></div>
-          <div>
-            <h4 class="mb-0 fw-bold" style="color: #1A1A2E;">Automate</h4>
-            <small class="text-muted">AI and workflow automation</small>
-          </div>
-        </div>
-        <div class="row g-4">
-          <div class="col-lg-3 col-md-6">
-            <div class="service-card card-pillar-automate h-100">
-              <div class="service-icon icon-orange">
-                <i class="ti ti-brain"></i>
-              </div>
-              <h5 class="service-title">AI solutions development</h5>
-              <p class="service-desc">Copilots and custom AI that cut manual work</p>
-              <a href="service-details.html#ai-solutions" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6">
-            <div class="service-card card-pillar-automate h-100">
-              <div class="service-icon icon-orange">
-                <i class="ti ti-refresh"></i>
-              </div>
-              <h5 class="service-title">MLOps</h5>
-              <p class="service-desc">Deploy and monitor ML models</p>
-              <a href="service-details.html#mlops" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6">
-            <div class="service-card card-pillar-automate h-100">
-              <div class="service-icon icon-orange">
-                <i class="ti ti-message-chatbot"></i>
-              </div>
-              <h5 class="service-title">AI chatbots &amp; WhatsApp automation</h5>
-              <p class="service-desc">Answer and qualify leads 24/7</p>
-              <a href="ai-chatbots-whatsapp-automation.html" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6">
-            <div class="service-card card-pillar-automate h-100">
-              <div class="service-icon icon-orange">
-                <i class="ti ti-route"></i>
-              </div>
-              <h5 class="service-title">Workflow and process automation</h5>
-              <p class="service-desc">Connect your tools, remove repeat tasks</p>
-              <a href="service-details.html#workflow" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Grow -->
-      <div class="service-pillar-group" data-pillar="grow" data-aos="fade-up">
-        <div class="service-pillar-banner banner-grow mb-4">
-          <div class="pillar-banner-icon icon-grow"><i class="ti ti-trending-up"></i></div>
-          <div>
-            <h4 class="mb-0 fw-bold" style="color: #1A1A2E;">Grow</h4>
-            <small class="text-muted">Marketing and creative</small>
-          </div>
-        </div>
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-5 g-4">
-          <div class="col">
-            <div class="service-card card-pillar-grow h-100">
-              <div class="service-icon icon-teal">
-                <i class="ti ti-target-arrow"></i>
-              </div>
-              <h5 class="service-title">Meta and Google ads</h5>
-              <p class="service-desc">Performance campaigns focused on ROI</p>
-              <a href="ppc.html" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-          <div class="col">
-            <div class="service-card card-pillar-grow h-100">
-              <div class="service-icon icon-teal">
-                <i class="ti ti-search"></i>
-              </div>
-              <h5 class="service-title">SEO, AEO and GEO</h5>
-              <p class="service-desc">Rank on Google, get cited by AI</p>
-              <a href="seo.html" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-          <div class="col">
-            <div class="service-card card-pillar-grow h-100">
-              <div class="service-icon icon-teal"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
-              <h5 class="service-title">Local SEO</h5>
-              <p class="service-desc">Help nearby customers find your business</p>
-              <a href="local-seo.html" class="service-link">Learn More <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </div>
-          </div>
-          <div class="col">
-            <div class="service-card card-pillar-grow h-100">
-              <div class="service-icon icon-teal">
-                <i class="ti ti-video"></i>
-              </div>
-              <h5 class="service-title">AI video production</h5>
-              <p class="service-desc">Ads and explainers in days</p>
-              <a href="service-details.html#video" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-          <div class="col">
-            <div class="service-card card-pillar-grow h-100">
-              <div class="service-icon icon-teal">
-                <i class="ti ti-3d-cube-sphere"></i>
-              </div>
-              <h5 class="service-title">2D and 3D animation</h5>
-              <p class="service-desc">Product demos and brand motion</p>
-              <a href="service-details.html#animation" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
+      <div class="service-category-grid">
+        <details class="service-category-card service-category-think" name="home-services">
+          <summary>
+            <span class="service-category-icon" aria-hidden="true"><i class="ti ti-bulb"></i></span>
+            <span class="service-category-title">Think</span>
+            <span class="service-category-description">Strategy and consulting</span>
+            <span class="service-category-action">View services <i class="bi bi-chevron-down" aria-hidden="true"></i></span>
+          </summary>
+          <ul class="service-category-links">
+            <li>
+              <a href="service-details.html#digital-consulting">
+                <span class="service-category-link-title">IT &amp; Digital Consulting<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Digital strategy and roadmaps · Build a digital roadmap tied to business priorities, budget and delivery capacity.</span>
+              </a>
+            </li>
+            <li>
+              <a href="service-details.html#ai-readiness">
+                <span class="service-category-link-title">AI Readiness Assessment<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Assess which AI use cases are feasible today and what needs to change first.</span>
+              </a>
+            </li>
+            <li>
+              <a href="service-details.html#platform-selection">
+                <span class="service-category-link-title">Technology &amp; Platform Selection<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Compare platform options against requirements, integration needs and total cost.</span>
+              </a>
+            </li>
+            <li>
+              <a href="service-details.html#workflow-assessment">
+                <span class="service-category-link-title">Process &amp; Workflow Assessment<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Map how work gets done and find the handoffs worth simplifying or automating.</span>
+              </a>
+            </li>
+          </ul>
+        </details>
+        <details class="service-category-card service-category-build" name="home-services">
+          <summary>
+            <span class="service-category-icon" aria-hidden="true"><i class="ti ti-code"></i></span>
+            <span class="service-category-title">Build</span>
+            <span class="service-category-description">Software, websites and apps</span>
+            <span class="service-category-action">View services <i class="bi bi-chevron-down" aria-hidden="true"></i></span>
+          </summary>
+          <ul class="service-category-links">
+            <li>
+              <a href="service-details.html#crm">
+                <span class="service-category-link-title">CRM development<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Custom CRMs built around your sales flow</span>
+              </a>
+            </li>
+            <li>
+              <a href="service-details.html#webdev">
+                <span class="service-category-link-title">Web application development<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Scalable web apps and SaaS products</span>
+              </a>
+            </li>
+            <li>
+              <a href="web-development.html">
+                <span class="service-category-link-title">Website development<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Fast sites built to convert visitors</span>
+              </a>
+            </li>
+            <li>
+              <a href="service-details.html#mobile">
+                <span class="service-category-link-title">Android and iOS development<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Native and cross-platform apps</span>
+              </a>
+            </li>
+          </ul>
+        </details>
+        <details class="service-category-card service-category-automate" name="home-services">
+          <summary>
+            <span class="service-category-icon" aria-hidden="true"><i class="ti ti-bolt"></i></span>
+            <span class="service-category-title">Automate</span>
+            <span class="service-category-description">AI and workflow automation</span>
+            <span class="service-category-action">View services <i class="bi bi-chevron-down" aria-hidden="true"></i></span>
+          </summary>
+          <ul class="service-category-links">
+            <li>
+              <a href="service-details.html#ai-solutions">
+                <span class="service-category-link-title">AI solutions development<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Copilots and custom AI that cut manual work</span>
+              </a>
+            </li>
+            <li>
+              <a href="service-details.html#mlops">
+                <span class="service-category-link-title">MLOps<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Deploy and monitor ML models</span>
+              </a>
+            </li>
+            <li>
+              <a href="ai-chatbots-whatsapp-automation.html">
+                <span class="service-category-link-title">AI chatbots &amp; WhatsApp automation<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Answer and qualify leads 24/7</span>
+              </a>
+            </li>
+            <li>
+              <a href="service-details.html#workflow">
+                <span class="service-category-link-title">Workflow and process automation<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Connect your tools, remove repeat tasks</span>
+              </a>
+            </li>
+          </ul>
+        </details>
+        <details class="service-category-card service-category-grow" name="home-services">
+          <summary>
+            <span class="service-category-icon" aria-hidden="true"><i class="ti ti-trending-up"></i></span>
+            <span class="service-category-title">Grow</span>
+            <span class="service-category-description">Marketing and creative</span>
+            <span class="service-category-action">View services <i class="bi bi-chevron-down" aria-hidden="true"></i></span>
+          </summary>
+          <ul class="service-category-links">
+            <li>
+              <a href="ppc.html">
+                <span class="service-category-link-title">Meta and Google ads<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Performance campaigns focused on ROI</span>
+              </a>
+            </li>
+            <li>
+              <a href="seo.html">
+                <span class="service-category-link-title">SEO, AEO and GEO<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Rank on Google, get cited by AI</span>
+              </a>
+            </li>
+            <li>
+              <a href="local-seo.html">
+                <span class="service-category-link-title">Local SEO<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Help nearby customers find your business</span>
+              </a>
+            </li>
+            <li>
+              <a href="service-details.html#video">
+                <span class="service-category-link-title">AI video production<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Ads and explainers in days</span>
+              </a>
+            </li>
+            <li>
+              <a href="service-details.html#animation">
+                <span class="service-category-link-title">2D and 3D animation<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                <span class="service-category-link-desc">Product demos and brand motion</span>
+              </a>
+            </li>
+          </ul>
+        </details>
       </div>
     </div>
   </section>
@@ -1018,11 +935,8 @@
         <div class="row align-items-center justify-content-center text-center py-5" data-aos="zoom-in">
           <div class="col-lg-8">
             <h2 class="text-white fw-bold mb-3 display-6">Ready to Grow Your Business?</h2>
-            <p class="text-white-50 mb-4 lead">Let's discuss how we can help you achieve your digital marketing goals and take your business to the next level.</p>
-            <div class="d-flex flex-wrap justify-content-center gap-3">
-              <a href="contact.html" class="btn btn-light btn-lg px-5 py-3 fw-semibold text-primary-custom">Get a Free Consultation</a>
-              <a href="contact.html" class="btn btn-outline-light btn-lg px-5 py-3">Contact Us</a>
-            </div>
+            <p class="text-white-50 mb-4 lead">What would make the biggest difference to your business right now? Let’s turn that goal into a clear plan and a practical first step.</p>
+            <a href="contact.html" class="btn btn-light btn-lg px-5 py-3 fw-semibold text-primary-custom">Contact Us</a>
           </div>
         </div>
       </div>

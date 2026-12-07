@@ -279,21 +279,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 12. Service pillar filtering (Build. Automate. Grow.)
-  var pillarFilterBtns = document.querySelectorAll('.btn-filter-pillar');
-  var pillarGroups = document.querySelectorAll('.service-pillar-group');
-  if (pillarFilterBtns.length > 0 && pillarGroups.length > 0) {
-    pillarFilterBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        updateFilterButtons(pillarFilterBtns, btn);
-        var filter = this.getAttribute('data-filter');
-        pillarGroups.forEach(function (group) {
-          group.hidden = filter !== 'all' && group.getAttribute('data-pillar') !== filter;
-        });
-      });
-    });
-  }
-
   // 13. Auto-select contact form service from URL params (?service=...)
   var urlParams = new URLSearchParams(window.location.search);
   var serviceParam = urlParams.get('service');
