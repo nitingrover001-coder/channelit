@@ -4988,3 +4988,73 @@ body:not([data-aos-easing]) [data-aos] {
 .chatbot-demo-visitor { margin-inline-start: auto; background: #e7defe; }
 .chatbot-demo-reply { background: #fff; border: 1px solid #e4def1; }
 .chatbot-workflow-steps > li { padding: 0.75rem 0; border-bottom: 1px solid #ede9f6; }
+
+/* Full-width artwork for illustrated service pages. */
+.service-hero-copy,
+.service-hero-art { position: relative; z-index: 1; }
+
+.service-hero-art {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.service-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgb(225 211 255 / 32%);
+  border-radius: clamp(0.9rem, 2vw, 1.55rem);
+  box-shadow: 0 1.25rem 3rem -1.2rem rgb(12 7 34 / 65%);
+}
+
+.service-feature-visual {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 39rem;
+  aspect-ratio: 3 / 2;
+  margin-inline: auto;
+  border: 1px solid #d9ccff;
+  border-radius: 1.4rem;
+  background:
+    radial-gradient(ellipse at 66% 75%, #e1dcff, transparent 65%),
+    radial-gradient(ellipse at 21% 26%, #e7f6ff, transparent 60%),
+    #f7f2ff;
+}
+
+.service-feature-visual::before,
+.service-feature-visual::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  aspect-ratio: 1;
+  border: 1px solid rgb(118 84 220 / 21%);
+  border-radius: 50%;
+  width: 52%;
+}
+
+.service-feature-visual::after {
+  width: 68%;
+  border-style: dashed;
+}
+
+.service-feature-visual > .bi {
+  display: grid;
+  place-items: center;
+  width: 32%;
+  aspect-ratio: 1;
+  border: 1px solid #bdadff;
+  border-radius: 28%;
+  background: linear-gradient(145deg, #fff, #e9ddff);
+  box-shadow: 0 0.85rem 2.2rem #6f52ba35;
+  color: #4d329b;
+  font-size: clamp(2.5rem, 7vw, 5.1rem);
+  line-height: 1;
+}
+
+@media (min-width: 992px) {
+  .service-hero-art { max-width: none; }
+}

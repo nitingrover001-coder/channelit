@@ -208,6 +208,12 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // 8. Mark the current destination in the shared navigation.
+  var localFile = window.location.protocol === 'file:';
+  if (localFile) {
+    document.querySelectorAll('a[href="./"], a[href^="./#"]').forEach(function (link) {
+      link.setAttribute('href', 'index.html' + link.getAttribute('href').slice(2));
+    });
+  }
   var currentPath = window.location.pathname.split('/').pop() || 'index.html';
   if (navbar) {
     function markCurrentNavigation() {
@@ -217,6 +223,7 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       var isBlogArticle = currentPath.startsWith('blog-');
       var destination = isBlogArticle ? 'blogs.html' : currentPath;
+      if (currentPath === 'index.html' && !localFile) destination = './';
       if (currentPath === 'service-details.html') destination += window.location.hash;
       var target = CSS.escape(destination);
       var currentLink = navbar.querySelector('.nav-link[href="' + target + '"], .mega-service-box[href="' + target + '"], .dropdown-item[href="' + target + '"]');
