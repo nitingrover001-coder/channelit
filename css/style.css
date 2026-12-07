@@ -1469,6 +1469,19 @@ h4, .h4 { font-size: var(--cit-fs-h4); }
   text-underline-offset: 0.2em;
 }
 
+.hero-inner .contact-breadcrumb .breadcrumb-item a {
+  color: #dfd7f2;
+  text-decoration: none;
+}
+
+.hero-inner .contact-breadcrumb .breadcrumb-item a[aria-current="page"] {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.hero-inner .contact-breadcrumb .breadcrumb-item a:hover { text-decoration: underline; }
+
 .hero-inner .hero-subtitle {
   max-width: 600px;
   margin-left: auto;
