@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Website development",
+    "url": "web-development.html",
+    "content": "Build. Channel IT scopes responsive service websites and online stores around outcomes such as quote requests, bookings or purchases. Work can include content structure, responsive design, forms, integrations, testing and launch support. Ask what visitors should do and what website, content or systems already exist. Example, illustrative: a B2B supplier organizes products by application and adds quote forms on product pages."
+  },
+  {
+    "title": "AI chatbots and WhatsApp automation",
+    "url": "ai-chatbots-whatsapp-automation.html",
+    "content": "Automate. Channel IT can build website and WhatsApp assistants using approved answers, lead qualification, booking calendar lookups and human handoff. Workflows may route enquiries into a CRM and record handoffs. For delayed Meta Ads responses, ask whether leads arrive in WhatsApp or Meta lead forms. For lead forms, a possible first workflow is to connect form submissions to a WhatsApp follow-up for contacts who have opted in, ask qualifying questions and route replies to staff. Scope depends on existing tools and permissions. The public demo uses fictional information and preset responses."
+  },
+  {
+    "title": "SEO, AEO and GEO",
+    "url": "seo.html",
+    "content": "Grow. Channel IT reviews crawlability, indexing, technical SEO, service content and internal links. The team maps content to customer questions and measures search visibility and relevant enquiries. Ask about the website, target audience or locations, and current enquiry tracking. For local visibility, Google Business Profile and location pages may be relevant. Rankings and inclusion in AI answers cannot be promised."
+  },
+  {
+    "title": "Think, Build, Automate and Grow services",
+    "url": "./#services",
+    "content": "Think includes IT and digital consulting, digital strategy and roadmaps, AI readiness, technology selection and workflow assessment. Build includes websites, web and mobile apps and CRM. Automate includes AI solutions, MLOps, chatbots, WhatsApp and workflow automation. Grow includes SEO, Local SEO, paid Meta and Google advertising, AI video and animation. Suggest a starting point based on the business outcome and current process."
+  },
+  {
+    "title": "Channel IT FAQs and project enquiries",
+    "url": "faq.html",
+    "content": "For custom pricing, commitments, delivery dates or a quote, collect the goal, current setup and preferred timeframe and offer a handoff for human review. Scope and milestones depend on requirements and integrations. If the timeline is urgent, acknowledge it as a preference and never confirm availability or a delivery date. Do not invent past results, client names or guarantees. Project enquiries can be sent through the website. Offer booking only when an actual booking link is configured."
+  },
+  {
+    "title": "FAQs on service scope",
+    "url": "faq.html",
+    "content": "Channel IT can scope custom packages based on the business’s goals, budget, and industry. Typical SEO scope can include keyword research, technical audits, on-page improvements, content, local optimization, competitor review and reporting. PPC scope can include Google Ads and Meta campaigns, with platforms chosen for the audience and goals. When visitors ask about their budget, campaign performance, or delivery date, explain which facts affect the answer and offer a human follow-up instead of quoting from a general FAQ."
+  }
+]

@@ -16,9 +16,77 @@
     }
   }
 
+  const projectTracks = [
+    {
+      choice: 'Website or online store', subject: 'website', service: 'Website Development', href: 'web-development.html',
+      matches: /\b(website|online store|e-?commerce|shopify|landing page)\b/i,
+      question: 'What should visitors be able to do on the website?',
+      choices: ['Request a quote', 'Book an appointment', 'Buy products', 'Find information'],
+      startingQuestion: 'Do you already have a website, domain, or content to reuse?',
+      startingChoices: ['Website needs a redesign', 'I have a domain', 'I have content ready', 'Starting from scratch']
+    },
+    {
+      choice: 'WhatsApp or chatbot', subject: 'chatbots', service: 'AI Chatbots & WhatsApp Automation', href: 'ai-chatbots-whatsapp-automation.html',
+      matches: /\b(whats\s?app|chat\s?bot|answer customer questions)\b/i,
+      question: 'Which conversation should the chatbot handle first?',
+      choices: ['Answer common questions', 'Qualify sales leads', 'Book appointments', 'Hand off to my team'],
+      startingQuestion: 'Are customer messages already coming into WhatsApp Business, a website chat, or another tool?',
+      startingChoices: ['WhatsApp Business', 'Website chat', 'Both', 'Starting from scratch']
+    },
+    {
+      choice: 'Web or mobile app', subject: 'webdev', service: 'Web Application Development', href: 'service-details.html#webdev',
+      matches: /\b(web app|mobile app|android|ios|saas|client portal|application)\b/i,
+      question: 'What should someone be able to do in the first version of the app?',
+      choices: ['Sign in and manage an account', 'Submit or track a request', 'Book or pay online', 'Complete an internal task'],
+      startingQuestion: 'Do you have designs, an existing app, or systems the new app must connect to?',
+      startingChoices: ['Idea only', 'Designs are ready', 'Replacing an existing app', 'Needs integrations']
+    },
+    {
+      choice: 'CRM or workflow automation', subject: 'workflow', service: 'Workflow & Process Automation', href: 'service-details.html#workflow',
+      matches: /\b(crm|workflow|automation|spreadsheets|manual handoffs|approvals)\b/i,
+      question: 'Which repeated task takes the most time or causes the most delays?',
+      choices: ['Capture and assign leads', 'Follow up with customers', 'Route approvals', 'Move data between tools'],
+      startingQuestion: 'Which tools does the process run through today? You can name them here.',
+      startingChoices: ['Email and spreadsheets', 'An existing CRM', 'Several disconnected tools', 'No system yet']
+    },
+    {
+      choice: 'SEO or local visibility', subject: 'seo', service: 'SEO, AEO and GEO', href: 'seo.html',
+      matches: /\b(seo|google maps|local visibility|organic search|search rankings|ai overviews|local search)\b/i,
+      question: 'What would you like more people to find when they search?',
+      choices: ['My business in local results', 'A specific service', 'Products in my online store', 'Expert content and guides'],
+      startingQuestion: 'If you have one, share your website or Google Business Profile link and the area you serve.',
+      startingChoices: ['I have a website', 'I have a Google Business Profile', 'I have both', 'Starting from scratch']
+    },
+    {
+      choice: 'Google or Meta ads', subject: 'ppc', service: 'Meta and Google Ads', href: 'ppc.html',
+      matches: /\b(ppc|google ads|meta ads|facebook ads|instagram ads|paid ads|advertising)\b/i,
+      question: 'What would count as a useful result from your ad spend?',
+      choices: ['Qualified enquiries', 'Phone calls', 'Bookings', 'Online sales'],
+      startingQuestion: 'Are you already running ads or preparing a first campaign?',
+      startingChoices: ['Currently running ads', 'Ran ads before', 'Planning a first campaign', 'Need help picking a channel']
+    },
+    {
+      choice: 'AI strategy or assistant', subject: 'ai-readiness', service: 'AI Readiness Assessment', href: 'service-details.html#ai-readiness',
+      matches: /\b(ai|knowledge base|copilot|language model)\b/i,
+      question: 'Which task should AI help with first?',
+      choices: ['Find answers in company documents', 'Draft or review content', 'Extract information from files', 'Evaluate where AI could help'],
+      startingQuestion: 'What approved documents, tools, or sample tasks are available for a pilot?',
+      startingChoices: ['Documents are ready', 'Sample tasks are available', 'Information is spread across tools', 'Still exploring']
+    }
+  ];
+
+  function findProjectTrack(answer = '') {
+    const selected = projectTracks.find((track) => track.choice === answer);
+    if (selected) return selected;
+    const matches = projectTracks.filter((track) => track.matches.test(answer));
+    if (matches.length === 1) return matches[0];
+    const specific = matches.filter((track) => track.subject !== 'ai-readiness' && track.subject !== 'workflow');
+    return specific.length === 1 ? specific[0] : null;
+  }
+
   const steps = [
-    { label: 'Project', question: 'What would you like to build or improve?',
-      choices: ['Website or online store', 'Web or mobile app', 'CRM or automation', 'AI assistant', 'Marketing or search', 'Help me figure it out'] },
+    { label: 'Project', question: 'What are you trying to achieve? You can describe the problem or choose a starting point.',
+      choices: [...projectTracks.map((track) => track.choice), 'Help me figure it out'] },
     { label: 'Goal', question: 'What should this help you or your customers do?',
       choices: ['Generate enquiries', 'Sell online', 'Save time', 'Improve customer support', 'Launch a new product'] },
     { label: 'Audience', question: 'Who will use it? Tell me a little about them.',
@@ -30,6 +98,17 @@
     { label: 'Budget', question: 'Do you have a budget range in mind? You can skip this.',
       choices: ['Please recommend a range', 'I have a range to share', 'Skip for now'] }
   ];
+
+  function questionsFor(track) {
+    if (!track) return steps;
+    return steps.map((item) => {
+      if (item.label === 'Goal') return { ...item, question: track.question, choices: track.choices };
+      if (item.label === 'Starting point') {
+        return { ...item, question: track.startingQuestion, choices: track.startingChoices };
+      }
+      return item;
+    });
+  }
 
   const robot = (wave = false) => `<span class="project-bot" aria-hidden="true">
     <span class="project-bot-face"></span>
@@ -53,27 +132,68 @@
           <button class="project-chat-close" type="button" aria-label="Close project chat">×</button>
         </header>
         <div class="project-chat-body">
-          <div class="project-chat-history" role="log" aria-label="Conversation" tabindex="0"></div>
-          <p class="project-chat-progress" aria-live="polite"></p>
-          <div class="project-chat-options" aria-label="Suggested answers"></div>
-          <form class="project-chat-form">
-            <label class="visually-hidden" for="project-chat-answer">Your answer</label>
-            <input id="project-chat-answer" type="text" maxlength="500" autocomplete="off" placeholder="Or type your answer…">
-            <button type="submit">Send</button>
-          </form>
-          <div class="project-chat-tools">
-            <button class="project-chat-back" type="button" hidden>Back</button>
-            <button class="project-chat-help" type="button" hidden>AI help</button>
-          </div>
-          <div class="project-chat-review" hidden>
-            <label for="project-chat-brief">Your project brief</label>
-            <textarea id="project-chat-brief" rows="6"></textarea>
-            <div class="project-chat-review-actions">
-              <a class="project-chat-contact" href="contact.html#contact-details">Get in Touch</a>
-              <button class="project-chat-copy" type="button">Copy brief</button>
-              <button class="project-chat-reset" type="button">Start over</button>
+          <button class="project-chat-mode" type="button" hidden>Ask the AI assistant</button>
+          <div class="project-chat-guided">
+            <div class="project-chat-history" role="log" aria-label="Conversation" tabindex="0"></div>
+            <p class="project-chat-progress" aria-live="polite"></p>
+            <div class="project-chat-options" aria-label="Suggested answers"></div>
+            <form class="project-chat-form">
+              <label class="visually-hidden" for="project-chat-answer">Your answer</label>
+              <input id="project-chat-answer" type="text" maxlength="500" autocomplete="off" placeholder="Or type your answer…">
+              <button type="submit">Send</button>
+            </form>
+            <div class="project-chat-tools">
+              <button class="project-chat-back" type="button" hidden>Back</button>
+              <button class="project-chat-help" type="button" hidden>AI help</button>
+            </div>
+            <div class="project-chat-review" hidden>
+              <p class="project-chat-recommendation mb-2" hidden>Suggested starting point <a class="project-chat-service-link"></a></p>
+              <label for="project-chat-brief">Your project brief</label>
+              <textarea id="project-chat-brief" rows="6"></textarea>
+              <div class="project-chat-review-actions">
+                <a class="project-chat-contact" href="contact.html#contact-details">Get in Touch</a>
+                <button class="project-chat-open-lead" type="button" hidden>Request a quote</button>
+                <a class="project-chat-booking" target="_blank" rel="noopener noreferrer" hidden>Book a 15-minute call</a>
+                <button class="project-chat-copy" type="button">Copy brief</button>
+                <button class="project-chat-reset" type="button">Start over</button>
+              </div>
             </div>
           </div>
+          <div class="project-chat-ai" hidden>
+            <div class="project-chat-history project-chat-ai-history" role="log" aria-label="AI conversation" tabindex="0">
+              <p class="project-chat-message">What would you like to improve? Describe it in English or Hinglish, or pick a topic below.</p>
+            </div>
+            <div class="project-chat-options" role="group" aria-label="Suggested topics">
+              <button type="button" data-chat-topic="I’m planning a website or app. What should I consider first?">Website or app</button>
+              <button type="button" data-chat-topic="I’m interested in AI or WhatsApp automation. Where should I start?">AI or WhatsApp automation</button>
+              <button type="button" data-chat-topic="I’d like more qualified enquiries through SEO or ads. Where should I start?">SEO or ads</button>
+              <a class="project-chat-booking" target="_blank" rel="noopener noreferrer" hidden>Book a call</a>
+            </div>
+            <p class="project-chat-progress mb-1">Messages in AI chat go to our AI provider to generate a reply. Share project details only.</p>
+            <form class="project-chat-form project-chat-ai-form">
+              <label class="visually-hidden" for="project-chat-ai-message">Message for the AI assistant</label>
+              <input id="project-chat-ai-message" name="message" maxlength="1800" autocomplete="off" placeholder="Type your question…" required>
+              <button type="submit">Send</button>
+            </form>
+            <div class="project-chat-review-actions mt-2">
+              <a class="project-chat-contact project-chat-ai-contact" href="contact.html#contact-details">Get in Touch</a>
+              <button class="project-chat-open-lead" type="button" hidden>Request a quote</button>
+            </div>
+          </div>
+          <form class="project-chat-lead-form" hidden>
+            <h3 class="h6">Review your quote request</h3>
+            <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+            <label>Preferred contact method
+              <select name="contactMethod"><option value="email">Email</option><option value="phone">Phone</option><option value="whatsapp">WhatsApp</option></select>
+            </label>
+            <label><span class="project-chat-contact-label">Email address</span><input name="contactDetail" type="email" autocomplete="email" maxlength="254" required></label>
+            <label>Project summary<textarea name="brief" rows="4" maxlength="3500" required></textarea></label>
+            <label class="project-chat-confirm"><input type="checkbox" name="confirmed" required> Send these details to Channel IT so the team can follow up.</label>
+            <div class="project-chat-review-actions">
+              <button type="submit">Confirm and send</button>
+              <button type="button" class="project-chat-cancel-lead">Cancel</button>
+            </div>
+          </form>
           <p class="project-chat-status" role="status"></p>
         </div>
       </div>
@@ -85,13 +205,15 @@
   const history = widget.querySelector('.project-chat-history');
   const progress = widget.querySelector('.project-chat-progress');
   const options = widget.querySelector('.project-chat-options');
-  const form = widget.querySelector('form');
-  const input = widget.querySelector('input');
+  const form = widget.querySelector('.project-chat-guided .project-chat-form');
+  const input = form.querySelector('input');
   const back = widget.querySelector('.project-chat-back');
   const help = widget.querySelector('.project-chat-help');
   const review = widget.querySelector('.project-chat-review');
-  const brief = widget.querySelector('textarea');
+  const brief = widget.querySelector('#project-chat-brief');
   const contact = widget.querySelector('.project-chat-contact');
+  const recommendation = widget.querySelector('.project-chat-recommendation');
+  const serviceLink = widget.querySelector('.project-chat-service-link');
   const status = widget.querySelector('.project-chat-status');
   let answers = [];
   let step = 0;
@@ -228,6 +350,8 @@
   }
 
   function render(focus) {
+    const track = findProjectTrack(answers[0]);
+    const questions = questionsFor(track);
     pendingHelp?.abort();
     pendingHelp = null;
     history.replaceChildren();
@@ -235,12 +359,18 @@
     status.textContent = '';
     say('Hi, I’m your little Channel IT project buddy! Pick an option or tell me in your own words.');
     answers.slice(0, step).forEach((answer, index) => {
-      say(steps[index].question);
+      say(questions[index].question);
       say(answer, true);
     });
     const finished = step === steps.length;
     progress.textContent = finished ? 'Ready to review' : 'Question ' + (step + 1) + ' of ' + steps.length;
     review.hidden = !finished;
+    recommendation.hidden = !track;
+    if (track) {
+      serviceLink.textContent = track.service;
+      serviceLink.href = track.href;
+    }
+    contact.href = track ? 'contact.html?service=' + track.subject + '#contact-details' : 'contact.html#contact-details';
     form.hidden = finished;
     back.hidden = step === 0;
     help.hidden = !aiAvailable;
@@ -249,12 +379,13 @@
 
     if (finished) {
       say('Nice work! Edit your brief below, then take it to the contact form when you’re ready.');
-      brief.value = steps.map((item, index) => item.label + ': ' + answers[index]).join('\n');
+      const proposedService = track ? ['Suggested starting point: ' + track.service] : [];
+      brief.value = [...proposedService, ...questions.map((item, index) => item.label + ': ' + answers[index])].join('\n');
       if (focus) brief.focus();
     } else {
-      say(steps[step].question);
+      say(questions[step].question);
       input.value = answers[step] || '';
-      steps[step].choices.forEach((label) => {
+      questions[step].choices.forEach((label) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.textContent = label;
@@ -274,6 +405,7 @@
       input.focus();
       return;
     }
+    if (step === 0 && answers[0] !== answer) answers = [];
     answers[step] = answer;
     step += 1;
     render(true);
@@ -282,12 +414,22 @@
   launcher.addEventListener('click', () => {
     finishArrival();
     dialog.showModal();
+    startChat();
+    if (config?.available && !dialog.dataset.modeChosen && step === 0 && !input.value.trim()) {
+      showMode(true);
+    } else if (aiMode) {
+      aiInput.focus();
+    } else if (!form.hidden) {
+      input.focus();
+    } else {
+      brief.focus();
+    }
     history.scrollTop = history.scrollHeight;
-    widget.querySelector('.project-chat-close').focus();
   });
   widget.querySelector('.project-chat-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     pendingHelp?.abort();
+    aiRequest?.abort();
     launcher.focus();
   });
   form.addEventListener('submit', (event) => {
@@ -317,8 +459,15 @@
     try {
       if (contactMessage) {
         contactMessage.value = [contactMessage.value.trim(), brief.value].filter(Boolean).join('\n\n');
+        const track = findProjectTrack(answers[0]);
+        const subject = contactMessage.form.elements.namedItem('subject');
+        if (track && subject && !subject.value) subject.value = track.subject;
+        event.preventDefault();
         dialog.close();
-        requestAnimationFrame(() => contactMessage.focus());
+        requestAnimationFrame(() => {
+          contactMessage.scrollIntoView({ block: 'center' });
+          contactMessage.focus({ preventScroll: true });
+        });
       } else {
         sessionStorage.setItem(draftKey, brief.value);
       }
@@ -330,16 +479,256 @@
     }
   });
 
-  // A production host can expose the same-origin endpoint via a project-chat-api meta tag.
+  // Enable the API on localhost or point this deployment at its configured endpoint.
   const configuredPath = document.querySelector('meta[name="project-chat-api"]')?.content
     || (['localhost', '127.0.0.1'].includes(window.location.hostname) ? '/api/project-chat' : '');
   const endpoint = configuredPath ? new URL(configuredPath, window.location.href) : null;
-  if (endpoint?.origin === window.location.origin) {
+
+  const aiPanel = widget.querySelector('.project-chat-ai');
+  const guidedPanel = widget.querySelector('.project-chat-guided');
+  const modeButton = widget.querySelector('.project-chat-mode');
+  const aiHistory = widget.querySelector('.project-chat-ai-history');
+  const aiForm = widget.querySelector('.project-chat-ai-form');
+  const aiInput = aiForm.elements.namedItem('message');
+  const aiSend = aiForm.querySelector('button');
+  const leadForm = widget.querySelector('.project-chat-lead-form');
+  const leadBrief = leadForm.elements.namedItem('brief');
+  const leadMethod = leadForm.elements.namedItem('contactMethod');
+  const leadDetail = leadForm.elements.namedItem('contactDetail');
+  const leadSend = leadForm.querySelector('button[type="submit"]');
+  const leadButtons = widget.querySelectorAll('.project-chat-open-lead');
+  const aiContact = widget.querySelector('.project-chat-ai-contact');
+  const bookingLinks = widget.querySelectorAll('.project-chat-booking');
+  let config = null;
+  let chatId = null;
+  let chatStarted = false;
+  let aiMode = false;
+  let chatMessages = [];
+  let lastDraft = '';
+  let submission = null;
+  let aiRequest = null;
+  let leadSubmitting = false;
+
+  function showMode(live) {
+    if (!live) aiRequest?.abort();
+    aiMode = live;
+    dialog.dataset.modeChosen = 'true';
+    aiPanel.hidden = !live;
+    guidedPanel.hidden = live;
+    modeButton.textContent = live ? 'Use guided questions' : 'Ask the AI assistant';
+    leadForm.hidden = true;
+    status.textContent = '';
+    if (dialog.open) {
+      if (live) aiInput.focus();
+      else if (!form.hidden) input.focus();
+      else brief.focus();
+    }
+  }
+
+  function chatEvent(event, task) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: event, channel: 'project_chat' });
+    if (task && config?.trackingAvailable) {
+      fetch(endpoint, {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ task, chatId })
+      }).catch(() => {});
+    }
+  }
+
+  function startChat() {
+    if (chatStarted) return;
+    chatStarted = true;
+    chatEvent('project_chat_start', 'start');
+  }
+
+  function aiMessage(text, visitor) {
+    const message = document.createElement('p');
+    message.className = visitor ? 'project-chat-visitor' : 'project-chat-message';
+    message.textContent = text;
+    aiHistory.append(message);
+    aiHistory.scrollTop = aiHistory.scrollHeight;
+    return message;
+  }
+
+  function enquiryDraft() {
+    if (!aiMode && !review.hidden) return brief.value;
+    if (lastDraft) return lastDraft;
+    const statements = chatMessages.filter((turn) => turn.role === 'user').map((turn) => turn.content);
+    const relevant = statements.length > 4 ? [statements[0], ...statements.slice(-3)] : statements;
+    return relevant.map((statement) => '• ' + statement.slice(0, 350)).join('\n');
+  }
+
+  function openLead(draft) {
+    leadForm.hidden = false;
+    if (!leadBrief.value) leadBrief.value = draft.slice(0, 3500);
+    leadForm.elements.namedItem('name').focus();
+  }
+
+  modeButton.addEventListener('click', () => showMode(!aiMode));
+  widget.querySelectorAll('[data-chat-topic]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (aiRequest) return;
+      if (aiInput.value.trim()) {
+        aiInput.focus();
+        return;
+      }
+      aiInput.value = button.dataset.chatTopic;
+      aiForm.requestSubmit();
+    });
+  });
+
+  function updateContactMethod() {
+    const method = leadMethod.value;
+    const labels = { email: 'Email address', phone: 'Phone number', whatsapp: 'WhatsApp number' };
+    leadForm.querySelector('.project-chat-contact-label').textContent = labels[method];
+    leadDetail.type = method === 'email' ? 'email' : 'tel';
+    leadDetail.autocomplete = method === 'email' ? 'email' : 'tel';
+    leadDetail.maxLength = method === 'email' ? 254 : 26;
+    leadDetail.setCustomValidity('');
+  }
+
+  leadMethod.addEventListener('change', updateContactMethod);
+  leadDetail.addEventListener('input', () => leadDetail.setCustomValidity(''));
+
+  leadButtons.forEach((button) => button.addEventListener('click', () => openLead(enquiryDraft())));
+  bookingLinks.forEach((link) => link.addEventListener('click', () => chatEvent('project_chat_booking_click', 'booking_click')));
+  aiContact.addEventListener('click', () => {
+    const draft = enquiryDraft();
+    if (draft) {
+      try {
+        sessionStorage.setItem(draftKey, draft);
+      } catch {
+        // The contact link works even if the draft cannot be carried over.
+      }
+    }
+  });
+  leadForm.querySelector('.project-chat-cancel-lead').addEventListener('click', () => {
+    leadForm.hidden = true;
+    const visibleTrigger = [...leadButtons].find((button) => button.offsetWidth);
+    (visibleTrigger || modeButton).focus();
+  });
+
+  async function postProjectChat(payload, signal) {
+    const response = await fetch(endpoint, {
+      method: 'POST', signal,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Project chat is unavailable.');
+    return data;
+  }
+
+  aiForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const message = aiInput.value.trim();
+    if (!message || aiRequest) return;
+    startChat();
+    aiRequest = new AbortController();
+    aiSend.disabled = true;
+    aiInput.readOnly = true;
+    status.textContent = 'Thinking…';
+    const pendingMessage = aiMessage(message, true);
+    try {
+      const visitor = { role: 'user', content: message };
+      const context = chatMessages.length > 12 ? [...chatMessages.slice(0, 2), ...chatMessages.slice(-10)] : chatMessages;
+      const result = await postProjectChat({ task: 'chat', messages: [...context, visitor] }, aiRequest.signal);
+      chatMessages.push(visitor, { role: 'assistant', content: result.text.slice(0, 1800) });
+      aiMessage(result.text);
+      aiInput.value = '';
+      status.textContent = '';
+      lastDraft = result.enquiryDraft || '';
+      if (lastDraft) {
+        status.textContent = 'You can review this conversation as a quote request below.';
+      }
+    } catch (error) {
+      pendingMessage.remove();
+      if (error.name !== 'AbortError') {
+        status.textContent = 'The AI assistant is unavailable. Try again or use the guided questions.';
+      }
+    } finally {
+      aiRequest = null;
+      aiSend.disabled = false;
+      aiInput.readOnly = false;
+    }
+  });
+
+  leadForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (leadSubmitting) return;
+    const fields = new FormData(leadForm);
+    const details = {
+      name: fields.get('name').trim(),
+      contactMethod: leadMethod.value,
+      contactDetail: leadDetail.value.trim(),
+      brief: fields.get('brief').trim()
+    };
+    if (!details.name || !details.brief || !fields.get('confirmed')) {
+      status.textContent = 'Enter your name and project details, then confirm you want to send them.';
+      return;
+    }
+    if (details.contactMethod !== 'email') {
+      const digits = details.contactDetail.replace(/\D/g, '');
+      if (!/^\+?[0-9(). -]{7,25}$/.test(details.contactDetail) || digits.length < 7 || digits.length > 15) {
+        leadDetail.setCustomValidity('Enter a valid number, including the country code if needed.');
+        leadDetail.reportValidity();
+        return;
+      }
+    }
+    startChat();
+    const signature = JSON.stringify(details);
+    if (!submission || submission.signature !== signature) submission = { signature, id: crypto.randomUUID() };
+    leadSubmitting = true;
+    leadSend.disabled = true;
+    status.textContent = 'Sending your quote request…';
+    try {
+      const result = await postProjectChat({
+        task: 'enquiry', chatId, submissionId: submission.id, confirmed: true, ...details
+      });
+      if (!result.saved || !result.alertSent) throw new Error('Your request was not delivered. Your draft is still here.');
+      chatEvent('project_chat_enquiry');
+      status.textContent = 'Quote request sent. Your reference is ' + result.reference + '.';
+      leadForm.reset();
+      updateContactMethod();
+      leadForm.hidden = true;
+      leadSend.textContent = 'Confirm and send';
+      submission = null;
+      const visibleTrigger = [...leadButtons].find((button) => button.offsetWidth);
+      visibleTrigger?.focus();
+    } catch (error) {
+      status.textContent = error.message || 'Could not send your request. Your draft is still here.';
+      leadSend.textContent = 'Retry sending';
+    } finally {
+      leadSubmitting = false;
+      leadSend.disabled = false;
+    }
+  });
+
+  if (endpoint?.origin === window.location.origin && endpoint.pathname === '/api/project-chat') {
+    chatId = crypto.randomUUID();
     fetch(endpoint, { headers: { Accept: 'application/json' } })
       .then((response) => response.ok ? response.json() : null)
-      .then((config) => {
-        aiAvailable = config?.available === true;
+      .then((settings) => {
+        config = settings;
+        aiAvailable = settings?.available === true;
         help.hidden = !aiAvailable;
+        modeButton.hidden = !aiAvailable;
+        leadButtons.forEach((button) => { button.hidden = !settings?.leadAvailable; });
+        aiContact.hidden = Boolean(settings?.leadAvailable);
+        if (settings?.bookingUrl?.startsWith('https://')) {
+          bookingLinks.forEach((link) => {
+            link.href = settings.bookingUrl;
+            link.hidden = false;
+          });
+        }
+        if (chatStarted && config?.trackingAvailable) {
+          postProjectChat({ task: 'start', chatId }).catch(() => {});
+        }
+        if (aiAvailable && dialog.open && !dialog.dataset.modeChosen && step === 0 && !input.value.trim()) {
+          showMode(true);
+        }
       })
       .catch(() => {});
   }
@@ -348,7 +737,8 @@
   playArrival();
 
   help.addEventListener('click', async () => {
-    const finished = step === steps.length;
+    const questions = questionsFor(findProjectTrack(answers[0]));
+    const finished = step === questions.length;
     if (!window.confirm('Send the project details in this chat to the AI provider for help?')) return;
     const controller = new AbortController();
     pendingHelp = controller;
@@ -361,8 +751,8 @@
         signal: controller.signal,
         body: JSON.stringify({
           task: finished ? 'polish' : 'suggest',
-          brief: finished ? brief.value : steps.slice(0, step).map((item, index) => item.label + ': ' + answers[index]).join('\n'),
-          question: finished ? '' : steps[step].question
+          brief: finished ? brief.value : questions.slice(0, step).map((item, index) => item.label + ': ' + answers[index]).join('\n'),
+          question: finished ? '' : questions[step].question
         })
       });
       const result = await response.json();

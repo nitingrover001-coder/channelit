@@ -1,0 +1,80 @@
+Channel IT project chat deployment
+
+The current GitHub Pages site serves static files. The Python route in this
+repository cannot run on that host. Keep the existing questionnaire while
+the API is being deployed.
+
+Same-origin routing
+
+- Run scripts/serve-project-chat.py on a Python host with a persistent private
+  volume for SQLite. Bind to an internal interface behind an HTTPS reverse
+  proxy. The host can serve the static site as well if you move the site.
+- To retain GitHub Pages for all other paths, use a path-based edge proxy on
+  the public hostname. Route exactly /api/project-chat to the Python HTTPS
+  origin. Forward GET and POST, the original Origin header and the request
+  body. Do not cache API responses or rewrite this path to GitHub Pages.
+  Set PROJECT_CHAT_PUBLIC_ORIGIN to the public site's scheme and host.
+  The widget communicates with the site's own origin.
+- Use a staging hostname and its own secrets and private database. After the
+  staging gate below passes, check the production route directly. Then add
+  <meta name="project-chat-api" content="/api/project-chat"> to the head of
+  each HTML page that loads js/project-chat.js. This activation tag is
+  intentionally absent from the GitHub Pages source until the API is live.
+  Localhost probes the endpoint automatically for development.
+
+Environment variables
+
+OPENAI_API_KEY                Server secret. Set together with OPENAI_MODEL.
+OPENAI_MODEL                  A Responses API model enabled for the project.
+OPENAI_VECTOR_STORE_ID        Optional File Search store. Upload only approved
+                              documents exported using --export-knowledge DIR.
+PROJECT_CHAT_PUBLIC_ORIGIN    Exact public origin, e.g. https://channelit.co.in.
+                              Use the staging origin for staging.
+PROJECT_CHAT_LEAD_DB          Private SQLite path on a persistent volume,
+                              outside the GitHub Pages source directory.
+PROJECT_CHAT_BOOKING_URL      Optional HTTPS URL for the actual booking calendar.
+PROJECT_CHAT_SMTP_HOST        SMTP relay with STARTTLS for quote emails.
+PROJECT_CHAT_SMTP_FROM        Sender address authorized by that relay.
+PROJECT_CHAT_SMTP_PORT        Optional, defaults to 587.
+PROJECT_CHAT_SMTP_USER        Relay login, when required.
+PROJECT_CHAT_SMTP_PASSWORD    Relay password or app password, when required.
+
+Quote requests are offered only when a lead log and SMTP sender are configured.
+The backend emails nitin@channelit.co.in. A temporary delivery failure leaves the
+draft in the widget. A retry with the same submission ID can retry a failed
+delivery; a request already accepted by SMTP returns its existing receipt.
+If a process stops with an alert pending, inspect the lead log and relay before
+resending manually.
+
+Staging gate before production
+
+1. Open the staging website. Confirm GET /api/project-chat reports availability
+   and the widget opens with a focused composer. Test each quick topic,
+   the configured booking link, and the six-question fallback.
+2. Ask the Meta Ads/late replies example in English and Roman-script Hinglish.
+   Reply that leads arrive in Meta lead forms and the desired start is this
+   month. Confirm the bot uses those facts, asks one relevant follow-up, and
+   offers a quote without promising price, availability or a delivery date.
+3. Open a quote, review and edit the summary, choose a contact method, and try
+   submitting before confirming. After confirming, submit a clearly marked
+   staging enquiry. Check its reference in the log and verify receipt with
+   Nitin. Test email and a phone or WhatsApp selection.
+4. Simulate a rejected delivery on staging. Confirm there is no success notice,
+   the fields remain populated, and Retry sending works after recovery.
+   Verify a duplicate submission does not send another alert.
+5. Run the report against the staging database. Only count booking clicks as
+   clicks. Mark a booked call or opportunity after confirming it in the real
+   booking calendar or lead process.
+
+Operator commands
+
+python3 scripts/serve-project-chat.py --export-knowledge /tmp/channelit-knowledge
+python3 scripts/serve-project-chat.py --host 127.0.0.1 --port 8000
+python3 scripts/serve-project-chat.py --list-leads
+python3 scripts/serve-project-chat.py --report
+python3 scripts/serve-project-chat.py --mark LEAD_ID booked_call
+python3 scripts/serve-project-chat.py --mark LEAD_ID opportunity
+
+The browser also emits project_chat_start, project_chat_enquiry, and
+project_chat_booking_click to the existing data layer without contact details.
+If GA4 reporting is desired, publish matching event tags in Tag Manager.

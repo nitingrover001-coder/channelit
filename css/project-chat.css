@@ -238,15 +238,40 @@
 .project-chat-status:empty { display: none; }
 .project-chat-options, .project-chat-tools, .project-chat-review-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .project-chat-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem; }
-.project-chat input, .project-chat textarea { min-width: 0; width: 100%; padding: 0.5rem; border: 1px solid #bfafe4; border-radius: 0.65rem; background: #fff; color: var(--chat-ink); font: inherit; font-size: 1rem; }
+.project-chat input, .project-chat textarea, .project-chat select { min-width: 0; width: 100%; padding: 0.5rem; border: 1px solid #bfafe4; border-radius: 0.65rem; background: #fff; color: var(--chat-ink); font: inherit; font-size: 1rem; }
 .project-chat textarea { display: block; margin-block: 0.25rem 0.5rem; }
 .project-chat-review label { font-weight: 700; font-size: 0.86rem; }
 .project-chat :is(.project-chat-options, .project-chat-tools, .project-chat-review, .project-chat-form) button,
 .project-chat-contact { min-height: 2.25rem; padding: 0.35rem 0.65rem; border: 1px solid #c9b9ea; border-radius: 999px; background: #fff; color: var(--chat-ink); font: inherit; font-size: 0.78rem; font-weight: 650; }
 .project-chat .project-chat-contact, .project-chat .project-chat-form button { display: inline-flex; align-items: center; border-color: var(--chat-primary); background: var(--chat-primary); color: #fff; text-decoration: none; }
-.project-chat :is(button, a, textarea, input, .project-chat-history):focus-visible { outline: 2px solid var(--chat-primary); outline-offset: 2px; }
+.project-chat :is(button, a, textarea, input, select, .project-chat-history):focus-visible { outline: 2px solid var(--chat-primary); outline-offset: 2px; }
 
 @media (max-width: 480px) {
   .project-chat-dialog { inset: auto 0.5rem 0.5rem auto; width: calc(100% - 1rem); }
   .project-chat-options button { min-height: 2.75rem !important; }
 }
+
+.project-chat-guided,
+.project-chat-ai { display: grid; gap: 0.55rem; }
+
+.project-chat-mode,
+.project-chat-booking {
+  width: fit-content;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid #c9b9ea;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--chat-ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.project-chat-booking { display: inline-flex; align-items: center; text-decoration: none; }
+.project-chat-lead-form { display: grid; gap: 0.55rem; padding: 0.7rem; border: 1px solid #d8caf9; border-radius: 0.75rem; background: #fff; }
+.project-chat-lead-form label { font-size: 0.8rem; font-weight: 600; }
+.project-chat-lead-form label :is(input:not([type="checkbox"]), select) { margin-top: 0.25rem; }
+.project-chat-confirm { display: flex; align-items: flex-start; gap: 0.45rem; }
+.project-chat-confirm input { flex: 0 0 auto; width: 1rem; height: 1rem; margin-top: 0.13rem; accent-color: var(--chat-primary); }
+.project-chat-lead-form button[type="submit"] { background: var(--chat-primary); color: #fff; }
