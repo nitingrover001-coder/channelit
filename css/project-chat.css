@@ -275,3 +275,25 @@
 .project-chat-confirm { display: flex; align-items: flex-start; gap: 0.45rem; }
 .project-chat-confirm input { flex: 0 0 auto; width: 1rem; height: 1rem; margin-top: 0.13rem; accent-color: var(--chat-primary); }
 .project-chat-lead-form button[type="submit"] { background: var(--chat-primary); color: #fff; }
+
+@media (max-width: 767.98px) {
+  .project-chat-dialog {
+    inset: auto 0.5rem max(0.5rem, env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-height: calc(100dvh - max(1rem, env(safe-area-inset-bottom, 0px)) - 0.5rem);
+    overscroll-behavior-y: contain;
+  }
+
+  .project-chat-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .project-chat :is(.project-chat-options, .project-chat-tools, .project-chat-review, .project-chat-form) button,
+  .project-chat :is(.project-chat-mode, .project-chat-booking, .project-chat-contact, .project-chat-lead-form button) {
+    min-height: 44px;
+  }
+
+  .project-chat-history { max-height: min(10rem, 27dvh); }
+}

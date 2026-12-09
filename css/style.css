@@ -5602,3 +5602,91 @@ body:not([data-aos-easing]) [data-aos] {
     grid-template-columns: minmax(0, 1fr) minmax(11rem, 1.55fr) minmax(0, 1fr);
   }
 }
+
+/* Phone layouts keep navigation and forms usable in a short viewport. */
+@media (max-width: 767.98px) {
+  #mainNavbar:has(.navbar-collapse:is(.show, .collapsing)) {
+    background: #24183d !important;
+  }
+
+  #mainNavbar .navbar-toggler {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  #mainNavbar .navbar-collapse.show {
+    max-height: calc(100vh - 5rem);
+    max-height: calc(100dvh - 5rem - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  #mainNavbar .navbar-collapse .nav-link,
+  #mainNavbar .navbar-collapse .dropdown-item,
+  #mainNavbar .navbar-collapse .btn,
+  #mainNavbar .mega-service-box {
+    min-height: 44px;
+  }
+
+  #mainNavbar .navbar-collapse .dropdown-toggle {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  #mainNavbar .navbar-collapse .nav-link,
+  #mainNavbar .navbar-collapse .dropdown-item {
+    display: flex;
+    align-items: center;
+    white-space: normal;
+  }
+
+  #mainNavbar .dropdown-menu.mega-menu-services {
+    max-height: none;
+    overflow: visible;
+  }
+
+  #mainNavbar .mega-menu-services::before { display: none; }
+
+  #mainNavbar .mega-menu-header,
+  #mainNavbar .mega-menu-body,
+  #mainNavbar .mega-menu-footer {
+    padding: 0.75rem;
+  }
+
+  .home-hero-layout {
+    min-height: 0;
+    gap: 1.25rem;
+    padding-block: 5.4rem 1.25rem;
+  }
+
+  .home-hero-content { row-gap: 1.25rem; }
+  .home-hero-content .hero-heading { font-size: clamp(2rem, 8vw, 3rem); }
+  .home-hero-content .hero-subtitle { line-height: 1.5; }
+  .home-hero-content .hero-cta .btn { min-height: 48px; }
+  .home-hero-content .home-hero-stats { margin-top: 1.1rem; }
+  .home-hero-scroll { min-height: 44px; }
+
+  .faq-tab-btn,
+  .portfolio-filter-btn,
+  .contact-form :is(.form-control, .form-select, button[type="submit"]) {
+    min-height: 44px;
+  }
+
+  .contact-form :is(.form-control, .form-select) { font-size: 16px; }
+  .contact-form button[type="submit"] { width: 100%; }
+  .service-category-link-title { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 575.98px) {
+  .home-hero-content .hero-cta { gap: 0.55rem !important; }
+  .hero-illustration.hero-service-visual { gap: 0.45rem; }
+  .hero-service-card { min-height: 3.15rem; padding-block: 0.4rem; }
+  .contact-form-wrapper { padding: 1rem; }
+  .service-category-card summary { min-height: 8.5rem; }
+}
+
+@media (max-width: 420px) {
+  .service-category-grid:has(> [open]) > [open] { grid-column: 1 / -1; }
+}
