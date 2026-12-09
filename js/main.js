@@ -131,6 +131,157 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  var bookingClock = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Kolkata', dateStyle: 'short', timeStyle: 'short', hourCycle: 'h23'
+  });
+
+  function currentBookingTime() {
+    var parts = bookingClock.formatToParts(new Date());
+    var values = Object.fromEntries(parts.map(function (part) { return [part.type, part.value]; }));
+    return { date: values.year + '-' + values.month + '-' + values.day, time: values.hour + ':' + values.minute };
+  }
+
+  function requestBooking(date, time, recipient) {
+    var preferred = bookingClock.format(new Date(date + 'T' + time + ':00+05:30'));
+    var body = 'Hello Channel IT,\n\nI’d like to request a call on ' + preferred +
+      ' IST. Please let me know if this time works.';
+    window.location.href = recipient + '?subject=' + encodeURIComponent('Call request') + '&body=' + encodeURIComponent(body);
+  }
+
+  var bookingLink = document.querySelector('.nav-booking-link');
+  if (bookingLink && typeof HTMLDialogElement !== 'undefined') {
+    var bookingDialog = document.createElement('dialog');
+    bookingDialog.className = 'booking-picker';
+    bookingDialog.setAttribute('aria-labelledby', 'booking-picker-title');
+    bookingDialog.innerHTML = `
+      <header class="booking-picker-header">
+        <span class="booking-picker-icon"><i class="bi bi-calendar-event" aria-hidden="true"></i></span>
+        <div><h2 id="booking-picker-title">Book a call</h2><p>Talk through your project with Channel IT</p></div>
+        <form method="dialog"><button type="submit" aria-label="Close booking picker" autofocus>×</button></form>
+      </header>
+      <div class="booking-picker-body">
+        <section aria-label="Choose a date">
+          <div class="booking-picker-month">
+            <button type="button" data-month-step="-1" aria-label="Previous month">‹</button>
+            <strong aria-live="polite"></strong>
+            <button type="button" data-month-step="1" aria-label="Next month">›</button>
+          </div>
+          <div class="booking-picker-grid" aria-hidden="true">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+          <div class="booking-picker-grid booking-picker-dates" role="group" aria-label="Preferred date"></div>
+        </section>
+        <section class="booking-picker-time" aria-label="Choose a time">
+          <h3 aria-live="polite"></h3>
+          <p><i class="bi bi-globe2" aria-hidden="true"></i> India Standard Time</p>
+          <div class="booking-picker-times" role="group" aria-label="Preferred time"></div>
+        </section>
+      </div>
+      <footer class="booking-picker-footer">
+        <p>Request a preferred time by email. We’ll reply to confirm.</p>
+        <button type="button" class="btn btn-primary-custom" disabled>Open email request <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+      </footer>`;
+    document.body.appendChild(bookingDialog);
+    bookingLink.setAttribute('aria-haspopup', 'dialog');
+
+    var calendarMonth = bookingDialog.querySelector('.booking-picker-month strong');
+    var calendarDays = bookingDialog.querySelector('.booking-picker-dates');
+    var dateHeading = bookingDialog.querySelector('.booking-picker-time h3');
+    var calendarTimes = bookingDialog.querySelector('.booking-picker-times');
+    var previousMonth = bookingDialog.querySelector('[data-month-step="-1"]');
+    var calendarSubmit = bookingDialog.querySelector('.booking-picker-footer button');
+    var monthLabel = new Intl.DateTimeFormat('en-IN', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    var dayLabel = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    var visibleMonth;
+    var selectedDate = '';
+    var selectedTime = '';
+
+    function monthStart(date, offset = 0) {
+      return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + offset, 1));
+    }
+
+    function renderBookingTimes() {
+      calendarTimes.replaceChildren();
+      calendarSubmit.disabled = !selectedTime;
+      dateHeading.textContent = selectedDate ? dayLabel.format(new Date(selectedDate + 'T00:00:00Z')) : 'Choose a date first';
+      if (!selectedDate) return;
+
+      var now = currentBookingTime();
+      for (var slot = 18; slot < 36; slot++) {
+        var hour = Math.floor(slot / 2);
+        var minute = slot % 2 ? '30' : '00';
+        var time = String(hour).padStart(2, '0') + ':' + minute;
+        if (selectedDate === now.date && time <= now.time) continue;
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.time = time;
+        button.textContent = (hour % 12 || 12) + ':' + minute + (hour < 12 ? ' am' : ' pm');
+        button.setAttribute('aria-pressed', String(time === selectedTime));
+        calendarTimes.append(button);
+      }
+    }
+
+    function renderBookingDates() {
+      var now = currentBookingTime();
+      var year = visibleMonth.getUTCFullYear();
+      var month = visibleMonth.getUTCMonth();
+      calendarMonth.textContent = monthLabel.format(visibleMonth);
+      previousMonth.disabled = visibleMonth <= monthStart(new Date(now.date + 'T00:00:00Z'));
+      calendarDays.replaceChildren();
+
+      var dayCount = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+      for (var day = 1; day <= dayCount; day++) {
+        var date = new Date(Date.UTC(year, month, day));
+        var dayOfWeek = date.getUTCDay();
+        var key = date.toISOString().slice(0, 10);
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = day;
+        button.dataset.date = key;
+        button.setAttribute('aria-label', dayLabel.format(date));
+        button.setAttribute('aria-pressed', String(key === selectedDate));
+        button.disabled = key < now.date || dayOfWeek === 0 || dayOfWeek === 6 ||
+          (key === now.date && now.time >= '17:30');
+        if (day === 1) button.style.gridColumnStart = ((dayOfWeek + 6) % 7) + 1;
+        calendarDays.append(button);
+      }
+    }
+
+    bookingLink.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      visibleMonth = monthStart(new Date(currentBookingTime().date + 'T00:00:00Z'));
+      selectedDate = selectedTime = '';
+      renderBookingDates();
+      renderBookingTimes();
+      bookingDialog.showModal();
+    });
+
+    bookingDialog.addEventListener('click', function (event) {
+      var button = event.target.closest('button');
+      if (!button) return;
+      if (button.dataset.monthStep) {
+        visibleMonth = monthStart(visibleMonth, Number(button.dataset.monthStep));
+        selectedDate = selectedTime = '';
+        renderBookingDates();
+        renderBookingTimes();
+      } else if (button.dataset.date) {
+        selectedDate = button.dataset.date;
+        selectedTime = '';
+        calendarDays.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-pressed', 'true');
+        renderBookingTimes();
+      } else if (button.dataset.time) {
+        selectedTime = button.dataset.time;
+        calendarTimes.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-pressed', 'true');
+        calendarSubmit.disabled = false;
+      } else if (button === calendarSubmit && selectedDate && selectedTime) {
+        requestBooking(selectedDate, selectedTime, 'mailto:info@channelit.co.in');
+      }
+    });
+  }
+
   // 7. Contact form validation
   var contactForm = document.querySelector('#contact-form');
   if (contactForm) {
