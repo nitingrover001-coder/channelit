@@ -5825,3 +5825,72 @@ body:not([data-aos-easing]) [data-aos] {
   .booking-picker-times { grid-template-columns: repeat(3, minmax(0, 1fr)); max-height: 8rem; }
   .booking-picker-footer button { width: 100%; }
 }
+
+/* Our Work WhatsApp automation thumbnail */
+.portfolio-whatsapp:hover,
+.portfolio-whatsapp .portfolio-card:hover {
+  transform: none;
+}
+
+.portfolio-whatsapp .portfolio-card { cursor: default; }
+
+.portfolio-whatsapp-details summary {
+  display: list-item;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  color: #145a46;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.portfolio-whatsapp-detail-copy {
+  padding-top: 0.75rem;
+  border-top: 1px solid #d6e9e3;
+}
+
+.portfolio-whatsapp-detail-copy h3 { color: #145a46; }
+.portfolio-whatsapp-detail-copy li + li { margin-top: 0.45rem; }
+
+.portfolio-whatsapp-outcome { padding-inline-start: 0.8rem; border-inline-start: 3px solid #218366; }
+.portfolio-whatsapp-outcome strong { display: block; color: #145a46; }
+
+.portfolio-whatsapp-visual {
+  display: grid;
+  align-content: center;
+  min-height: 220px;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.9rem;
+  background: radial-gradient(circle, #a8f1cd20 1px, transparent 1px) 0 0 / 14px 14px, #133c34;
+  color: #fff;
+}
+
+.portfolio-whatsapp-visual figcaption { margin-bottom: 0.25rem; font-weight: 700; }
+.portfolio-whatsapp-visual figcaption i { margin-inline-end: 0.35rem; color: #a4ebc8; }
+
+.portfolio-whatsapp-visual p {
+  width: fit-content;
+  max-width: 88%;
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.85rem;
+  background: #fff;
+  color: #183c33;
+  font-size: 0.88rem;
+}
+
+.portfolio-whatsapp-visual .portfolio-whatsapp-reply { justify-self: end; background: #c5f1d9; }
+
+.portfolio-whatsapp-handoff {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+  padding: 0.7rem;
+  border: 1px solid #5f9d86;
+  border-radius: 0.8rem;
+  background: #1d5144;
+}
+
+.portfolio-whatsapp-handoff i { color: #a4ebc8; font-size: 1.25rem; }
+.portfolio-whatsapp-handoff span { display: block; color: #ddf3eb; font-size: 0.8rem; }
