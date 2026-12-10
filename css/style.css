@@ -5374,7 +5374,7 @@ body:not([data-aos-easing]) [data-aos] {
 /* The native radio group switches examples with touch, pointer or arrow keys. */
 .home-service-examples {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.65rem;
   position: relative;
 }
@@ -5441,9 +5441,13 @@ body:not([data-aos-easing]) [data-aos] {
 
 #example-automate:checked ~ #scenario-automate,
 #example-build:checked ~ #scenario-build,
+#example-mobile:checked ~ #scenario-mobile,
+#example-crm:checked ~ #scenario-crm,
 #example-grow:checked ~ #scenario-grow,
 #example-think:checked ~ #scenario-think { display: grid; }
 
+#scenario-mobile { --example-accent: #bdcaff; --example-glow: rgb(139 157 252 / 22%); }
+#scenario-crm { --example-accent: #99dff5; --example-glow: rgb(104 185 237 / 21%); }
 #scenario-build { --example-accent: #bbd7ff; --example-glow: rgb(145 181 255 / 22%); }
 #scenario-grow { --example-accent: #f9d796; --example-glow: rgb(246 184 76 / 20%); }
 #scenario-think { --example-accent: #e1baff; --example-glow: rgb(201 145 247 / 22%); }
@@ -5590,6 +5594,10 @@ body:not([data-aos-easing]) [data-aos] {
 @media (max-width: 420px) {
   .home-example-visual li { grid-template-columns: auto minmax(0, 1fr); gap: 0.35rem 0.65rem; }
   .home-example-channel { grid-column: 2; justify-self: start; }
+}
+
+@media (min-width: 1200px) {
+  .home-service-examples { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767.98px) {
@@ -5894,3 +5902,430 @@ body:not([data-aos-easing]) [data-aos] {
 
 .portfolio-whatsapp-handoff i { color: #a4ebc8; font-size: 1.25rem; }
 .portfolio-whatsapp-handoff span { display: block; color: #ddf3eb; font-size: 0.8rem; }
+
+/* Standalone development service pages and interactive demos */
+.service-detail-hero #service-demo { scroll-margin-top: 6rem; }
+
+.service-detail-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.service-detail-feature, .service-detail-example-card {
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid #e5ddf1;
+  border-radius: 1.2rem;
+  background: #fff;
+}
+
+.service-detail-feature i { display: inline-block; margin-bottom: .6rem; color: #6036a3; font-size: 1.5rem; }
+.service-detail-feature h3 { font-size: 1.15rem; }
+.service-detail-feature p { margin: 0; }
+.service-detail-example { background: #f7f3ff; }
+.service-detail-example-card { max-width: 55rem; margin-inline: auto; }
+
+.app-demo, .crm-demo { max-width: 33rem; margin-inline: auto; }
+.app-demo { display: grid; justify-items: center; gap: .85rem; }
+
+.app-demo-platforms {
+  display: flex;
+  gap: .35rem;
+  padding: .25rem;
+  border: 1px solid #cdb9f06b;
+  border-radius: 1rem;
+  background: #221937;
+}
+
+.app-demo button, .crm-demo button { min-height: 44px; font-weight: 700; }
+.app-demo button:focus-visible, .crm-demo button:focus-visible { outline: 2px solid #ad86dc; outline-offset: 2px; }
+
+.app-demo-platforms button {
+  padding: .4rem 1rem;
+  border: 0;
+  border-radius: .75rem;
+  background: transparent;
+  color: #f0e7ff;
+}
+
+.app-demo-platforms button[aria-pressed="true"] { background: #eee5ff; color: #38265a; }
+
+.app-demo-device {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  padding: .45rem;
+  background: #26232b;
+  box-shadow: 0 1rem 2rem #180e2c75, 0 0 2.5rem #b68ee735;
+}
+
+.app-demo-device[hidden] { display: none; }
+
+.app-fold {
+  --app-accent: #165c4d;
+  width: min(100%, 33rem);
+  border: 1px solid #a69cb7;
+  border-radius: 1.45rem;
+}
+
+.app-iphone {
+  --app-accent: #11606b;
+  width: min(100%, 18rem);
+  padding: .33rem;
+  border: 1px solid #a97c88;
+  border-radius: 2.58rem;
+  background: linear-gradient(135deg, #ab7888, #542d39 19%, #301c25 54%, #784955 87%, #b47f8d);
+  box-shadow: inset 0 0 0 1px #402530, 0 1.2rem 2.5rem #180e2c85;
+}
+
+.app-iphone::before,
+.app-iphone::after,
+.app-iphone-rail {
+  position: absolute;
+  width: 2px;
+  border-radius: 4px;
+  background: #a57685;
+}
+
+.app-iphone::before { content: ""; left: -2px; top: 16%; height: 1rem; }
+.app-iphone::after { content: ""; right: -2px; top: 27%; height: 2rem; }
+.app-iphone-rail { left: -2px; top: 23%; height: 1.65rem; box-shadow: 0 1.95rem #a57685; }
+
+.app-device-status {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: .6rem .75rem .3rem;
+  border-radius: 1rem 1rem 0 0;
+  background: #edf7f2;
+  color: #203733;
+  font-size: .7rem;
+  font-weight: 750;
+}
+
+.app-iphone .app-energy-display {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  aspect-ratio: 71.9 / 150;
+  min-width: 0;
+  overflow: hidden;
+  border: 2px solid #141016;
+  border-radius: 2.25rem;
+  background: #eef4f6;
+}
+
+.app-iphone .app-device-status {
+  padding: .65rem .88rem .36rem;
+  border-radius: 0;
+  background: #eef4f6;
+  color: #18313e;
+}
+
+.app-iphone .app-device-status::after {
+  content: "";
+  position: absolute;
+  inset: .43rem 0 auto;
+  width: 3.15rem;
+  height: .72rem;
+  margin-inline: auto;
+  border-radius: 99px;
+  background: radial-gradient(circle at 87% 52%, #30364e 0 8%, transparent 10%), #151216;
+}
+
+.energy-app {
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #9a8ca7 transparent;
+  text-align: start;
+}
+.energy-app:focus-visible { outline: 2px solid var(--app-accent); outline-offset: -2px; }
+
+.app-demo-action, .crm-demo-action {
+  padding: .45rem .7rem;
+  border: 0;
+  border-radius: .65rem;
+  background: var(--app-accent, #59358f);
+  color: #fff;
+}
+.app-demo-action { width: 100%; font-size: .78rem; }
+.service-demo-caption { margin: 0; color: #e5d9fa; font-size: .8rem; text-align: center; }
+
+.crm-demo-header h2, .crm-demo-record h3 { margin: 0 0 .25rem; font-size: 1.02rem; font-weight: 750; }
+.crm-demo-record p, .crm-demo-header p { margin: 0; font-size: .86rem; }
+.crm-demo-record .crm-demo-label { color: #623b98; font-weight: 750; font-size: .75rem; margin-bottom: .25rem; }
+
+.crm-demo {
+  display: grid;
+  gap: .8rem;
+  padding: clamp(.85rem, 3vw, 1.5rem);
+  border: 1px solid #ded0f4;
+  border-radius: 1.15rem;
+  background: linear-gradient(155deg, #fff, #f2eaff);
+  box-shadow: 0 1.2rem 3rem #170b3b75;
+  color: #32244a;
+  text-align: start;
+}
+
+.crm-demo-header { display: flex; align-items: center; gap: .65rem; }
+.crm-demo-header i { display: grid; flex: 0 0 2.4rem; height: 2.4rem; place-items: center; border-radius: .65rem; background: #eaddfd; color: #59358f; }
+.crm-demo-header h2 { margin: 0; }
+.crm-demo-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; margin: 0; padding: 0; list-style: none; text-align: center; }
+.crm-demo-stages li { padding: .45rem .25rem; border-radius: .55rem; background: #eae1f6; font-size: .76rem; font-weight: 700; }
+.crm-demo-stages [aria-current="step"] { background: #59358f; color: #fff; }
+.crm-demo-record { min-height: 7.5rem; padding: .85rem; border: 1px solid #e6ddf3; border-radius: .8rem; background: #fff; }
+.crm-demo .service-demo-caption { color: #5d4e6d; }
+
+@media (max-width: 767.98px) {
+  .service-detail-features { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Product mockups sit inside the selected homepage walkthrough. */
+.home-example-preview {
+  --preview-bg: #e6d7fb;
+  --preview-ink: #553188;
+  display: grid;
+  place-items: center;
+  min-height: 9.5rem;
+  margin-block-start: 1.1rem;
+  padding: .85rem;
+  border: 1px solid #ded5ed;
+  border-radius: 1.1rem;
+  background:
+    radial-gradient(ellipse at 82% 15%, #ffffffc9, transparent 68%),
+    repeating-linear-gradient(125deg, transparent 0 19px, #ffffff55 20px 21px),
+    var(--preview-bg);
+  color: var(--preview-ink);
+}
+
+.home-example-preview-chat { --preview-bg: #d2f0df; --preview-ink: #165b43; }
+.home-example-preview-pipeline { --preview-bg: #d5e3ff; --preview-ink: #26448b; }
+.home-example-preview-search { --preview-bg: #f9e6bd; --preview-ink: #80541d; }
+.home-example-preview-process { --preview-bg: #e9d9f2; --preview-ink: #644279; }
+
+.home-example-mockup {
+  display: grid;
+  gap: .45rem;
+  width: min(100%, 16rem);
+  padding: .75rem .9rem;
+  border: 1px solid #ded6e9;
+  border-radius: .85rem;
+  background: #fff;
+  box-shadow: 0 .55rem 1.4rem #34224926;
+  font-size: .85rem;
+  line-height: 1.3;
+}
+
+.home-example-mockup strong { font-size: .96rem; }
+.home-example-mockup b { padding: .24rem .4rem; border-radius: .35rem; background: var(--preview-bg); }
+.home-example-preview-chat .home-example-mockup > span {
+  justify-self: start;
+  padding: .32rem .45rem;
+  border-radius: .4rem;
+  background: #edf6ef;
+}
+.home-example-preview-chat .home-example-mockup b { justify-self: end; }
+.home-example-preview-phone .home-example-mockup {
+  width: min(100%, 12rem);
+  border: 4px solid #46305e;
+  border-radius: 1.2rem;
+  text-align: center;
+}
+.home-example-preview-phone .home-example-mockup b { background: var(--preview-ink); color: #fff; }
+
+.example-preview-lines {
+  display: block;
+  width: 82%;
+  height: 1.1rem;
+  background: repeating-linear-gradient(to bottom, var(--preview-bg) 0 3px, transparent 3px 6px);
+}
+
+.example-preview-bars { display: flex; gap: .35rem; align-items: flex-end; height: 1.4rem; }
+.example-preview-bars i { width: .95rem; height: 42%; border-radius: .15rem .15rem 0 0; background: #a47639; }
+.example-preview-bars i:nth-child(2) { height: 57%; }
+.example-preview-bars i:nth-child(3) { height: 72%; }
+.example-preview-bars i:nth-child(4) { height: 100%; }
+
+.app-demo-device [data-screen][hidden] { display: none; }
+
+.app-device-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .2rem;
+  padding: .28rem .5rem;
+  border-top: 1px solid #d6e7df;
+  border-radius: 0 0 .9rem .9rem;
+  background: #edf7f2;
+}
+
+.app-device-nav button {
+  display: grid;
+  place-content: center;
+  place-items: center;
+  gap: .1rem;
+  padding: .15rem .2rem;
+  border: 0;
+  border-radius: .65rem;
+  background: transparent;
+  color: var(--app-accent);
+  font-size: .72rem;
+}
+
+.app-device-nav button i { font-size: .95rem; }
+.app-device-nav [aria-pressed="true"] { background: #cfe8dc; }
+.app-iphone .app-device-nav { border-radius: 0; background: #eef4f6; border-color: #d9e5e9; }
+.app-iphone .app-device-nav [aria-pressed="true"] { background: #d4edf0; }
+
+/* Home energy dashboard for phone and foldable layouts */
+.energy-app { min-height: 0; padding: .45rem .65rem .7rem; overflow-x: hidden; color: #18313e; background: #eef4f6; }
+.app-iphone-home { display: grid; place-items: center; height: .95rem; }
+.app-iphone-home::after { content: ""; width: 35%; height: .22rem; border-radius: 99px; background: #1b2027; }
+.energy-header { display: flex; align-items: center; gap: .35rem; margin-bottom: .65rem; }
+.energy-header i { color: #00806d; }
+.energy-header strong { letter-spacing: -.03em; }
+.energy-header span { margin-inline-start: auto; color: #48606a; font-size: .65rem; }
+
+.energy-live {
+  position: relative;
+  padding: .8rem;
+  border-radius: .95rem;
+  background:
+    radial-gradient(ellipse at 90% 0%, #2b6772, transparent 60%),
+    repeating-linear-gradient(120deg, transparent 0 18px, #ffffff08 19px 20px),
+    #142f3a;
+  color: #e8faf8;
+}
+
+.energy-live-top { display: flex; justify-content: space-between; gap: .35rem; color: #c4e4e3; font-size: .65rem; }
+.energy-live-dot::before { content: ""; display: inline-block; width: .42rem; height: .42rem; margin-inline-end: .23rem; border-radius: 50%; background: #77f0b4; }
+.energy-live h2 { margin: .55rem 0 .8rem; color: inherit; font-size: 1.27rem; line-height: 1.1; letter-spacing: -.035em; }
+
+.energy-flow { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .2rem; text-align: center; }
+.energy-node { position: relative; display: grid; justify-items: center; align-content: start; gap: .2rem; font-size: .74rem; }
+.energy-node i {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-bottom: .12rem;
+  border: 1px solid #66d6b680;
+  border-radius: .64rem;
+  background: #22505a;
+  color: #8ff2c9;
+  font-size: 1rem;
+}
+.energy-node span { color: #c4e4e3; font-size: .62rem; }
+.energy-node + .energy-node::before {
+  position: absolute;
+  top: 1rem;
+  right: 78%;
+  width: 44%;
+  height: 2px;
+  background: linear-gradient(90deg, #42998a 10%, #a9f7d4 50%, #42998a 90%) 0 0 / 200% 100%;
+  content: "";
+}
+.app-energy-display[data-energy-period="night"] .energy-live { background: linear-gradient(145deg, #273652, #162135); }
+.app-energy-display[data-energy-period="night"] .energy-node:first-child i { color: #a8b5c8; border-color: #61738a; }
+.app-energy-display[data-energy-period="night"] .energy-node-home::before { opacity: .25; }
+@media (prefers-reduced-motion: no-preference) {
+  .energy-node + .energy-node::before { animation: energy-flow-line 2s linear infinite; }
+  @keyframes energy-flow-line { to { background-position: -200% 0; } }
+}
+
+.energy-control { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem; margin: .65rem 0; }
+.energy-control button {
+  padding: .3rem;
+  border: 1px solid #c9dfe3;
+  border-radius: .6rem;
+  background: #fff;
+  color: #23505c;
+  font-size: .75rem;
+}
+.energy-control button[aria-pressed="true"] { background: #11606b; border-color: #11606b; color: #fff; }
+
+.energy-stat {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem .6rem;
+  margin-bottom: .4rem;
+  border: 1px solid #d9e6e9;
+  border-radius: .65rem;
+  background: #fff;
+  font-size: .75rem;
+}
+.energy-stat i { color: #11606b; font-size: 1rem; }
+.energy-stat span { display: block; color: #48606a; font-size: .68rem; }
+
+.energy-insights h2, .energy-plan h2 { margin: .3rem 0; color: inherit; font-size: 1.24rem; }
+.energy-insights p, .energy-plan p { margin-bottom: .55rem; font-size: .77rem; }
+.energy-insights .energy-eyebrow, .energy-plan .energy-eyebrow { margin: 0; color: #11606b; font-weight: 750; }
+.energy-chart {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: .35rem;
+  padding: .55rem .4rem;
+  border: 1px solid #d9e6e9;
+  border-radius: .7rem;
+  background: #fff;
+}
+.energy-chart div { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 5.8rem auto; align-items: end; gap: .18rem; }
+.energy-chart i, .energy-chart b { border-radius: .23rem .23rem 0 0; }
+.energy-chart i { height: var(--solar); background: #35a887; }
+.energy-chart b { height: var(--load); background: #6b88aa; }
+.energy-chart span { grid-column: 1 / -1; text-align: center; font-size: .57rem; }
+.energy-legend { display: flex; flex-wrap: wrap; gap: .65rem; margin: .45rem 0; }
+.energy-legend span::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-inline-end: .25rem; border-radius: 50%; background: #35a887; }
+.energy-legend span + span::before { background: #6b88aa; }
+
+.energy-plan-result { margin: .6rem 0; padding: .65rem; border-radius: .7rem; background: #fff; }
+.energy-plan-result p { margin: .45rem 0 0; }
+.energy-split { height: .53rem; margin-top: .5rem; overflow: hidden; border-radius: 99px; background: #6b88aa; }
+.energy-split span { display: block; width: 0; height: 100%; border-radius: inherit; background: #35a887; }
+.energy-plan[data-charge-period="daylight"] .energy-split span { width: 66.666%; }
+@media (prefers-reduced-motion: no-preference) { .energy-split span { transition: width .3s ease; } }
+.energy-save-note { margin: .45rem 0 0; color: #315c57; }
+
+.app-fold .app-energy-display {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 23rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #eaf5ef;
+  container-type: inline-size;
+}
+
+.app-fold .app-device-status,
+.app-fold .energy-app,
+.app-fold .app-device-nav { background: #eaf5ef; }
+
+.app-fold .app-device-status::after {
+  content: "";
+  position: absolute;
+  top: .45rem;
+  right: .45rem;
+  width: .28rem;
+  height: .28rem;
+  border-radius: 50%;
+  background: #263d35;
+}
+
+.app-fold .app-iphone-home { display: none; }
+.app-fold .energy-app { max-height: 23rem; }
+.app-fold .energy-live-controls { min-width: 0; }
+
+@container (min-width: 380px) {
+  .app-fold .energy-app [data-screen="live"]:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+    gap: .65rem;
+  }
+
+  .app-fold .energy-live { min-height: 10.5rem; }
+  .app-fold .energy-live-controls .energy-control { margin-top: 0; }
+  .app-fold .energy-chart div { grid-template-rows: 8rem auto; }
+}

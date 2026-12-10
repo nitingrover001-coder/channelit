@@ -214,7 +214,7 @@
                       </div>
                     </div>
                     <div class="mega-cards-stack">
-                      <a href="service-details.html#crm" class="mega-service-box build-box">
+                      <a href="crm-development.html" class="mega-service-box build-box">
                         <div class="mega-box-icon"><i class="ti ti-users"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">CRM development</span>
@@ -238,7 +238,7 @@
                         </div>
                         <i class="ti ti-arrow-right mega-box-arrow"></i>
                       </a>
-                      <a href="service-details.html#mobile" class="mega-service-box build-box">
+                      <a href="android-ios-development.html" class="mega-service-box build-box">
                         <div class="mega-box-icon"><i class="ti ti-device-mobile"></i></div>
                         <div class="mega-box-content">
                           <span class="mega-box-title">Android and iOS development</span>
@@ -618,7 +618,7 @@
           </summary>
           <ul class="service-category-links">
             <li>
-              <a href="service-details.html#crm">
+              <a href="crm-development.html">
                 <span class="service-category-link-title">CRM development<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
                 <span class="service-category-link-desc">Custom CRMs built around your sales flow</span>
               </a>
@@ -636,7 +636,7 @@
               </a>
             </li>
             <li>
-              <a href="service-details.html#mobile">
+              <a href="android-ios-development.html">
                 <span class="service-category-link-title">Android and iOS development<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
                 <span class="service-category-link-desc">Native and cross-platform apps</span>
               </a>
@@ -723,8 +723,8 @@
 
   <section class="section-padding home-featured-work" id="service-examples" aria-labelledby="featured-work-title">
     <div class="container">
-      <h2 id="featured-work-title" class="section-heading text-center">See what we can build for you</h2>
-      <p class="text-center text-muted mb-4">Choose a goal and watch how a sample project moves from the first action to the handoff.</p>
+      <h2 id="featured-work-title" class="section-heading text-center">See what we can build</h2>
+      <p class="text-center text-muted mb-4">Choose a service to see how the project works.</p>
       <fieldset class="home-service-examples">
         <legend class="visually-hidden">Choose a business goal</legend>
 
@@ -732,6 +732,10 @@
         <label for="example-automate"><i class="bi bi-whatsapp" aria-hidden="true"></i> Follow up with leads</label>
         <input type="radio" name="service-example" id="example-build">
         <label for="example-build"><i class="bi bi-window" aria-hidden="true"></i> Launch a website</label>
+        <input type="radio" name="service-example" id="example-mobile">
+        <label for="example-mobile"><i class="bi bi-phone" aria-hidden="true"></i> App Development</label>
+        <input type="radio" name="service-example" id="example-crm">
+        <label for="example-crm"><i class="bi bi-kanban" aria-hidden="true"></i> CRM Development</label>
         <input type="radio" name="service-example" id="example-grow">
         <label for="example-grow"><i class="bi bi-search" aria-hidden="true"></i> Get found online</label>
         <input type="radio" name="service-example" id="example-think">
@@ -748,6 +752,7 @@
             <h3>Follow up while the enquiry is fresh</h3>
             <p>Capture enquiries from Meta lead forms, follow up on WhatsApp, and route qualified leads with their context to your team.</p>
             <a href="ai-chatbots-whatsapp-automation.html" class="home-example-link">Explore AI and WhatsApp automation <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            <div class="home-example-preview home-example-preview-chat" aria-hidden="true"><span class="home-example-mockup"><span><i class="bi bi-whatsapp"></i> Can someone call me?</span><b>What time suits you?</b><small><i class="bi bi-check2-circle"></i> Sent to sales</small></span></div>
           </div>
           <div class="home-example-visual">
             <p class="home-example-display-title"><strong>Lead follow-up</strong><span>Sample workflow</span></p>
@@ -765,6 +770,7 @@
             <h3>Make it easy to request a quote</h3>
             <p>Give visitors a fast, mobile-friendly site where they can understand your offer and send the details your sales team needs.</p>
             <a href="service-details.html#webdev" class="home-example-link">Explore web development <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            <div class="home-example-preview home-example-preview-web" aria-hidden="true"><span class="home-example-mockup"><strong><i class="bi bi-window"></i> Service page</strong><span class="example-preview-lines"></span><b>Request a quote</b></span></div>
           </div>
           <div class="home-example-visual">
             <p class="home-example-display-title"><strong>Website enquiry</strong><span>Sample workflow</span></p>
@@ -776,6 +782,42 @@
           </div>
         </article>
 
+        <article class="home-featured-card" id="scenario-mobile">
+          <div class="home-featured-copy">
+            <p class="home-example-pillar">Build</p>
+            <h3>Build an app around a task people need to finish</h3>
+            <p>Explore the same home-energy app on iOS and foldable Android, with layouts suited to each device.</p>
+            <a href="android-ios-development.html#service-demo" class="home-example-link">Try the Android and iOS demo <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            <div class="home-example-preview home-example-preview-phone" aria-hidden="true"><span class="home-example-mockup"><strong><i class="bi bi-lightning-charge"></i> Home Energy</strong><span>Solar powering your home</span><b>Plan EV charging</b></span></div>
+          </div>
+          <div class="home-example-visual">
+            <p class="home-example-display-title"><strong>Home energy app</strong><span>Sample workflow</span></p>
+            <ol>
+              <li><i class="bi bi-calendar-check" aria-hidden="true"></i><span><strong>See where power comes from</strong>Compare solar, battery, and grid use</span><small class="home-example-channel">Live</small></li>
+              <li><i class="bi bi-clipboard-check" aria-hidden="true"></i><span><strong>Find the solar peak</strong>See when your home has surplus power</span><small class="home-example-channel">Insights</small></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span><strong>Compare EV charging times</strong>See how much grid power each plan uses</span><small class="home-example-channel">Charge</small></li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="home-featured-card" id="scenario-crm">
+          <div class="home-featured-copy">
+            <p class="home-example-pillar">Build</p>
+            <h3>Give every enquiry an owner and a next step</h3>
+            <p>Capture leads in one place, record the details sales needs, and set follow-ups so quotes don’t go quiet.</p>
+            <a href="crm-development.html#service-demo" class="home-example-link">Try the CRM demo <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            <div class="home-example-preview home-example-preview-pipeline" aria-hidden="true"><span class="home-example-mockup"><strong><i class="bi bi-kanban"></i> Sales pipeline</strong><span>New lead <i class="bi bi-arrow-right"></i> <b>Qualified</b></span></span></div>
+          </div>
+          <div class="home-example-visual">
+            <p class="home-example-display-title"><strong>Sales pipeline</strong><span>Sample workflow</span></p>
+            <ol>
+              <li><i class="bi bi-inbox" aria-hidden="true"></i><span><strong>Capture an enquiry</strong>A retailer requests pricing for 500 cartons</span><small class="home-example-channel">Website form</small></li>
+              <li><i class="bi bi-person-check" aria-hidden="true"></i><span><strong>Qualify the lead</strong>Confirm quantity and delivery area</span><small class="home-example-channel">Sales review</small></li>
+              <li><i class="bi bi-calendar-event" aria-hidden="true"></i><span><strong>Send a quote and set a reminder</strong>The lead owner knows when to follow up</span><small class="home-example-channel">CRM</small></li>
+            </ol>
+          </div>
+        </article>
+
         <article class="home-featured-card" id="scenario-grow">
           <div class="home-featured-copy">
             <p class="home-example-pillar">Grow</p>
@@ -783,6 +825,7 @@
             <p>Build pages around what prospective customers look for. Use SEO and paid search to bring them in, then measure which pages generate leads.</p>
             <a href="seo.html#seo" class="home-example-link">Explore SEO <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
             <a href="ppc.html#ppc-services" class="home-example-link">Explore paid search <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            <div class="home-example-preview home-example-preview-search" aria-hidden="true"><span class="home-example-mockup"><strong><i class="bi bi-search"></i> Search results</strong><span class="example-preview-bars"><i></i><i></i><i></i><i></i></span><small>Enquiries tracked</small></span></div>
           </div>
           <div class="home-example-visual">
             <p class="home-example-display-title"><strong>Search to enquiry</strong><span>Sample workflow</span></p>
@@ -800,6 +843,7 @@
             <h3>Find where requests get stuck</h3>
             <p>Map how requests move between teams, identify which approvals cause delays, and agree what to improve first.</p>
             <a href="service-details.html#workflow-assessment" class="home-example-link">Explore workflow assessment <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            <div class="home-example-preview home-example-preview-process" aria-hidden="true"><span class="home-example-mockup"><strong><i class="bi bi-diagram-3"></i> Approval flow</strong><span>Request <i class="bi bi-arrow-right"></i> <b>Review</b></span></span></div>
           </div>
           <div class="home-example-visual">
             <p class="home-example-display-title"><strong>Process review</strong><span>Sample workflow</span></p>
@@ -1086,10 +1130,10 @@
             <div class="col-6 col-md-3">
               <h2 class="footer-heading">Build</h2>
               <ul class="footer-links mb-0">
-                <li><a href="service-details.html#crm">CRM development</a></li>
+                <li><a href="crm-development.html">CRM development</a></li>
                 <li><a href="service-details.html#webdev">Web application development</a></li>
                 <li><a href="web-development.html">Website development</a></li>
-                <li><a href="service-details.html#mobile">Android and iOS development</a></li>
+                <li><a href="android-ios-development.html">Android and iOS development</a></li>
               </ul>
             </div>
             <div class="col-6 col-md-3">
