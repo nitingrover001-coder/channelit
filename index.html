@@ -472,91 +472,73 @@
     <div class="hero-shape hero-shape-2"></div>
   </section>
 
-  <!-- ========== TRUSTED BY SECTION ========== -->
   <section class="trusted-section py-5" id="trusted" aria-labelledby="trusted-heading">
     <div class="container">
-      <div class="trusted-heading text-center mb-4">
-        <h2 class="h6 fw-semibold text-uppercase letter-spacing-2" id="trusted-heading">Trusted by 500+ Companies Worldwide</h2>
-        <p class="text-muted small mb-0">Explore sample logos by industry</p>
+      <div class="trusted-heading text-center mb-3">
+        <h2 class="h6 fw-semibold text-uppercase letter-spacing-2" id="trusted-heading">Clients and projects</h2>
       </div>
-      <div class="industry-orbit">
+      <div class="industry-orbit" role="group" aria-label="Explore industries">
         <div class="industry-orbit-logo">
-          <img src="images/channel-it-nav.svg" width="133" height="66" alt="Channel IT">
+          <img src="images/channel-it-nav.svg" width="133" height="66" alt="">
           <img class="industry-orbit-logo-bubbles" src="images/channel-it-nav-bubbles.svg" width="148" height="74" alt="">
         </div>
-        <div class="industry-orbit-ring" aria-hidden="true">
-          <span class="industry-orbit-node" style="--orbit-angle: 0deg"><span class="industry-orbit-bubble"><span class="sample-logo-mark sample-logo-orbit"></span></span></span>
-          <span class="industry-orbit-node" style="--orbit-angle: 45deg"><span class="industry-orbit-bubble"><span class="sample-logo-mark sample-logo-ribbon"></span></span></span>
-          <span class="industry-orbit-node" style="--orbit-angle: 90deg"><span class="industry-orbit-bubble"><span class="sample-logo-mark sample-logo-peak"></span></span></span>
-          <span class="industry-orbit-node" style="--orbit-angle: 135deg"><span class="industry-orbit-bubble"><span class="sample-logo-mark sample-logo-petal"></span></span></span>
-          <span class="industry-orbit-node" style="--orbit-angle: 180deg"><span class="industry-orbit-bubble"><span class="sample-logo-mark sample-logo-prism"></span></span></span>
-          <span class="industry-orbit-node" style="--orbit-angle: 225deg"><span class="industry-orbit-bubble"><span class="sample-logo-mark sample-logo-beam"></span></span></span>
-          <span class="industry-orbit-node" style="--orbit-angle: 270deg"><span class="industry-orbit-bubble"><span class="sample-logo-mark sample-logo-ring"></span></span></span>
-          <span class="industry-orbit-node" style="--orbit-angle: 315deg"><span class="industry-orbit-bubble"><span class="sample-logo-mark sample-logo-wave"></span></span></span>
+        <div class="industry-orbit-ring">
+          <span class="industry-orbit-node" style="--orbit-angle: 0deg; --industry-ink: #553a98; --industry-bg: #efe7fd"><button type="button" class="industry-orbit-bubble" aria-label="Education" data-projects="tripple gss tuitions"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></button></span>
+          <span class="industry-orbit-node" style="--orbit-angle: 45deg; --industry-ink: #2c5d82; --industry-bg: #e9f4ff"><button type="button" class="industry-orbit-bubble" aria-label="Real estate" data-projects="aliens"><i class="bi bi-buildings-fill" aria-hidden="true"></i></button></span>
+          <span class="industry-orbit-node" style="--orbit-angle: 90deg; --industry-ink: #93501b; --industry-bg: #fff2d8"><button type="button" class="industry-orbit-bubble" aria-label="Solar energy" data-projects="zytech"><i class="bi bi-sun-fill" aria-hidden="true"></i></button></span>
+          <span class="industry-orbit-node" style="--orbit-angle: 135deg; --industry-ink: #854577; --industry-bg: #fae8f5"><button type="button" class="industry-orbit-bubble" aria-label="Jewellery" data-projects="scintiller"><i class="bi bi-gem" aria-hidden="true"></i></button></span>
+          <span class="industry-orbit-node" style="--orbit-angle: 180deg; --industry-ink: #9c3756; --industry-bg: #fdeaf0"><button type="button" class="industry-orbit-bubble" aria-label="Healthcare" data-projects=""><i class="bi bi-heart-pulse-fill" aria-hidden="true"></i></button></span>
+          <span class="industry-orbit-node" style="--orbit-angle: 225deg; --industry-ink: #335b72; --industry-bg: #e7f4f9"><button type="button" class="industry-orbit-bubble" aria-label="Logistics" data-projects=""><i class="bi bi-truck" aria-hidden="true"></i></button></span>
+          <span class="industry-orbit-node" style="--orbit-angle: 270deg; --industry-ink: #236650; --industry-bg: #e0f5eb"><button type="button" class="industry-orbit-bubble" aria-label="Retail" data-projects="numod scintiller"><i class="bi bi-cart-fill" aria-hidden="true"></i></button></span>
+          <span class="industry-orbit-node" style="--orbit-angle: 315deg; --industry-ink: #47539a; --industry-bg: #ebedff"><button type="button" class="industry-orbit-bubble" aria-label="Technology" data-projects="spacesphere"><i class="bi bi-cpu-fill" aria-hidden="true"></i></button></span>
         </div>
+        <div class="industry-orbit-preview" hidden>
+          <strong></strong><div class="industry-orbit-preview-brands"></div>
+        </div>
+        <span class="visually-hidden industry-orbit-feedback" role="status"></span>
       </div>
-      <div class="client-carousel trusted-carousel" id="trusted-carousel" role="region" aria-label="Sample logos by industry" tabindex="0">
+      <div class="client-carousel trusted-carousel" id="trusted-carousel" role="region" aria-label="Channel IT clients and projects" tabindex="0">
         <div class="carousel-track">
-          <ul class="sample-logos" role="list">
-            <li>
-              <div class="sample-logo">
-                <span class="sample-logo-mark sample-logo-orbit" aria-hidden="true"></span>
-                <span class="sample-logo-brand">Orbit Systems</span>
-                <span class="sample-logo-industry">Technology</span>
-              </div>
-            </li>
-            <li>
-              <div class="sample-logo">
-                <span class="sample-logo-mark sample-logo-ribbon" aria-hidden="true"></span>
-                <span class="sample-logo-brand">Ribbon Market</span>
-                <span class="sample-logo-industry">Retail</span>
-              </div>
-            </li>
-            <li>
-              <div class="sample-logo">
-                <span class="sample-logo-mark sample-logo-peak" aria-hidden="true"></span>
-                <span class="sample-logo-brand">Peakline Freight</span>
-                <span class="sample-logo-industry">Logistics</span>
-              </div>
-            </li>
-            <li>
-              <div class="sample-logo">
-                <span class="sample-logo-mark sample-logo-petal" aria-hidden="true"></span>
-                <span class="sample-logo-brand">Petal Health</span>
-                <span class="sample-logo-industry">Healthcare</span>
-              </div>
-            </li>
-            <li>
-              <div class="sample-logo">
-                <span class="sample-logo-mark sample-logo-prism" aria-hidden="true"></span>
-                <span class="sample-logo-brand">Prism Learning</span>
-                <span class="sample-logo-industry">Education</span>
-              </div>
-            </li>
-            <li>
-              <div class="sample-logo">
-                <span class="sample-logo-mark sample-logo-beam" aria-hidden="true"></span>
-                <span class="sample-logo-brand">Beam Ledger</span>
-                <span class="sample-logo-industry">Finance</span>
-              </div>
-            </li>
-            <li>
-              <div class="sample-logo">
-                <span class="sample-logo-mark sample-logo-ring" aria-hidden="true"></span>
-                <span class="sample-logo-brand">Foundry Ring</span>
-                <span class="sample-logo-industry">Manufacturing</span>
-              </div>
-            </li>
-            <li>
-              <div class="sample-logo">
-                <span class="sample-logo-mark sample-logo-wave" aria-hidden="true"></span>
-                <span class="sample-logo-brand">Wave Retreats</span>
-                <span class="sample-logo-industry">Hospitality</span>
-              </div>
-            </li>
+          <ul class="client-strip-list" role="list">
+            <li class="client-strip-tile" data-orbit-brand="numod"><img class="client-strip-original" src="images/clients/numod-active.svg" alt="Numod Active" width="110" height="43"><span class="client-strip-industry">Activewear</span></li>
+            <li class="client-strip-tile" data-orbit-brand="tripple"><img class="client-strip-original" src="images/clients/tripple-one-solutions.webp" alt="Tripple One Solutions" width="110" height="43"><span class="client-strip-industry">Education</span></li>
+            <li class="client-strip-tile" data-orbit-brand="zytech"><img class="client-strip-original" src="images/clients/zytech-solar.png" alt="Zytech Solar" width="110" height="43"><span class="client-strip-industry">Solar energy</span></li>
+            <li class="client-strip-tile" data-orbit-brand="scintiller"><span class="client-strip-wordmark wordmark-scintiller">
+                <span class="client-strip-emblem" aria-hidden="true"><i class="bi bi-gem"></i></span>
+                <span>Scintiller<span class="visually-hidden">, concept logo</span></span>
+              </span><span class="client-strip-industry">Jewellery</span></li>
+            <li class="client-strip-tile" data-orbit-brand="aliens"><span class="client-strip-wordmark wordmark-aliens">
+                <span class="client-strip-emblem" aria-hidden="true"><i class="bi bi-buildings"></i></span>
+                <span>Aliens Group<span class="visually-hidden">, concept logo</span></span>
+              </span><span class="client-strip-industry">Real estate</span></li>
+            <li class="client-strip-tile" data-orbit-brand="spacesphere"><span class="client-strip-wordmark wordmark-spacesphere">
+                <span class="client-strip-emblem" aria-hidden="true"><i class="bi bi-soundwave"></i></span>
+                <span>SpaceSphere<span class="visually-hidden">, concept logo</span></span>
+              </span><span class="client-strip-industry">Voice AI</span></li>
+            <li class="client-strip-tile" data-orbit-brand="nicara"><span class="client-strip-wordmark wordmark-nicara">
+                <span class="client-strip-emblem" aria-hidden="true"><i class="bi bi-bounding-box-circles"></i></span>
+                <span>Nicara Design<span class="visually-hidden">, concept logo</span></span>
+              </span><span class="client-strip-industry">Design</span></li>
+            <li class="client-strip-tile" data-orbit-brand="gss"><span class="client-strip-wordmark wordmark-gss">
+                <span class="client-strip-emblem" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>
+                <span>GSS <span class="visually-hidden"> — Global Student Solution (GSS)</span><span class="visually-hidden">, concept logo</span></span>
+              </span><span class="client-strip-industry">Education</span></li>
+            <li class="client-strip-tile" data-orbit-brand="safe-voyage"><span class="client-strip-wordmark wordmark-safe-voyage">
+                <span class="client-strip-emblem" aria-hidden="true"><i class="bi bi-compass"></i></span>
+                <span>Safe Voyage Labs<span class="visually-hidden">, concept logo</span></span>
+              </span><span class="client-strip-industry">Brand development</span></li>
+            <li class="client-strip-tile" data-orbit-brand="tuitions"><span class="client-strip-wordmark wordmark-tuitions">
+                <span class="client-strip-emblem" aria-hidden="true"><i class="bi bi-book"></i></span>
+                <span>Tuitions<span class="visually-hidden">, concept logo</span></span>
+              </span><span class="client-strip-industry">Marketplace planning</span></li>
           </ul>
         </div>
       </div>
+      <div class="text-center mt-2">
+        <a class="service-link" href="portfolio.html">Explore Our Work <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        <p class="client-strip-note mb-0">The strip includes official logos and illustrative project marks.</p>
+      </div>
+
     </div>
   </section>
 
@@ -755,7 +737,7 @@
             <div class="home-example-preview home-example-preview-chat" aria-hidden="true"><span class="home-example-mockup"><span><i class="bi bi-whatsapp"></i> Can someone call me?</span><b>What time suits you?</b><small><i class="bi bi-check2-circle"></i> Sent to sales</small></span></div>
           </div>
           <div class="home-example-visual">
-            <p class="home-example-display-title"><strong>Lead follow-up</strong><span>Sample workflow</span></p>
+            <p class="home-example-display-title"><strong>Lead follow-up</strong><span>Illustrative workflow</span></p>
             <ol>
               <li><i class="bi bi-inbox" aria-hidden="true"></i><span><strong>Receive a lead</strong>New Meta form submission</span><small class="home-example-channel">Meta form</small></li>
               <li><i class="bi bi-chat-dots" aria-hidden="true"></i><span><strong>Start a conversation</strong>“Hi! What would you like help with?”</span><small class="home-example-channel">WhatsApp</small></li>
@@ -773,7 +755,7 @@
             <div class="home-example-preview home-example-preview-web" aria-hidden="true"><span class="home-example-mockup"><strong><i class="bi bi-window"></i> Service page</strong><span class="example-preview-lines"></span><b>Request a quote</b></span></div>
           </div>
           <div class="home-example-visual">
-            <p class="home-example-display-title"><strong>Website enquiry</strong><span>Sample workflow</span></p>
+            <p class="home-example-display-title"><strong>Website enquiry</strong><span>Illustrative workflow</span></p>
             <ol>
               <li><i class="bi bi-window" aria-hidden="true"></i><span><strong>Explore the service</strong>Visitor opens the website development page</span><small class="home-example-channel">Website</small></li>
               <li><i class="bi bi-ui-checks" aria-hidden="true"></i><span><strong>Request a quote</strong>“We need an online store before launch.”</span><small class="home-example-channel">Quote form</small></li>
@@ -791,7 +773,7 @@
             <div class="home-example-preview home-example-preview-phone" aria-hidden="true"><span class="home-example-mockup"><strong><i class="bi bi-lightning-charge"></i> Home Energy</strong><span>Solar powering your home</span><b>Plan EV charging</b></span></div>
           </div>
           <div class="home-example-visual">
-            <p class="home-example-display-title"><strong>Home energy app</strong><span>Sample workflow</span></p>
+            <p class="home-example-display-title"><strong>Home energy app</strong><span>Illustrative workflow</span></p>
             <ol>
               <li><i class="bi bi-calendar-check" aria-hidden="true"></i><span><strong>See where power comes from</strong>Compare solar, battery, and grid use</span><small class="home-example-channel">Live</small></li>
               <li><i class="bi bi-clipboard-check" aria-hidden="true"></i><span><strong>Find the solar peak</strong>See when your home has surplus power</span><small class="home-example-channel">Insights</small></li>
@@ -809,7 +791,7 @@
             <div class="home-example-preview home-example-preview-pipeline" aria-hidden="true"><span class="home-example-mockup"><strong><i class="bi bi-kanban"></i> Sales pipeline</strong><span>New lead <i class="bi bi-arrow-right"></i> <b>Qualified</b></span></span></div>
           </div>
           <div class="home-example-visual">
-            <p class="home-example-display-title"><strong>Sales pipeline</strong><span>Sample workflow</span></p>
+            <p class="home-example-display-title"><strong>Sales pipeline</strong><span>Illustrative workflow</span></p>
             <ol>
               <li><i class="bi bi-inbox" aria-hidden="true"></i><span><strong>Capture an enquiry</strong>A retailer requests pricing for 500 cartons</span><small class="home-example-channel">Website form</small></li>
               <li><i class="bi bi-person-check" aria-hidden="true"></i><span><strong>Qualify the lead</strong>Confirm quantity and delivery area</span><small class="home-example-channel">Sales review</small></li>
@@ -828,7 +810,7 @@
             <div class="home-example-preview home-example-preview-search" aria-hidden="true"><span class="home-example-mockup"><strong><i class="bi bi-search"></i> Search results</strong><span class="example-preview-bars"><i></i><i></i><i></i><i></i></span><small>Enquiries tracked</small></span></div>
           </div>
           <div class="home-example-visual">
-            <p class="home-example-display-title"><strong>Search to enquiry</strong><span>Sample workflow</span></p>
+            <p class="home-example-display-title"><strong>Search to enquiry</strong><span>Illustrative workflow</span></p>
             <ol>
               <li><i class="bi bi-search" aria-hidden="true"></i><span><strong>Find high-intent searches</strong>Visitor searches “web design for small businesses”</span><small class="home-example-channel">Search</small></li>
               <li><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span><strong>Match the landing page</strong>Answer the search with a clear next step</span><small class="home-example-channel">Landing page</small></li>
@@ -846,7 +828,7 @@
             <div class="home-example-preview home-example-preview-process" aria-hidden="true"><span class="home-example-mockup"><strong><i class="bi bi-diagram-3"></i> Approval flow</strong><span>Request <i class="bi bi-arrow-right"></i> <b>Review</b></span></span></div>
           </div>
           <div class="home-example-visual">
-            <p class="home-example-display-title"><strong>Process review</strong><span>Sample workflow</span></p>
+            <p class="home-example-display-title"><strong>Process review</strong><span>Illustrative workflow</span></p>
             <ol>
               <li><i class="bi bi-diagram-3" aria-hidden="true"></i><span><strong>Map the current process</strong>Document owners and handoffs</span><small class="home-example-channel">Discovery</small></li>
               <li><i class="bi bi-hourglass-split" aria-hidden="true"></i><span><strong>Find the bottleneck</strong>Two people approve the same request</span><small class="home-example-channel">Review</small></li>

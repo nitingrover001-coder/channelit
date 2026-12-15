@@ -70,8 +70,8 @@
       matches: /\b(ai|knowledge base|copilot|language model)\b/i,
       question: 'Which task should AI help with first?',
       choices: ['Find answers in company documents', 'Draft or review content', 'Extract information from files', 'Evaluate where AI could help'],
-      startingQuestion: 'What approved documents, tools, or sample tasks are available for a pilot?',
-      startingChoices: ['Documents are ready', 'Sample tasks are available', 'Information is spread across tools', 'Still exploring']
+      startingQuestion: 'What approved documents, tools, or representative tasks are available for a pilot?',
+      startingChoices: ['Documents are ready', 'Representative tasks are available', 'Information is spread across tools', 'Still exploring']
     }
   ];
 

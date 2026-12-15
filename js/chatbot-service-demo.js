@@ -6,7 +6,7 @@ const scenarios = {
   ],
   hours: [
     'What time are you open on Saturday?',
-    'Our sample office is open on Saturdays from 10 am to 2 pm. Would you like help arranging a visit?',
+    'The demo office is open on Saturdays from 10 am to 2 pm. Would you like help arranging a visit?',
     'Look up Saturday opening hours in the approved information and offer a relevant next step.'
   ],
   handoff: [

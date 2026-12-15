@@ -3104,13 +3104,11 @@ h4, .h4 { font-size: var(--cit-fs-h4); }
   aspect-ratio: 1;
   border: 1px solid #e9e0f7;
   border-radius: 50%;
-  background: #fff;
+  background: var(--industry-bg);
+  color: var(--industry-ink);
+  font-size: 1.24rem;
+  line-height: 1;
   box-shadow: 0 0.2rem 0.8rem #4d21751a;
-}
-
-.industry-orbit-bubble .sample-logo-mark {
-  width: 1.5rem;
-  height: 1.5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -3140,7 +3138,7 @@ h4, .h4 { font-size: var(--cit-fs-h4); }
   animation: none;
 }
 
-.sample-logos {
+.client-strip-list {
   display: flex;
   flex: 0 0 auto;
   gap: 0.75rem;
@@ -3149,23 +3147,64 @@ h4, .h4 { font-size: var(--cit-fs-h4); }
   list-style: none;
 }
 
-.sample-logos-repeat { display: none; }
+.client-strip-repeat { display: none; }
 
-.sample-logo {
+.client-strip-tile {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-content: center;
-  align-items: center;
-  column-gap: 0.55rem;
+  grid-template-rows: minmax(2.7rem, 1fr) auto;
+  place-items: center;
+  gap: .2rem;
   width: 10.5rem;
-  min-height: 4.5rem;
-  padding: 0.65rem 0.5rem;
+  min-height: 5.1rem;
+  padding: .5rem;
+  border: 1px solid #e9e1f4;
+  border-radius: .85rem;
+  text-align: center;
+  background: #fdfaff;
   color: var(--cit-secondary);
 }
 
-.sample-logo-mark { grid-row: span 2; }
-.sample-logo-brand { font-size: 0.9rem; font-weight: 750; line-height: 1.2; }
-.sample-logo-industry { color: #655a78; font-size: 0.75rem; }
+.client-strip-original { display: block; width: 110px; height: 43px; object-fit: contain; }
+/* Project wordmarks for entries without official artwork. */
+.client-strip-wordmark {
+  --wordmark-ink: #2d4678;
+  --wordmark-bg: #e5edfc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .42rem;
+  max-width: 100%;
+  color: var(--wordmark-ink);
+  font-size: .9rem;
+  font-weight: 790;
+  line-height: 1.12;
+  text-align: start;
+}
+
+.client-strip-emblem {
+  display: grid;
+  flex: 0 0 1.9rem;
+  height: 1.9rem;
+  place-items: center;
+  border-radius: .5rem;
+  background: var(--wordmark-bg);
+  font-size: 1.05rem;
+}
+
+.wordmark-scintiller { --wordmark-ink: #7a502b; --wordmark-bg: #f6e7ce; font: bold 1rem/1.1 Georgia, serif; }
+.wordmark-scintiller .client-strip-emblem { border-radius: 50%; }
+.wordmark-aliens { --wordmark-ink: #244a72; --wordmark-bg: #e2edf9; text-transform: uppercase; font-size: .78rem; letter-spacing: .035em; }
+.wordmark-aliens .client-strip-emblem { border-radius: .2rem; }
+.wordmark-spacesphere { --wordmark-ink: #543983; --wordmark-bg: #eee4fb; }
+.wordmark-spacesphere .client-strip-emblem { border-radius: 50%; }
+.wordmark-nicara { --wordmark-ink: #843e52; --wordmark-bg: #f9e4ec; font: bold .99rem/1.12 Georgia, serif; }
+.wordmark-nicara .client-strip-emblem { background: transparent; border: 1px solid #daa5b5; }
+.wordmark-gss { --wordmark-ink: #245a68; --wordmark-bg: #dff3f2; letter-spacing: .12em; }
+.wordmark-safe-voyage { --wordmark-ink: #2e624f; --wordmark-bg: #e0f2e6; font-size: .77rem; text-transform: uppercase; }
+.wordmark-safe-voyage .client-strip-emblem { border-radius: 50%; }
+.wordmark-tuitions { --wordmark-ink: #78501f; --wordmark-bg: #f9eccf; }
+.client-strip-note { color: #655a78; font-size: .74rem; }
+.client-strip-industry { color: #655a78; font-size: .72rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .trusted-carousel:has(.industry-loop) {
@@ -3174,72 +3213,8 @@ h4, .h4 { font-size: var(--cit-fs-h4); }
   }
 
   .trusted-carousel .industry-loop { animation: scrollLogos 38s linear infinite; }
-  .industry-loop .sample-logos-repeat { display: flex; }
+  .industry-loop .client-strip-repeat { display: flex; }
   .trusted-carousel:is(:hover, :focus-within) .industry-loop { animation-play-state: paused; }
-}
-
-.sample-logo-mark {
-  position: relative;
-  display: block;
-  flex-shrink: 0;
-  width: 2rem;
-  height: 2rem;
-}
-
-.sample-logo-orbit {
-  border: 0.18rem solid #6650b2;
-  border-radius: 50%;
-  transform: rotate(-28deg) scaleY(0.62);
-}
-
-.sample-logo-orbit::after {
-  content: "";
-  position: absolute;
-  inset: 0.5rem;
-  border-radius: 50%;
-  background: #9b83e3;
-}
-
-.sample-logo-peak {
-  background: linear-gradient(135deg, #4b80c5 45%, #78b9db 45%);
-  clip-path: polygon(0 89%, 37% 14%, 61% 58%, 76% 28%, 100% 89%, 66% 89%, 37% 44%, 16% 89%);
-}
-
-.sample-logo-ribbon {
-  background: linear-gradient(135deg, #bd6f9e 47%, #85436f 47%);
-  clip-path: polygon(0 22%, 66% 22%, 100% 50%, 66% 78%, 0 78%, 32% 50%);
-}
-
-.sample-logo-petal {
-  background: radial-gradient(circle at 27% 27%, #698b68 24%, transparent 25%),
-              radial-gradient(circle at 73% 27%, #9eb68d 24%, transparent 25%),
-              radial-gradient(circle at 27% 73%, #9eb68d 24%, transparent 25%),
-              radial-gradient(circle at 73% 73%, #698b68 24%, transparent 25%);
-  transform: rotate(22deg) scale(0.82);
-}
-
-.sample-logo-beam {
-  background: linear-gradient(90deg, #4b7192 0 30%, transparent 30% 36%, #75a2bc 36% 64%, transparent 64% 70%, #aac7d9 70%);
-  clip-path: polygon(0 52%, 30% 52%, 30% 34%, 64% 34%, 64% 14%, 100% 14%, 100% 86%, 0 86%);
-}
-
-.sample-logo-prism {
-  background: conic-gradient(from 30deg, #d39972 0 33%, #ad674a 33% 67%, #e7b797 67%);
-  clip-path: polygon(50% 2%, 91% 26%, 91% 74%, 50% 98%, 9% 74%, 9% 26%);
-}
-
-.sample-logo-wave {
-  border: 0.48rem solid #4c8d8e;
-  border-right-color: #83b8b1;
-  border-radius: 50% 50% 14% 50%;
-  transform: rotate(-38deg) scale(0.78);
-}
-
-.sample-logo-ring {
-  background: conic-gradient(#5b4a9a 0 35%, #a28ace 35% 70%, #7764ad 70%);
-  border-radius: 50%;
-  mask-image: radial-gradient(circle, transparent 35%, #000 37%);
-  transform: scale(0.84);
 }
 
 /* ==========================================================
@@ -5834,75 +5809,6 @@ body:not([data-aos-easing]) [data-aos] {
   .booking-picker-footer button { width: 100%; }
 }
 
-/* Our Work WhatsApp automation thumbnail */
-.portfolio-whatsapp:hover,
-.portfolio-whatsapp .portfolio-card:hover {
-  transform: none;
-}
-
-.portfolio-whatsapp .portfolio-card { cursor: default; }
-
-.portfolio-whatsapp-details summary {
-  display: list-item;
-  min-height: 44px;
-  padding-block: 0.6rem;
-  color: #145a46;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.portfolio-whatsapp-detail-copy {
-  padding-top: 0.75rem;
-  border-top: 1px solid #d6e9e3;
-}
-
-.portfolio-whatsapp-detail-copy h3 { color: #145a46; }
-.portfolio-whatsapp-detail-copy li + li { margin-top: 0.45rem; }
-
-.portfolio-whatsapp-outcome { padding-inline-start: 0.8rem; border-inline-start: 3px solid #218366; }
-.portfolio-whatsapp-outcome strong { display: block; color: #145a46; }
-
-.portfolio-whatsapp-visual {
-  display: grid;
-  align-content: center;
-  min-height: 220px;
-  gap: 0.45rem;
-  margin: 0;
-  padding: 0.9rem;
-  background: radial-gradient(circle, #a8f1cd20 1px, transparent 1px) 0 0 / 14px 14px, #133c34;
-  color: #fff;
-}
-
-.portfolio-whatsapp-visual figcaption { margin-bottom: 0.25rem; font-weight: 700; }
-.portfolio-whatsapp-visual figcaption i { margin-inline-end: 0.35rem; color: #a4ebc8; }
-
-.portfolio-whatsapp-visual p {
-  width: fit-content;
-  max-width: 88%;
-  margin: 0;
-  padding: 0.55rem 0.75rem;
-  border-radius: 0.85rem;
-  background: #fff;
-  color: #183c33;
-  font-size: 0.88rem;
-}
-
-.portfolio-whatsapp-visual .portfolio-whatsapp-reply { justify-self: end; background: #c5f1d9; }
-
-.portfolio-whatsapp-handoff {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin-top: 0.25rem;
-  padding: 0.7rem;
-  border: 1px solid #5f9d86;
-  border-radius: 0.8rem;
-  background: #1d5144;
-}
-
-.portfolio-whatsapp-handoff i { color: #a4ebc8; font-size: 1.25rem; }
-.portfolio-whatsapp-handoff span { display: block; color: #ddf3eb; font-size: 0.8rem; }
-
 /* Standalone development service pages and interactive demos */
 .service-detail-hero #service-demo { scroll-margin-top: 6rem; }
 
@@ -6466,3 +6372,47 @@ body:not([data-aos-easing]) [data-aos] {
 .client-case-narrative h3 { margin: .25rem 0 0; font-size: .93rem; }
 .client-case-status { color: #514568; }
 .client-case-grid > [hidden] { display: none !important; }
+
+/* Industry previews borrow the colour of the orbit icon. */
+.industry-orbit-bubble { padding: 0; cursor: pointer; }
+.industry-orbit-bubble.is-current,
+.industry-orbit-bubble:focus-visible {
+  border-color: var(--industry-ink);
+  box-shadow: 0 0 0 3px var(--industry-bg), 0 .35rem .85rem #4d21752e;
+}
+.industry-orbit-bubble:focus-visible { outline: 2px solid var(--industry-ink); outline-offset: 3px; }
+
+.industry-orbit-preview {
+  position: absolute;
+  z-index: 3;
+  inset: calc(100% - .3rem) auto auto 50%;
+  width: max-content;
+  max-width: min(calc(100vw - 2rem), 22rem);
+  transform: translateX(-50%);
+  padding: .46rem .75rem;
+  border: 1px solid var(--industry-bg);
+  border-radius: .8rem;
+  background: linear-gradient(135deg, var(--industry-bg), #fff);
+  color: var(--industry-ink);
+  box-shadow: 0 .5rem 1.5rem #3a1d5c26;
+  text-align: center;
+  pointer-events: none;
+}
+
+.industry-orbit-preview[hidden],
+.industry-orbit-preview-brands:empty { display: none; }
+.industry-orbit-preview > strong { display: block; font-size: .82rem; }
+.industry-orbit-preview-brands { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem .65rem; margin-top: .28rem; }
+.industry-orbit-preview-brands .client-strip-original { width: 68px; height: 29px; }
+.industry-orbit-preview-brands .client-strip-wordmark { font-size: .73rem; }
+.industry-orbit-preview-brands .client-strip-emblem { flex-basis: 1.25rem; height: 1.25rem; font-size: .75rem; }
+
+@media (min-width: 768px) {
+  .industry-orbit-preview { inset: 50% auto auto calc(100% + .4rem); transform: translateY(-50%); max-width: 14rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .industry-orbit:focus-within :is(.industry-orbit-ring, .industry-orbit-bubble) { animation-play-state: paused; }
+  .industry-orbit-preview:not([hidden]) { animation: industry-preview-show 150ms ease-out both; }
+  @keyframes industry-preview-show { from { opacity: 0; } }
+}

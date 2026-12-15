@@ -76,7 +76,7 @@ if (app) {
   }));
   energy.querySelector('[data-charge-save]').addEventListener('click', () => {
     const time = chargeMode === 'daylight' ? '12:30 pm' : '7 pm';
-    chargeFeedback.textContent = 'Sample schedule saved for ' + time + '. No device was changed.';
+    chargeFeedback.textContent = 'Demo schedule saved for ' + time + '. No device was changed.';
   });
 }
 
@@ -89,7 +89,7 @@ if (crm) {
   const action = crm.querySelector('[data-crm-action]');
   const stages = [
     ['Website form', 'A retailer needs pricing for 500 cartons. The enquiry has been assigned to the sales team.', 'Qualify lead'],
-    ['Sales review', 'Quantity and delivery area confirmed. Sales can now prepare a quote with the right terms.', 'Send sample quote'],
+    ['Sales review', 'Quantity and delivery area confirmed. Sales can now prepare a quote with the right terms.', 'Send demo quote'],
     ['Follow-up scheduled', 'Quote recorded. A follow-up task reminds the owner to check whether the buyer is ready to order.', 'Replay example']
   ];
   let stage = 0;

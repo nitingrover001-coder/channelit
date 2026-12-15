@@ -38,11 +38,71 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var industryTrack = document.querySelector('#trusted-carousel .carousel-track');
   if (industryTrack) {
-    var industryLoop = industryTrack.querySelector('.sample-logos').cloneNode(true);
+    var industryLoop = industryTrack.querySelector('.client-strip-list').cloneNode(true);
     industryLoop.setAttribute('aria-hidden', 'true');
-    industryLoop.classList.add('sample-logos-repeat');
+    industryLoop.classList.add('client-strip-repeat');
     industryTrack.appendChild(industryLoop);
     industryTrack.classList.add('industry-loop');
+  }
+
+  var orbit = document.querySelector('.industry-orbit');
+  if (orbit && industryTrack) {
+    var orbitPreview = orbit.querySelector('.industry-orbit-preview');
+    var orbitTitle = orbitPreview.querySelector('strong');
+    var orbitBrands = orbitPreview.querySelector('.industry-orbit-preview-brands');
+    var orbitFeedback = orbit.querySelector('.industry-orbit-feedback');
+    var orbitButtons = orbit.querySelectorAll('.industry-orbit-bubble');
+    var activeIndustry = null;
+
+    function showIndustry(button) {
+      if (activeIndustry === button) return;
+      hideIndustry();
+      activeIndustry = button;
+      button.classList.add('is-current');
+      var industry = button.getAttribute('aria-label');
+      var palette = getComputedStyle(button);
+      orbitTitle.textContent = industry;
+      orbitPreview.style.setProperty('--industry-ink', palette.getPropertyValue('--industry-ink'));
+      orbitPreview.style.setProperty('--industry-bg', palette.getPropertyValue('--industry-bg'));
+      var names = [];
+      button.dataset.projects.split(' ').filter(Boolean).forEach(function (key) {
+        var brand = industryTrack.querySelector('[data-orbit-brand="' + key + '"] :is(.client-strip-wordmark, .client-strip-original)');
+        if (!brand) return;
+        orbitBrands.appendChild(brand.cloneNode(true));
+        names.push(brand.alt || brand.textContent.trim().replace(/\s+/g, ' '));
+      });
+      orbitPreview.hidden = false;
+      orbitFeedback.textContent = [industry].concat(names).join('. ');
+    }
+
+    function hideIndustry() {
+      if (activeIndustry) activeIndustry.classList.remove('is-current');
+      activeIndustry = null;
+      orbitPreview.hidden = true;
+      orbitBrands.replaceChildren();
+      orbitFeedback.textContent = '';
+    }
+
+    orbitButtons.forEach(function (button) {
+      button.addEventListener('pointerenter', function (event) {
+        if (event.pointerType !== 'touch') showIndustry(button);
+      });
+      button.addEventListener('focus', function () { showIndustry(button); });
+      button.addEventListener('click', function () { showIndustry(button); });
+    });
+    orbit.addEventListener('pointerleave', function () {
+      if (orbit.contains(document.activeElement)) showIndustry(document.activeElement);
+      else hideIndustry();
+    });
+    orbit.addEventListener('focusout', function (event) {
+      if (!orbit.contains(event.relatedTarget) && !orbit.matches(':hover')) hideIndustry();
+    });
+    document.addEventListener('click', function (event) {
+      if (!orbit.contains(event.target)) hideIndustry();
+    });
+    orbit.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') hideIndustry();
+    });
   }
 
   // 3. Back to top button
