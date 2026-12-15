@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function () {
       updateFilterButtons(filterButtons, btn);
       var filterValue = btn.getAttribute('data-filter');
       portfolioItems.forEach(function (item) {
-        item.hidden = filterValue !== 'all' && item.getAttribute('data-category') !== filterValue;
+        item.hidden = filterValue !== 'all' && !item.dataset.category.split(/\s+/).includes(filterValue);
       });
     });
   });

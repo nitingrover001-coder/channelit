@@ -352,28 +352,282 @@
         <div class="col-lg-8" data-aos="fade-up">
           <nav class="breadcrumb-custom"><ol class="breadcrumb justify-content-center"><li class="breadcrumb-item"><a href="./">Home</a></li><li class="breadcrumb-item active">Our Work</li></ol></nav>
           <h1>Our <span>Work</span></h1>
-          <p class="lead">Explore our latest projects and see how we've helped businesses achieve their digital goals.</p>
+          <p class="lead">See the problems our clients needed to solve, the solutions we delivered, and what each project made possible.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Our Work Section -->
-  <section class="section-padding">
+  <section class="section-padding" aria-label="Client projects">
     <div class="container">
-      <!-- Filter Buttons -->
-      <div class="portfolio-filters" data-aos="fade-up">
-        <button type="button" aria-pressed="true" class="portfolio-filter-btn active" data-filter="all">All</button>
-        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="automation">WhatsApp Automation</button>
-        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="web-design">Web Design</button>
-        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="seo">SEO</button>
-        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="ppc">PPC</button>
-        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="branding">Branding</button>
+      <div class="portfolio-filters" role="group" aria-label="Filter projects">
+        <button type="button" aria-pressed="true" class="portfolio-filter-btn active" data-filter="all">All Projects</button>
+        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="web">Web Development</button>
+        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="automation">AI &amp; Workflow Automation</button>
+        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="crm">CRM &amp; ERP Solutions</button>
+        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="ecommerce">E-commerce Development</button>
+        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="marketing">Digital Marketing &amp; SEO</button>
+        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="creative">Branding &amp; Creative</button>
+        <button type="button" aria-pressed="false" class="portfolio-filter-btn" data-filter="immersive">3D &amp; Immersive Experiences</button>
       </div>
+      <div class="row g-4 client-case-grid">
+        <article class="col-md-6 col-xl-4 portfolio-item client-case" data-category="crm web" aria-labelledby="case-gss">
+          <div class="portfolio-card client-case-card">
+            <figure class="client-case-thumb work-thumb-gss">
+                <div class="work-crm">
+  <div class="work-side"><i class="bi bi-mortarboard" aria-hidden="true"></i><strong>Agent portal</strong><span>Applications</span><span>Students</span><span>Documents</span></div>
+  <div class="work-crm-main"><strong>Student applications</strong><div class="work-table"><span>Student record</span><span>Status</span><span>Application 024</span><b>Under review</b><span>Application 025</span><b>Docs pending</b><span>Application 026</span><b>Ready to submit</b></div></div>
+</div>
+                <figcaption>Sample CRM dashboard</figcaption>
+              </figure>
+            <div class="portfolio-body">
+              <p class="client-case-category">CRM &amp; ERP Solutions · Web Development</p>
+              <h2 class="h5" id="case-gss">Global Student Solution (GSS)</h2>
+              <p class="client-case-title">Student Emigration CRM &amp; Agent Management Portal</p>
+              <p class="client-case-outcome"><strong>How it helped</strong>Agents can see outstanding application tasks, while administrators can review activity and application progress from one place.</p>
+              <details class="client-case-details">
+                <summary>View case study</summary>
+                <div class="client-case-narrative">
+                  <h3>The challenge</h3><p>Student applications involve documents, follow-ups, and handoffs between agents and administrators. Both teams needed a shared way to see what was complete and what still needed attention.</p>
+                  <h3>What we delivered</h3><p>Built separate agent and admin dashboards with student profiles, application tracking, document uploads, notes, communication logs, permissions, activity monitoring, analytics, and data exports. The interface supports desktop, tablet, and mobile.</p>
+                  <h3>Technical highlights</h3><p>React.js, Material UI / Tailwind CSS, Firebase Firestore, Authentication, Storage, and Hosting.</p>
+                  <p class="client-case-status"><strong>Status</strong> Delivered project.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
 
-      <!-- Our Work Grid -->
+        <article class="col-md-6 col-xl-4 portfolio-item client-case" data-category="web" aria-labelledby="case-tuitions">
+          <div class="portfolio-card client-case-card">
+            <figure class="client-case-thumb work-thumb-tuitions">
+                <div class="work-market"><strong>Find a tutor near you</strong><div class="work-search"><i class="bi bi-search" aria-hidden="true"></i> Mathematics · Noida</div>
+  <div class="work-tutor"><i class="bi bi-person-circle" aria-hidden="true"></i><div><strong>Mathematics tutor</strong><small>Online and in-person</small></div><b>Unlock<br>contact</b></div>
+  <div class="work-market-foot">Find a match <i class="bi bi-arrow-right" aria-hidden="true"></i> Unlock contact</div>
+</div>
+                <figcaption>Marketplace concept · Planning</figcaption>
+              </figure>
+            <div class="portfolio-body">
+              <p class="client-case-category">Web Development</p>
+              <h2 class="h5" id="case-tuitions">Tuitions</h2>
+              <p class="client-case-title">Tutor Discovery &amp; Marketplace Platform</p>
+              <p class="client-case-outcome"><strong>Planning outcome</strong>The product team gained a blueprint for building and testing the parent, tutor, and admin journeys in a first release.</p>
+              <details class="client-case-details">
+                <summary>View case study</summary>
+                <div class="client-case-narrative">
+                  <h3>The challenge</h3><p>Parents need to find tutors who match their location, subject, and preferences. The marketplace also needed rules for verifying tutors and managing paid access to enquiries.</p>
+                  <h3>What we scoped</h3><p>Defined requirements for parent and tutor profiles, discovery and matching, verification, paid contact unlocks, admin tools, notifications, support, and reporting. Specified lead expiry and duplicate detection.</p>
+                  <h3>Technical highlights</h3><p>Proposed responsive web and mobile apps, OTP authentication, and Razorpay or Cashfree payment integration.</p>
+                  <p class="client-case-status"><strong>Status</strong> Product planning. Full platform implementation is unconfirmed.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-md-6 col-xl-4 portfolio-item client-case" data-category="ecommerce automation web" aria-labelledby="case-scintiller">
+          <div class="portfolio-card client-case-card">
+            <figure class="client-case-thumb work-thumb-scintiller">
+                <div class="work-boutique"><div class="work-boutique-copy"><span>SCINTILLER</span><strong>Jewellery<br>collections</strong><b>Explore the collection</b></div><div class="work-jewel" aria-hidden="true"><span></span><i></i></div></div>
+<div class="work-feature-strip"><span><i class="bi bi-bag" aria-hidden="true"></i> Cart &amp; checkout</span><span><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp support</span></div>
+                <figcaption>Storefront concept</figcaption>
+              </figure>
+            <div class="portfolio-body">
+              <p class="client-case-category">E-commerce Development · AI &amp; Workflow Automation</p>
+              <h2 class="h5" id="case-scintiller">Scintiller</h2>
+              <p class="client-case-title">Jewellery E-commerce Website &amp; WhatsApp Automation</p>
+              <p class="client-case-outcome"><strong>How it helped</strong>Shoppers can browse and buy online, with WhatsApp available as a communication channel alongside the storefront.</p>
+              <details class="client-case-details">
+                <summary>View case study</summary>
+                <div class="client-case-narrative">
+                  <h3>The challenge</h3><p>Jewellery shoppers need to compare collections and understand the next step from browsing to checkout. The brand also needed a way to handle customer conversations through WhatsApp.</p>
+                  <h3>What we delivered</h3><p>Built a responsive jewellery storefront with organised collections, product browsing, a cart and checkout flow, and WhatsApp communication automation.</p>
+                  <h3>Technical highlights</h3><p>Responsive storefront, product catalogue, checkout, and WhatsApp automation.</p>
+                  <p class="client-case-status"><strong>Status</strong> Delivered project.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-md-6 col-xl-4 portfolio-item client-case" data-category="automation web creative" aria-labelledby="case-nicara">
+          <div class="portfolio-card client-case-card">
+            <figure class="client-case-thumb work-thumb-nicara">
+                <div class="work-estimate"><div><strong>Project estimate</strong><dl><div><dt>Space</dt><dd>Living room</dd></div><div><dt>Scope</dt><dd>Finishes, lighting</dd></div></dl><b>Generate draft</b></div>
+  <div class="work-estimate-result"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><strong>Estimate ready for review</strong><small>Materials · Labour · Notes</small></div>
+</div>
+                <figcaption>Estimator flow · Sample inputs</figcaption>
+              </figure>
+            <div class="portfolio-body">
+              <p class="client-case-category">AI &amp; Workflow Automation · Web Development</p>
+              <h2 class="h5" id="case-nicara">Nicara Design</h2>
+              <p class="client-case-title">AI Estimation Builder, Chatbot &amp; Brand Development</p>
+              <p class="client-case-outcome"><strong>How it helped</strong>The estimate builder gives the team a repeatable drafting process, and the website and collateral give customers a consistent brand experience.</p>
+              <details class="client-case-details">
+                <summary>View case study</summary>
+                <div class="client-case-narrative">
+                  <h3>The challenge</h3><p>Preparing estimates requires collecting project details and turning them into a usable quote. Nicara also needed a consistent identity across its website and brand materials.</p>
+                  <h3>What we delivered</h3><p>Built an AI-assisted estimate-generation workflow, a chatbot, and a responsive website. Designed a logo, business cards, and supporting brand assets.</p>
+                  <h3>Technical highlights</h3><p>AI-assisted workflows, conversational interface, responsive website, and digital and print-ready assets.</p>
+                  <p class="client-case-status"><strong>Status</strong> Delivered project.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-md-6 col-xl-4 portfolio-item client-case" data-category="creative marketing immersive web" aria-labelledby="case-aliens">
+          <div class="portfolio-card client-case-card">
+            <figure class="client-case-thumb work-thumb-aliens">
+                <div class="work-tour"><div class="work-towers" aria-hidden="true"><i></i><i></i><i></i></div><div class="work-tour-copy"><strong>Explore the property</strong><span><i class="bi bi-badge-vr" aria-hidden="true"></i> Virtual walkthrough</span></div><b>Enquire</b></div>
+                <figcaption>Property tour concept</figcaption>
+              </figure>
+            <div class="portfolio-body">
+              <p class="client-case-category">Branding &amp; Creative · Digital Marketing &amp; SEO</p>
+              <h2 class="h5" id="case-aliens">Aliens Group</h2>
+              <p class="client-case-title">Real Estate Branding, Lead Generation &amp; Immersive Experiences</p>
+              <p class="client-case-outcome"><strong>How it helped</strong>Prospective buyers can explore the property remotely, and campaign landing pages give interested viewers a route to enquire.</p>
+              <details class="client-case-details">
+                <summary>View case study</summary>
+                <div class="client-case-narrative">
+                  <h3>The challenge</h3><p>Property buyers need to picture a space before visiting. Marketing campaigns also need a clear path from initial interest to an enquiry.</p>
+                  <h3>What we delivered</h3><p>Delivered branding and digital campaign assets, lead generation campaigns, landing pages, 3D animation videos, and a VR-based property tour.</p>
+                  <h3>Technical highlights</h3><p>Campaign landing pages, lead generation, 3D visualisation, and a VR property presentation.</p>
+                  <p class="client-case-status"><strong>Status</strong> Delivered project.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-md-6 col-xl-4 portfolio-item client-case" data-category="web marketing" aria-labelledby="case-tripple">
+          <div class="portfolio-card client-case-card">
+            <figure class="client-case-thumb work-thumb-tripple">
+                <div class="work-learning"><div class="work-course-player"><i class="bi bi-play-circle" aria-hidden="true"></i><strong>Course workspace</strong><small>Lesson 2 · Course materials</small></div><div class="work-lessons"><strong>Modules</strong><span><i class="bi bi-check2-circle" aria-hidden="true"></i> Introduction</span><b><i class="bi bi-play" aria-hidden="true"></i> Core concepts</b><span><i class="bi bi-lock" aria-hidden="true"></i> Final assessment</span></div></div>
+                <figcaption>Learning portal concept</figcaption>
+              </figure>
+            <div class="portfolio-body">
+              <p class="client-case-category">Web Development · Digital Marketing &amp; SEO</p>
+              <h2 class="h5" id="case-tripple">Tripple One Solutions</h2>
+              <p class="client-case-title">Website, Digital Marketing &amp; LMS Development</p>
+              <p class="client-case-outcome"><strong>How it helped</strong>Course discovery and delivery are connected. Learners can explore programmes on the website and access learning content through the LMS.</p>
+              <details class="client-case-details">
+                <summary>View case study</summary>
+                <div class="client-case-narrative">
+                  <h3>The challenge</h3><p>A training provider needs learners to find the right programme and access course content, while the team manages website, search, and social activity.</p>
+                  <h3>What we delivered</h3><p>Built and managed the website and learning management system, organised programme pages, and supported SEO, social media, campaign content, and digital marketing.</p>
+                  <h3>Technical highlights</h3><p>Website management, course organisation, learner access, SEO, and campaign workflows.</p>
+                  <p class="client-case-status"><strong>Status</strong> Delivered project.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-md-6 col-xl-4 portfolio-item client-case" data-category="creative web immersive" aria-labelledby="case-safe-voyage">
+          <div class="portfolio-card client-case-card">
+            <figure class="client-case-thumb work-thumb-safe-voyage">
+                <div class="work-brand"><div class="work-brand-identity"><i class="bi bi-compass" aria-hidden="true"></i><strong>SAFE VOYAGE<br>LABS</strong><small>Brand identity</small></div><div class="work-brand-assets"><div><i class="bi bi-window" aria-hidden="true"></i> Website</div><div><i class="bi bi-box" aria-hidden="true"></i> 3D creative</div><div><i class="bi bi-grid" aria-hidden="true"></i> Social assets</div></div></div>
+                <figcaption>Brand application concept</figcaption>
+              </figure>
+            <div class="portfolio-body">
+              <p class="client-case-category">Branding &amp; Creative · Web Development</p>
+              <h2 class="h5" id="case-safe-voyage">Safe Voyage Labs</h2>
+              <p class="client-case-title">Brand Identity, Website &amp; 3D Creative Production</p>
+              <p class="client-case-outcome"><strong>How it helped</strong>The team has a reusable set of visuals across the website, video, and social channels, making its communications more consistent.</p>
+              <details class="client-case-details">
+                <summary>View case study</summary>
+                <div class="client-case-narrative">
+                  <h3>The challenge</h3><p>The brand needed a recognisable identity and a consistent way to explain its work across its website and social channels.</p>
+                  <h3>What we delivered</h3><p>Created brand assets and a website, managed social creative, and produced 3D animated video and supporting digital marketing assets.</p>
+                  <h3>Technical highlights</h3><p>Responsive web development, digital brand assets, 3D animation, and social content production.</p>
+                  <p class="client-case-status"><strong>Status</strong> Delivered project.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-md-6 col-xl-4 portfolio-item client-case" data-category="automation web" aria-labelledby="case-spacesphere">
+          <div class="portfolio-card client-case-card">
+            <figure class="client-case-thumb work-thumb-spacesphere">
+                <div class="work-voice"><div class="work-voice-call"><strong><i class="bi bi-telephone" aria-hidden="true"></i> Inbound voice agent</strong><span class="work-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><small>Respond to an enquiry</small></div><div class="work-voice-channels"><span><i class="bi bi-chat-dots" aria-hidden="true"></i> Website chatbot</span><span><i class="bi bi-telephone-outbound" aria-hidden="true"></i> Outbound follow-up</span></div></div>
+                <figcaption>Voice agent and chat concept</figcaption>
+              </figure>
+            <div class="portfolio-body">
+              <p class="client-case-category">AI &amp; Workflow Automation · Web Development</p>
+              <h2 class="h5" id="case-spacesphere">SpaceSphere</h2>
+              <p class="client-case-title">AI Chatbot, Inbound &amp; Outbound Voice Agents</p>
+              <p class="client-case-outcome"><strong>How it helped</strong>The team can automate routine conversational steps across web chat and phone, including initial lead follow-up.</p>
+              <details class="client-case-details">
+                <summary>View case study</summary>
+                <div class="client-case-narrative">
+                  <h3>The challenge</h3><p>Customer questions and lead follow-ups arrive through different channels. Handling each conversation manually can make it harder to respond consistently.</p>
+                  <h3>What we delivered</h3><p>Built the website, an AI chatbot, and inbound and outbound AI calling agents with automated conversation and lead engagement workflows.</p>
+                  <h3>Technical highlights</h3><p>Conversational AI, inbound and outbound voice automation, and website integration.</p>
+                  <p class="client-case-status"><strong>Status</strong> Delivered project.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-md-6 col-xl-4 portfolio-item client-case" data-category="ecommerce automation marketing web" aria-labelledby="case-numod">
+          <div class="portfolio-card client-case-card">
+            <figure class="client-case-thumb work-thumb-numod">
+                <div class="work-fit"><div class="work-fit-catalog"><i class="bi bi-bag-check" aria-hidden="true"></i><strong>Activewear picks</strong><span>Explore recommended products</span></div><div class="work-fit-size"><small>Size calculator</small><span>Enter measurements</span><strong>M</strong><b>Suggested size</b></div></div>
+                <figcaption>Shopping assistant · Sample result</figcaption>
+              </figure>
+            <div class="portfolio-body">
+              <p class="client-case-category">E-commerce Development · AI &amp; Workflow Automation</p>
+              <h2 class="h5" id="case-numod">Numod Active</h2>
+              <p class="client-case-title">AI-Powered E-commerce Revamp &amp; Search Optimisation</p>
+              <p class="client-case-outcome"><strong>How it helped</strong>Shoppers get guidance on what to browse and which size to consider. The team gained repeatable email workflows and a stronger foundation for search discovery.</p>
+              <details class="client-case-details">
+                <summary>View case study</summary>
+                <div class="client-case-narrative">
+                  <h3>The challenge</h3><p>Shoppers need help narrowing a catalogue and choosing a size online. The brand also wanted its products easier to discover through search and AI answers.</p>
+                  <h3>What we delivered</h3><p>Revamped the e-commerce website and introduced AI-assisted recommendations, a size calculator, email automation, SEO, AEO, and GEO.</p>
+                  <h3>Technical highlights</h3><p>E-commerce redesign, recommendation and sizing workflows, email automation, SEO, AEO, and GEO.</p>
+                  <p class="client-case-status"><strong>Status</strong> Delivered project.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-md-6 col-xl-4 portfolio-item client-case" data-category="crm web" aria-labelledby="case-zytech">
+          <div class="portfolio-card client-case-card">
+            <figure class="client-case-thumb work-thumb-zytech">
+                <div class="work-erp"><strong><i class="bi bi-kanban" aria-hidden="true"></i> Operations board</strong><div class="work-board"><div><b>Open</b><span>Site record</span><span>New request</span></div><div><b>In progress</b><span>Installation</span></div><div><b>Complete</b><span>Site review</span><span>Handover</span></div></div></div>
+                <figcaption>Operations dashboard · Sample records</figcaption>
+              </figure>
+            <div class="portfolio-body">
+              <p class="client-case-category">CRM &amp; ERP Solutions · Web Development</p>
+              <h2 class="h5" id="case-zytech">Zytech Solar</h2>
+              <p class="client-case-title">Custom ERP-Style Operations Management Web Application</p>
+              <p class="client-case-outcome"><strong>How it helped</strong>Teams can work from shared records, and managers can check activity and status through one application.</p>
+              <details class="client-case-details">
+                <summary>View case study</summary>
+                <div class="client-case-narrative">
+                  <h3>The challenge</h3><p>When operational records and updates live across different places, managers need extra steps to see the status of work and teams lack a shared view.</p>
+                  <h3>What we delivered</h3><p>Built a custom ERP-style web app for centralised records, structured workflow and activity tracking, and management dashboards.</p>
+                  <h3>Technical highlights</h3><p>Custom web application architecture, centralised data, activity tracking, and management views.</p>
+                  <p class="client-case-status"><strong>Status</strong> Delivered project.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding pt-0" aria-labelledby="portfolio-demo-title">
+    <div class="container">
+      <h2 class="section-heading text-start" id="portfolio-demo-title">Sample workflow</h2>
       <div class="row g-4">
-        <article class="col-lg-4 col-md-6 portfolio-item portfolio-whatsapp" data-category="automation" aria-labelledby="portfolio-whatsapp-title">
+        <article class="col-lg-4 col-md-6 portfolio-whatsapp" aria-labelledby="portfolio-whatsapp-title">
           <div class="portfolio-card">
             <figure class="portfolio-whatsapp-visual">
               <figcaption><i class="bi bi-whatsapp" aria-hidden="true"></i> Example conversation</figcaption>
@@ -408,123 +662,6 @@
             </div>
           </div>
         </article>
-
-        <div class="col-lg-4 col-md-6 portfolio-item" data-category="web-design" data-aos="fade-up">
-          <div class="portfolio-card">
-            <div class="portfolio-img" style="background:linear-gradient(135deg,#6C63FF,#8B83FF);">
-              <i class="bi bi-laptop"></i>
-            </div>
-            <div class="portfolio-body">
-              <span class="badge-category">Web Design</span>
-              <h5 class="mt-2">TechStart E-Commerce Redesign</h5>
-              <p class="text-muted small">Complete redesign of an e-commerce platform resulting in 150% increase in conversions and 40% lower bounce rate.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item" data-category="seo" data-aos="fade-up" data-aos-delay="100">
-          <div class="portfolio-card">
-            <div class="portfolio-img" style="background:linear-gradient(135deg,#10B981,#34D399);">
-              <i class="bi bi-graph-up-arrow"></i>
-            </div>
-            <div class="portfolio-body">
-              <span class="badge-category">SEO</span>
-              <h5 class="mt-2">GreenLeaf Organic SEO Campaign</h5>
-              <p class="text-muted small">Achieved 300% increase in organic traffic and top 3 rankings for 40+ high-value keywords in 8 months.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item" data-category="ppc" data-aos="fade-up" data-aos-delay="200">
-          <div class="portfolio-card">
-            <div class="portfolio-img" style="background:linear-gradient(135deg,#F59E0B,#FBBF24);">
-              <i class="bi bi-megaphone"></i>
-            </div>
-            <div class="portfolio-body">
-              <span class="badge-category">PPC</span>
-              <h5 class="mt-2">CloudSync PPC Launch Campaign</h5>
-              <p class="text-muted small">Generated 500+ qualified leads with a 350% ROAS through strategic Google Ads and LinkedIn advertising.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item" data-category="branding" data-aos="fade-up" data-aos-delay="300">
-          <div class="portfolio-card">
-            <div class="portfolio-img" style="background:linear-gradient(135deg,#EC4899,#F472B6);">
-              <i class="bi bi-palette"></i>
-            </div>
-            <div class="portfolio-body">
-              <span class="badge-category">Branding</span>
-              <h5 class="mt-2">HealthHub Brand Identity</h5>
-              <p class="text-muted small">Complete brand identity design including logo, color palette, typography, and brand guidelines for a health tech startup.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item" data-category="web-design" data-aos="fade-up" data-aos-delay="400">
-          <div class="portfolio-card">
-            <div class="portfolio-img" style="background:linear-gradient(135deg,#3B82F6,#60A5FA);">
-              <i class="bi bi-phone"></i>
-            </div>
-            <div class="portfolio-body">
-              <span class="badge-category">Web Design</span>
-              <h5 class="mt-2">FoodieApp Website Development</h5>
-              <p class="text-muted small">Built a responsive web application with online ordering, real-time tracking, and payment integration.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item" data-category="seo" data-aos="fade-up" data-aos-delay="500">
-          <div class="portfolio-card">
-            <div class="portfolio-img" style="background:linear-gradient(135deg,#8B5CF6,#A78BFA);">
-              <i class="bi bi-search"></i>
-            </div>
-            <div class="portfolio-body">
-              <span class="badge-category">SEO</span>
-              <h5 class="mt-2">UrbanStyle Digital Marketing</h5>
-              <p class="text-muted small">Comprehensive SEO strategy that increased organic revenue by 200% and reduced customer acquisition cost by 45%.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item" data-category="ppc" data-aos="fade-up">
-          <div class="portfolio-card">
-            <div class="portfolio-img" style="background:linear-gradient(135deg,#EF4444,#F87171);">
-              <i class="bi bi-bullseye"></i>
-            </div>
-            <div class="portfolio-body">
-              <span class="badge-category">PPC</span>
-              <h5 class="mt-2">AutoDrive PPC Campaign</h5>
-              <p class="text-muted small">Managed $50K/month ad spend across Google and Facebook, achieving 5x ROAS for an automotive dealership network.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item" data-category="web-design" data-aos="fade-up" data-aos-delay="100">
-          <div class="portfolio-card">
-            <div class="portfolio-img" style="background:linear-gradient(135deg,#14B8A6,#2DD4BF);">
-              <i class="bi bi-cart3"></i>
-            </div>
-            <div class="portfolio-body">
-              <span class="badge-category">Web Design</span>
-              <h5 class="mt-2">LuxeHome E-Commerce Store</h5>
-              <p class="text-muted small">Custom Shopify development with advanced filtering, AR product preview, and seamless checkout experience.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item" data-category="branding" data-aos="fade-up" data-aos-delay="200">
-          <div class="portfolio-card">
-            <div class="portfolio-img" style="background:linear-gradient(135deg,#6366F1,#818CF8);">
-              <i class="bi bi-brush"></i>
-            </div>
-            <div class="portfolio-body">
-              <span class="badge-category">Branding</span>
-              <h5 class="mt-2">EcoWear Brand Launch</h5>
-              <p class="text-muted small">End-to-end brand strategy including visual identity, packaging design, and digital presence for a sustainable fashion brand.</p>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
