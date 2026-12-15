@@ -6416,3 +6416,75 @@ body:not([data-aos-easing]) [data-aos] {
   .industry-orbit-preview:not([hidden]) { animation: industry-preview-show 150ms ease-out both; }
   @keyframes industry-preview-show { from { opacity: 0; } }
 }
+
+.industry-orbit-touch-hint { display: none; }
+
+/* Phone layouts for the project strip, portfolio, and service previews. */
+@media (max-width: 767.98px) {
+  #trusted, #service-examples { scroll-margin-top: 5rem; }
+
+  .industry-orbit { margin-bottom: 4.35rem; }
+  .industry-orbit-touch-hint {
+    position: absolute;
+    inset: calc(100% + .15rem) 0 auto;
+    display: block;
+    margin: 0;
+    color: #5d4c76;
+    font-size: .82rem;
+    font-weight: 650;
+    text-align: center;
+  }
+
+  .industry-orbit:has(.industry-orbit-preview:not([hidden])) .industry-orbit-touch-hint { visibility: hidden; }
+  .industry-orbit-preview { width: min(calc(100vw - 2rem), 19rem); }
+
+  .trusted-carousel,
+  .trusted-carousel:has(.industry-loop) {
+    overflow-x: auto;
+    mask-image: none;
+    scroll-snap-type: x proximity;
+  }
+
+  .trusted-carousel .industry-loop { animation: none; }
+  .industry-loop .client-strip-repeat { display: none; }
+  .client-strip-tile { width: 8.8rem; scroll-snap-align: start; }
+  .client-strip-note { max-width: 30ch; margin-inline: auto; }
+
+  .portfolio-filters {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: .5rem;
+    overflow-x: auto;
+    margin-bottom: 1.35rem;
+    padding: .2rem .2rem .55rem;
+    scroll-snap-type: x proximity;
+  }
+
+  .portfolio-filters .portfolio-filter-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding-inline: .8rem;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+
+  .client-case-grid { --bs-gutter-y: 1rem; }
+  .client-case-card .portfolio-body { padding: 1rem; }
+  .client-case-thumb { min-height: 12rem; }
+  .client-case-details summary {
+    margin-top: .2rem;
+    padding: .68rem .75rem;
+    border: 1px solid #e7dfee;
+    border-radius: .65rem;
+    background: #f9f5ff;
+  }
+
+  .client-case-details[open] summary { margin-bottom: .6rem; }
+  .client-case-narrative { font-size: .91rem; line-height: 1.55; }
+
+  .home-service-examples > label { min-height: 46px; }
+  .home-featured-copy,
+  .home-example-visual { padding: 1rem; }
+  .home-example-link { min-height: 44px; padding-block: .45rem; }
+  .home-example-preview { min-height: 8.25rem; margin-top: .7rem; }
+}
