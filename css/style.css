@@ -6488,3 +6488,56 @@ body:not([data-aos-easing]) [data-aos] {
   .home-example-link { min-height: 44px; padding-block: .45rem; }
   .home-example-preview { min-height: 8.25rem; margin-top: .7rem; }
 }
+
+/* In the collapsed navigation, open one service category at a time. */
+.mobile-service-pillar { display: none; }
+
+@media (max-width: 991.98px) {
+  #mainNavbar .has-mobile-service-pillars {
+    max-height: none;
+    overflow: visible;
+    margin-top: .35rem;
+    border-radius: .85rem;
+  }
+
+  #mainNavbar .has-mobile-service-pillars::before,
+  .has-mobile-service-pillars .mega-menu-header,
+  .has-mobile-service-pillars .mega-pillar-header,
+  .has-mobile-service-pillars .mega-menu-footer > div > :first-child {
+    display: none;
+  }
+
+  .has-mobile-service-pillars .mega-menu-body { padding: .45rem; }
+  .has-mobile-service-pillars .mega-menu-body > .row { --bs-gutter-y: .35rem; }
+
+  .has-mobile-service-pillars .mobile-service-pillar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .6rem;
+    width: 100%;
+    min-height: 52px;
+    padding: .45rem .65rem;
+    border: 1px solid #e5dcf1;
+    border-radius: .65rem;
+    background: #faf7ff;
+    color: #392657;
+    text-align: start;
+  }
+
+  .mobile-service-pillar .mega-pillar-icon { background: #eee5fa; color: #59388a; }
+  .mobile-service-pillar strong, .mobile-service-pillar small { display: block; line-height: 1.2; }
+  .mobile-service-pillar small { margin-top: .12rem; color: #625474; font-size: .73rem; }
+  .mobile-service-pillar > i { font-size: .9rem; }
+  .mobile-service-pillar[aria-expanded="true"] { border-color: #af95d5; background: #f0e7fa; }
+  .mobile-service-pillar[aria-expanded="true"] > i { transform: rotate(180deg); }
+  .mobile-service-pillar:focus-visible { outline: 2px solid #694499; outline-offset: 2px; }
+  .mobile-service-pillar[aria-expanded="false"] + .mega-cards-stack { display: none; }
+
+  .has-mobile-service-pillars .mega-cards-stack { gap: .25rem; padding: .3rem 0 .15rem .35rem; }
+  .has-mobile-service-pillars .mega-service-box { min-height: 44px; gap: .5rem; padding: .35rem .45rem; }
+  .has-mobile-service-pillars .mega-service-box .mega-box-icon { width: 29px; height: 29px; min-width: 29px; }
+  .has-mobile-service-pillars .mega-box-desc { display: none; }
+  .has-mobile-service-pillars .mega-menu-footer { padding: .35rem .6rem; }
+  .has-mobile-service-pillars .mega-footer-link { display: inline-flex; align-items: center; min-height: 44px; }
+}

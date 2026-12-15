@@ -446,6 +446,58 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Keep the desktop mega menu and add a compact accordion to collapsed navigation.
+  var servicesToggle = document.getElementById('servicesMegaDropdown');
+  var servicesMenu = servicesToggle?.nextElementSibling;
+  if (servicesMenu?.classList.contains('mega-menu-services')) {
+    var mobileNavigation = window.matchMedia('(max-width: 991.98px)');
+    var pillarButtons = Array.from(servicesMenu.querySelectorAll('.mega-pillar-col'), function (pillar, index) {
+      var heading = pillar.querySelector('.mega-pillar-header');
+      var title = heading.querySelector('.mega-pillar-title');
+      var tagline = title.querySelector('.mega-pillar-tagline');
+      var services = pillar.querySelector('.mega-cards-stack');
+      var button = document.createElement('button');
+      var label = document.createElement('span');
+      var name = document.createElement('strong');
+      var description = document.createElement('small');
+      var chevron = document.createElement('i');
+      var icon = heading.querySelector('.mega-pillar-icon').cloneNode(true);
+
+      button.type = 'button';
+      button.className = 'mobile-service-pillar';
+      button.setAttribute('aria-expanded', 'false');
+      services.id = 'mobile-services-pillar-' + index;
+      button.setAttribute('aria-controls', services.id);
+      name.textContent = title.firstChild.textContent.trim();
+      description.textContent = tagline.textContent.trim();
+      icon.setAttribute('aria-hidden', 'true');
+      chevron.className = 'ti ti-chevron-down';
+      chevron.setAttribute('aria-hidden', 'true');
+      label.append(name, description);
+      button.append(icon, label, chevron);
+      heading.after(button);
+
+      button.addEventListener('click', function (event) {
+        // Bootstrap closes menus when a click bubbles to the document.
+        event.stopPropagation();
+        var open = button.getAttribute('aria-expanded') !== 'true';
+        pillarButtons.forEach(function (option) {
+          option.setAttribute('aria-expanded', String(option === button && open));
+        });
+        if (open) button.scrollIntoView({ block: 'nearest' });
+      });
+      return button;
+    });
+
+    function resetServicePillars() {
+      pillarButtons.forEach(function (button) { button.setAttribute('aria-expanded', 'false'); });
+    }
+
+    servicesMenu.classList.add('has-mobile-service-pillars');
+    servicesToggle.addEventListener('hidden.bs.dropdown', resetServicePillars);
+    mobileNavigation.addEventListener('change', resetServicePillars);
+  }
+
   var insightsToggle = document.getElementById('insightsDropdown');
   if (insightsToggle && typeof bootstrap !== 'undefined') {
     var insights = insightsToggle.closest('.dropdown');
